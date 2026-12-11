@@ -18,7 +18,7 @@ export function ParallaxDebugOverlay() {
   const shouldReduceMotion = useReducedMotion();
 
   const frameCount = useRef(0);
-  const lastTime = useRef(performance.now());
+  const lastTime = useRef(0);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -32,6 +32,7 @@ export function ParallaxDebugOverlay() {
     if (!enabled) return;
 
     let animId: number;
+    lastTime.current = performance.now();
 
     const measure = (now: number) => {
       frameCount.current++;

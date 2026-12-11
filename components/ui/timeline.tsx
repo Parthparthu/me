@@ -182,7 +182,7 @@ const defaultBottomJourneyData: JourneyItem[] = [
 
 export default function Timeline({
   title = "Engineering Journey",
-  periodLabel = "2019 — Present",
+  periodLabel = "2019 to Present",
   textColor = "var(--label-primary, #F2F5FA)",
   mutedTextColor = "var(--label-secondary, #A9B4C7)",
   activeColor = "var(--accent, #22D3EE)",

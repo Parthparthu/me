@@ -22,15 +22,12 @@ function FloatingProjectPanel({
   position,
   rotation,
   projectSlug,
-  index,
 }: {
   position: [number, number, number];
   rotation: [number, number, number];
   projectSlug: string;
-  index: number;
 }) {
   const meshRef = useRef<THREE.Group>(null);
-  const quality = useSceneStore((s) => s.quality);
   const theme = useSceneStore((s) => s.theme);
   const isDark = theme === 'dark';
 
@@ -140,7 +137,6 @@ export function WorkRoom() {
             position={cfg.position}
             rotation={cfg.rotation}
             projectSlug={cfg.slug}
-            index={i}
           />
         </Float>
       ))}

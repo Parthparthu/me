@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { PARALLAX_CONFIG } from '@/lib/parallax-config';
+import { cn } from '@/lib/utils';
 
 interface ParallaxImageProps {
   children: React.ReactNode;
@@ -43,10 +44,12 @@ export function ParallaxImage({
 
   const y = useTransform(scrollYProgress, [0, 1], [-travelDistance, travelDistance]);
 
+  const hasPositionClass = /\b(absolute|fixed|sticky|relative)\b/.test(containerClassName);
+
   return (
     <div
       ref={containerRef}
-      className={`overflow-hidden relative ${containerClassName}`}
+      className={cn('overflow-hidden', !hasPositionClass && 'relative', containerClassName)}
     >
       <motion.div
         style={{
@@ -54,7 +57,7 @@ export function ParallaxImage({
           scale,
           willChange: shouldReduceMotion ? 'auto' : 'transform',
         }}
-        className={`w-full h-full relative ${className}`}
+        className={cn('w-full h-full relative', className)}
       >
         {children}
       </motion.div>

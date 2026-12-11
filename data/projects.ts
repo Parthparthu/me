@@ -74,8 +74,8 @@ export const projects: Project[] = [
     primaryLanguage: 'TypeScript',
     repositoryUrl: 'https://github.com/Parthparthu/Oweo',
     liveUrl: 'https://oweo.vercel.app',
-    image: '/projects/oweo.png',
-    imageAlt: 'Screenshot of Oweo expense tracking progressive web application showing transaction ledger',
+    image: '/projects/oweo.svg',
+    imageAlt: 'Architectural interface mockup of Oweo offline-first expense tracking PWA with IndexedDB and Firestore sync',
     role: 'Solo Developer & Designer',
     date: '2026',
     caseStudy: {
@@ -243,6 +243,8 @@ export const projects: Project[] = [
     technologies: ['Python 3.13', 'FastAPI', 'WebSocket', 'React', 'TypeScript', 'Zustand', 'Recharts'],
     primaryLanguage: 'Python',
     repositoryUrl: 'https://github.com/Parthparthu/StockScreener',
+    image: '/projects/stockscreener.svg',
+    imageAlt: 'Interface mockup of StockScreener real-time WebSocket market scanner and RSI dashboard',
     role: 'Solo Developer',
     date: '2026',
     caseStudy: {
@@ -291,6 +293,8 @@ export const projects: Project[] = [
     technologies: ['Next.js', 'TypeScript', 'FastAPI', 'WebSocket', 'Monaco Editor', 'Tailwind CSS'],
     primaryLanguage: 'TypeScript',
     repositoryUrl: 'https://github.com/Parthparthu/MVP',
+    image: '/projects/codeclash-ai.svg',
+    imageAlt: 'Architectural interface mockup of CodeClash AI 1v1 coding arena with Monaco editor and live test runner',
     role: 'Solo Developer & Architect',
     date: '2026',
     caseStudy: {

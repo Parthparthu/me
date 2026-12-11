@@ -4,7 +4,8 @@
  */
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, Download, Mail, Github, Linkedin, ExternalLink, Trophy, GraduationCap, MapPin } from 'lucide-react';
+import { ArrowLeft, Download, Mail, ExternalLink, Trophy, GraduationCap, MapPin } from 'lucide-react';
+import { Github, Linkedin } from '@/components/icons/SocialIcons';
 import { profile } from '@/data/profile';
 import { skillCategories } from '@/data/skills';
 import { projects } from '@/data/projects';
@@ -13,7 +14,7 @@ import { LiquidGlass } from '@/components/glass/LiquidGlass';
 import { getAssetPath } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Resume: Pradyumna',
+  title: 'Resume',
   description:
     'Curriculum Vitae and technical resume of Pradyumna, CSE (AI/ML) student at GL Bajaj ITM, software and web developer.',
 };

@@ -13,17 +13,13 @@ import {
   House,
   Mail, 
   FileText, 
-  Github, 
-  Linkedin,
-  Instagram,
-  X,
   type LucideIcon
 } from 'lucide-react';
+import { Github, Linkedin, Instagram } from '@/components/icons/SocialIcons';
 import { projects } from '@/data/projects';
 import { useTheme } from '@/components/ui/ThemeProvider';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { useScrollStore } from '@/store/useScrollStore';
-import { LiquidGlass } from '@/components/glass/LiquidGlass';
 
 interface CommandItem {
   id: string;
@@ -41,6 +37,16 @@ export function CommandPalette() {
   const pathname = usePathname();
   const { scrollTo } = useSmoothScroll();
   const { theme, toggleTheme } = useTheme();
+
+  // Lock body scroll when open
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
 
   // Keyboard shortcut listener (Cmd+K / Ctrl+K)
   useEffect(() => {
@@ -230,7 +236,12 @@ export function CommandPalette() {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[var(--z-command-palette)] flex items-start justify-center pt-20 px-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Command palette"
+          className="fixed inset-0 z-[var(--z-command-palette)] flex items-start justify-center pt-20 px-4"
+        >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -244,6 +255,7 @@ export function CommandPalette() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            style={{ overscrollBehavior: 'contain' }}
             className="relative w-full max-w-xl rounded-xl bg-[var(--bg-surface)] border border-[var(--border-specular)] shadow-2xl overflow-hidden z-10"
           >
             {/* Search Input */}

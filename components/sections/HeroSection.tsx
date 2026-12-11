@@ -16,9 +16,50 @@ import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { useScrollStore } from '@/store/useScrollStore';
 import { PARALLAX_CONFIG } from '@/lib/parallax-config';
 import { POINTER_REACTIVE_3D } from '@/lib/config';
+import { ScrollCue, EASE_EXPO, SPRING_SNAPPY } from '@/components/motion/MotionPrimitives';
+import { HeroVisualStats } from '@/components/visuals/PictorialWidgets';
 import { cn } from '@/lib/utils';
 
 const TECH_BADGES = ['React', 'TypeScript', 'Python', 'Next.js', 'Three.js', 'FastAPI', 'PostgreSQL'];
+
+const heroStagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.065,
+      delayChildren: 0.04,
+    },
+  },
+};
+
+const heroItem = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: EASE_EXPO },
+  },
+};
+
+const badgeStagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.04,
+      delayChildren: 0.25,
+    },
+  },
+};
+
+const badgeItem = {
+  hidden: { opacity: 0, y: 8, scale: 0.96 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: SPRING_SNAPPY,
+  },
+};
 
 export function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
@@ -61,7 +102,7 @@ export function HeroSection() {
     <section
       ref={containerRef}
       id="hero"
-      className="relative w-full min-h-[90vh] flex flex-col items-center justify-center overflow-hidden pt-28 pb-16"
+      className="relative w-full min-h-[90dvh] flex flex-col items-center justify-center overflow-hidden pt-28 pb-16"
       aria-label="Hero introduction"
     >
       {/* Parallax Layer 1: Far Atmosphere Radial Glow (0.18x) */}
@@ -96,8 +137,21 @@ export function HeroSection() {
           <span>SYSTEM: ONLINE</span>
           <span>DISCIPLINE: MEMORY &amp; CODING</span>
         </div>
-        {/* Subtle geometric wireframe accent */}
-        <div className="hidden md:block w-32 h-32 border border-[var(--separator)] rounded-full opacity-20 -mr-16" />
+        {/* Subtle curved geometric contour accent */}
+        <svg
+          viewBox="0 0 600 600"
+          className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] opacity-20 pointer-events-none"
+          aria-hidden="true"
+        >
+          <path
+            d="M80,300 C80,140 200,80 300,80 C440,80 520,180 520,300 C520,440 400,520 300,520 C160,520 80,420 80,300 Z"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="1"
+            strokeDasharray="6 8"
+          />
+          <ellipse cx="300" cy="300" rx="260" ry="170" transform="rotate(-18 300 300)" fill="none" stroke="var(--separator-strong)" strokeWidth="1" />
+        </svg>
         <div className="hidden lg:flex flex-col gap-1.5 font-mono text-[10px] text-[var(--label-quaternary)] tracking-widest opacity-60 text-right">
           <span>VIEWPORT: RESPONSIVE</span>
           <span>SPECIALIZATION: CSE (AI/ML)</span>
@@ -141,14 +195,25 @@ export function HeroSection() {
         }}
         className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl mx-auto w-full pointer-events-none"
       >
+        {/* Subtle radial readability scrim keeping sculpture visible around edges */}
+        <div
+          aria-hidden="true"
+          className="absolute -inset-x-6 -inset-y-8 rounded-3xl pointer-events-none -z-10"
+          style={{
+            background:
+              theme === 'dark'
+                ? 'radial-gradient(ellipse 74% 68% at 50% 48%, rgba(6, 11, 24, 0.78) 0%, rgba(6, 11, 24, 0.42) 55%, transparent 100%)'
+                : 'radial-gradient(ellipse 76% 70% at 50% 48%, rgba(246, 248, 251, 0.94) 0%, rgba(246, 248, 251, 0.72) 58%, transparent 100%)',
+          }}
+        />
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          variants={heroStagger}
+          initial="hidden"
+          animate="visible"
           className="flex flex-col items-center gap-6"
         >
           {/* Status badge: 8px radius with emerald liquid glass */}
-          <div className="pointer-events-auto">
+          <motion.div variants={heroItem} className="pointer-events-auto">
             <LiquidGlass
               elevation={2}
               tint="emerald"
@@ -175,10 +240,11 @@ export function HeroSection() {
                 </span>
               </div>
             </LiquidGlass>
-          </div>
+          </motion.div>
 
           {/* Name */}
-          <h1
+          <motion.h1
+            variants={heroItem}
             className={cn(
               'font-display font-bold',
               'text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-none'
@@ -190,102 +256,133 @@ export function HeroSection() {
             }}
           >
             Pradyumna
-          </h1>
+          </motion.h1>
 
           {/* Role */}
-          <p
+          <motion.p
+            variants={heroItem}
             className="text-base md:text-lg font-medium font-mono"
             style={{ color: 'var(--accent)' }}
           >
             B.Tech CSE (AI/ML) &middot; Software &amp; Web Developer
-          </p>
+          </motion.p>
 
-          {/* Bio */}
-          <p
-            className="text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
+          {/* Bio: concise, scannable */}
+          <motion.p
+            variants={heroItem}
+            className="text-base md:text-lg max-w-xl mx-auto leading-relaxed"
             style={{ color: 'var(--label-secondary)' }}
           >
-            First-year Computer Science and Engineering (AI/ML) student at GL Bajaj ITM,
-            Greater Noida (graduating 2030), programming since 2019. Building practical web
-            applications, data tools, and systems. Available for software engineering internships
-            across Greater Noida, Noida, Delhi NCR, and remote settings.
-          </p>
+            Building practical web apps, offline-first PWAs, and real-time data systems at{' '}
+            <span className="text-[var(--label-primary)] font-medium">GL Bajaj ITM</span>,
+            Greater Noida (2030). Open to SWE internships across Delhi NCR &amp; remote.
+          </motion.p>
+
+          {/* Pictorial summary stats */}
+          <HeroVisualStats />
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-3 items-center justify-center mt-2 pointer-events-auto">
-            <GlassButton
-              variant="primary"
-              className="group"
-              onClick={() => {
-                useScrollStore.getState().lockActiveRoom('work', 3000);
-                scrollTo('selected-work', {
-                  offset: -80,
-                  duration: 1.25,
-                  onComplete: () => {
-                    useScrollStore.getState().unlockActiveRoom();
-                    window.history.pushState(null, '', '/#selected-work');
-                  },
-                });
-              }}
-            >
-              <span>View Projects</span>
-              <ArrowRight
-                size={15}
-                className="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </GlassButton>
+          <motion.div
+            variants={heroItem}
+            className="flex flex-col sm:flex-row gap-3 items-center justify-center mt-2 pointer-events-auto"
+          >
+            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={SPRING_SNAPPY}>
+              <GlassButton
+                variant="primary"
+                className="group"
+                onClick={() => {
+                  useScrollStore.getState().lockActiveRoom('work', 3000);
+                  scrollTo('selected-work', {
+                    offset: -80,
+                    duration: 1.25,
+                    onComplete: () => {
+                      useScrollStore.getState().unlockActiveRoom();
+                      window.history.pushState(null, '', '/#selected-work');
+                    },
+                  });
+                }}
+              >
+                <span>View Projects</span>
+                <ArrowRight
+                  size={15}
+                  className="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </GlassButton>
+            </motion.div>
 
-            <GlassButton
-              variant="secondary"
-              onClick={() => {
-                useScrollStore.getState().lockActiveRoom('contact', 3000);
-                scrollTo('contact', {
-                  offset: -80,
-                  duration: 1.25,
-                  onComplete: () => {
-                    useScrollStore.getState().unlockActiveRoom();
-                    window.history.pushState(null, '', '/#contact');
-                  },
-                });
-              }}
-            >
-              Get in Touch
-            </GlassButton>
-          </div>
+            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={SPRING_SNAPPY}>
+              <GlassButton
+                variant="secondary"
+                onClick={() => {
+                  useScrollStore.getState().lockActiveRoom('contact', 3000);
+                  scrollTo('contact', {
+                    offset: -80,
+                    duration: 1.25,
+                    onComplete: () => {
+                      useScrollStore.getState().unlockActiveRoom();
+                      window.history.pushState(null, '', '/#contact');
+                    },
+                  });
+                }}
+              >
+                Get in Touch
+              </GlassButton>
+            </motion.div>
+          </motion.div>
 
           {/* Tech badges: 6px radius liquid glass */}
-          <div
+          <motion.div
+            variants={badgeStagger}
             className="hidden md:flex flex-wrap justify-center gap-2 mt-4 pointer-events-auto"
             aria-label="Core technologies"
           >
             {TECH_BADGES.map((badge) => (
-              <LiquidGlass
+              <motion.div
                 key={badge}
-                elevation={1}
-                tint="neutral"
-                radius={6}
-                dynamicLight={false}
-                className="px-2.5 py-1"
+                variants={badgeItem}
+                whileHover={{ y: -2 }}
+                transition={SPRING_SNAPPY}
               >
-                <span className="text-xs font-mono text-[var(--label-secondary)]">
-                  {badge}
-                </span>
-              </LiquidGlass>
+                <LiquidGlass
+                  elevation={1}
+                  tint="neutral"
+                  radius={6}
+                  dynamicLight={false}
+                  className="px-2.5 py-1"
+                >
+                  <span className="text-xs font-mono text-[var(--label-secondary)]">
+                    {badge}
+                  </span>
+                </LiquidGlass>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
       </motion.div>
 
-      {/* Scroll cue */}
-      <div
+      {/* Scroll cue: fades out smoothly as user scrolls */}
+      <ScrollCue
         className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 z-10"
-        style={{ color: 'var(--label-quaternary)' }}
-        aria-hidden="true"
       >
-        <span className="text-[10px] tracking-widest uppercase font-mono">Scroll</span>
-        <ChevronDown size={14} />
-      </div>
+        <span
+          className="text-[10px] tracking-widest uppercase font-mono"
+          style={{ color: 'var(--label-quaternary)' }}
+        >
+          Scroll
+        </span>
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { y: [0, 4, 0] }}
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }
+          }
+          style={{ color: 'var(--label-quaternary)' }}
+        >
+          <ChevronDown size={14} />
+        </motion.div>
+      </ScrollCue>
     </section>
   );
 }

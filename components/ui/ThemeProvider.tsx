@@ -14,6 +14,7 @@ import {
   useRef,
   type ReactNode,
 } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { useSceneStore } from '@/store/useSceneStore';
 
 type Theme = 'dark' | 'light';
@@ -30,13 +31,18 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const { theme: zustandTheme, setTheme: setZustandTheme } = useSceneStore();
   const [mounted, setMounted] = useState(false);
+  const [isManualOverride, setIsManualOverride] = useState(false);
   const isManualRef = useRef(false);
 
   useEffect(() => {
+    // Rehydrate persisted Zustand state after hydration to avoid SSR mismatch
+    useSceneStore.persist.rehydrate();
+
     // Check localStorage on mount
     const stored = localStorage.getItem('portfolio-theme') as Theme | null;
     if (stored === 'dark' || stored === 'light') {
       isManualRef.current = true;
+      setIsManualOverride(true);
       setZustandTheme(stored);
     } else {
       const systemIsLight = window.matchMedia('(prefers-color-scheme: light)').matches;
@@ -88,6 +94,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const setTheme = useCallback(
     (t: Theme) => {
       isManualRef.current = true;
+      setIsManualOverride(true);
       localStorage.setItem('portfolio-theme', t);
       setZustandTheme(t);
     },
@@ -96,22 +103,25 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const toggleTheme = useCallback(() => {
     isManualRef.current = true;
+    setIsManualOverride(true);
     const nextTheme: Theme = zustandTheme === 'dark' ? 'light' : 'dark';
     localStorage.setItem('portfolio-theme', nextTheme);
     setZustandTheme(nextTheme);
   }, [zustandTheme, setZustandTheme]);
 
   return (
-    <ThemeContext.Provider
-      value={{
-        theme: zustandTheme,
-        setTheme,
-        toggleTheme,
-        isManualOverride: isManualRef.current,
-      }}
-    >
-      {children}
-    </ThemeContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <ThemeContext.Provider
+        value={{
+          theme: zustandTheme,
+          setTheme,
+          toggleTheme,
+          isManualOverride,
+        }}
+      >
+        {children}
+      </ThemeContext.Provider>
+    </MotionConfig>
   );
 }
 

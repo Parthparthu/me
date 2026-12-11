@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="oweo-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060B18"/>
+      <stop offset="100%" stop-color="#0B2418"/>
+    </linearGradient>
+    <linearGradient id="oweo-area" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#oweo-bg)"/>
+
+  <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="800"/>
+    <line x1="280" y1="0" x2="280" y2="800"/>
+    <line x1="480" y1="0" x2="480" y2="800"/>
+    <line x1="680" y1="0" x2="680" y2="800"/>
+    <line x1="880" y1="0" x2="880" y2="800"/>
+    <line x1="1080" y1="0" x2="1080" y2="800"/>
+    <line x1="0" y1="120" x2="1280" y2="120"/>
+    <line x1="0" y1="260" x2="1280" y2="260"/>
+    <line x1="0" y1="420" x2="1280" y2="420"/>
+    <line x1="0" y1="580" x2="1280" y2="580"/>
+  </g>
+
+  <rect x="80" y="60" width="1120" height="680" rx="16" fill="#09131C" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <rect x="80" y="60" width="1120" height="54" rx="16" fill="#0E1C26"/>
+  <rect x="80" y="98" width="1120" height="16" fill="#0E1C26"/>
+  <line x1="80" y1="114" x2="1200" y2="114" stroke="rgba(255,255,255,0.08)"/>
+
+  <circle cx="112" cy="87" r="6" fill="#EF4444" opacity="0.8"/>
+  <circle cx="132" cy="87" r="6" fill="#F59E0B" opacity="0.8"/>
+  <circle cx="152" cy="87" r="6" fill="#10B981" opacity="0.8"/>
+
+  <rect x="220" y="73" width="460" height="28" rx="6" fill="#132533" stroke="rgba(255,255,255,0.08)"/>
+  <text x="240" y="91" fill="#8090AB" font-family="monospace" font-size="12">https://oweo.vercel.app/ledger</text>
+
+  <rect x="1032" y="75" width="132" height="24" rx="6" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.35)"/>
+  <circle cx="1048" cy="87" r="3.5" fill="#10B981"/>
+  <text x="1060" y="91" fill="#10B981" font-family="monospace" font-size="11" font-weight="600">OFFLINE READY</text>
+
+  <rect x="104" y="134" width="260" height="582" rx="12" fill="#0D1924" stroke="rgba(255,255,255,0.06)"/>
+  <text x="124" y="166" fill="#A9B4C7" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="1">SYNC ENGINE</text>
+
+  <rect x="124" y="184" width="220" height="68" rx="8" fill="#122230" stroke="rgba(255,255,255,0.04)"/>
+  <text x="140" y="208" fill="#8090AB" font-family="monospace" font-size="11">IndexedDB Local Store</text>
+  <text x="140" y="234" fill="#10B981" font-family="monospace" font-size="16" font-weight="700">0.8 ms write</text>
+
+  <rect x="124" y="264" width="220" height="68" rx="8" fill="#122230" stroke="rgba(255,255,255,0.04)"/>
+  <text x="140" y="288" fill="#8090AB" font-family="monospace" font-size="11">Firestore Queue</text>
+  <text x="140" y="314" fill="#F2F5FA" font-family="monospace" font-size="16" font-weight="700">Synced (100%)</text>
+
+  <rect x="124" y="344" width="220" height="68" rx="8" fill="#122230" stroke="rgba(255,255,255,0.04)"/>
+  <text x="140" y="368" fill="#8090AB" font-family="monospace" font-size="11">Monthly Outflow</text>
+  <text x="140" y="394" fill="#22D3EE" font-family="monospace" font-size="16" font-weight="700">INR 24,680</text>
+
+  <rect x="384" y="134" width="792" height="260" rx="12" fill="#0D1924" stroke="rgba(255,255,255,0.06)"/>
+  <text x="408" y="166" fill="#F2F5FA" font-family="sans-serif" font-size="14" font-weight="700">Category Cashflow &amp; Sync Telemetry</text>
+  <text x="408" y="184" fill="#8090AB" font-family="monospace" font-size="11">Optimistic Zustand store backed by IndexedDB + Firebase reconciliation</text>
+
+  <path d="M 420 340 L 490 320 L 560 330 L 630 285 L 700 295 L 770 250 L 840 265 L 910 225 L 980 240 L 1060 205 L 1140 215 L 1140 360 L 420 360 Z" fill="url(#oweo-area)"/>
+  <path d="M 420 340 L 490 320 L 560 330 L 630 285 L 700 295 L 770 250 L 840 265 L 910 225 L 980 240 L 1060 205 L 1140 215" fill="none" stroke="#10B981" stroke-width="2.5"/>
+
+  <rect x="384" y="414" width="792" height="302" rx="12" fill="#0D1924" stroke="rgba(255,255,255,0.06)"/>
+  <text x="408" y="444" fill="#F2F5FA" font-family="sans-serif" font-size="13" font-weight="700">Recent Offline-First Ledger Entries</text>
+
+  <rect x="408" y="462" width="744" height="28" rx="4" fill="#122230"/>
+  <text x="424" y="480" fill="#8090AB" font-family="monospace" font-size="11">TIME</text>
+  <text x="530" y="480" fill="#8090AB" font-family="monospace" font-size="11">CATEGORY</text>
+  <text x="700" y="480" fill="#8090AB" font-family="monospace" font-size="11">MERCHANT / NOTE</text>
+  <text x="950" y="480" fill="#8090AB" font-family="monospace" font-size="11">SYNC STATE</text>
+  <text x="1080" y="480" fill="#8090AB" font-family="monospace" font-size="11">AMOUNT</text>
+
+  <text x="424" y="516" fill="#A9B4C7" font-family="monospace" font-size="11">10:42 AM</text>
+  <text x="530" y="516" fill="#10B981" font-family="monospace" font-size="11" font-weight="700">Groceries</text>
+  <text x="700" y="516" fill="#F2F5FA" font-family="monospace" font-size="11">Fresh Mart Express</text>
+  <text x="950" y="516" fill="#10B981" font-family="monospace" font-size="11">Synced</text>
+  <text x="1080" y="516" fill="#F2F5FA" font-family="monospace" font-size="11" font-weight="600">-840.00</text>
+
+  <line x1="408" y1="532" x2="1152" y2="532" stroke="rgba(255,255,255,0.04)"/>
+  <text x="424" y="556" fill="#A9B4C7" font-family="monospace" font-size="11">09:15 AM</text>
+  <text x="530" y="556" fill="#22D3EE" font-family="monospace" font-size="11" font-weight="700">Transit</text>
+  <text x="700" y="556" fill="#F2F5FA" font-family="monospace" font-size="11">Metro Card Topup</text>
+  <text x="950" y="556" fill="#10B981" font-family="monospace" font-size="11">Synced</text>
+  <text x="1080" y="556" fill="#F2F5FA" font-family="monospace" font-size="11" font-weight="600">-500.00</text>
+
+  <line x1="408" y1="572" x2="1152" y2="572" stroke="rgba(255,255,255,0.04)"/>
+  <text x="424" y="596" fill="#A9B4C7" font-family="monospace" font-size="11">Yesterday</text>
+  <text x="530" y="596" fill="#F59E0B" font-family="monospace" font-size="11" font-weight="700">Utilities</text>
+  <text x="700" y="596" fill="#F2F5FA" font-family="monospace" font-size="11">Fiber Broadband Plan</text>
+  <text x="950" y="596" fill="#10B981" font-family="monospace" font-size="11">Synced</text>
+  <text x="1080" y="596" fill="#F2F5FA" font-family="monospace" font-size="11" font-weight="600">-999.00</text>
+</svg>

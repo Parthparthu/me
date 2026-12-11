@@ -24,14 +24,18 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  let reqPath = decodeURI(req.url.split('?')[0]);
-  if (reqPath.endsWith('/')) {
-    reqPath += 'index.html';
-  }
+  const urlParts = req.url.split('?');
+  const reqPath = decodeURI(urlParts[0]);
+  const query = urlParts[1] ? '?' + urlParts[1] : '';
 
   let filePath = path.join(OUT_DIR, reqPath);
 
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    if (!reqPath.endsWith('/')) {
+      res.writeHead(301, { Location: reqPath + '/' + query });
+      res.end();
+      return;
+    }
     const dirIndex = path.join(filePath, 'index.html');
     if (fs.existsSync(dirIndex)) {
       filePath = dirIndex;
@@ -59,7 +63,7 @@ const server = http.createServer((req, res) => {
 
   res.writeHead(200, {
     'Content-Type': contentType,
-    'Cache-Control': 'public, max-age=3600',
+    'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600',
     'Access-Control-Allow-Origin': '*',
   });
 

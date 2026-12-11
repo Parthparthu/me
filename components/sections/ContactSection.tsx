@@ -6,7 +6,8 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Github, Linkedin, Instagram, Mail, CheckCircle2, AlertCircle, Loader2, ChevronRight } from 'lucide-react';
+import { Send, Mail, CheckCircle2, AlertCircle, Loader2, ChevronRight } from 'lucide-react';
+import { Github, Linkedin, Instagram } from '@/components/icons/SocialIcons';
 import { socials } from '@/data/socials';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
 import { GlassInput, GlassTextarea, GlassButton } from '@/components/glass/GlassVariants';
@@ -196,7 +197,7 @@ export function ContactSection() {
           <LiquidGlass
             elevation={3}
             tint="neutral"
-            radius={14}
+            radius={26}
             className="p-6 md:p-8"
           >
             <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
@@ -328,11 +329,39 @@ export function ContactSection() {
 
         {/* Socials & Info Column with Settling Physics */}
         <ContactSettling side="right" className="lg:col-span-5 flex flex-col gap-4">
+          {/* Pictorial Availability & Location Card */}
+          <LiquidGlass
+            elevation={2}
+            tint="cyan"
+            radius={24}
+            className="p-5"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--success)] mb-1">
+                  <span className="w-2 h-2 rounded-full bg-[var(--success)]" aria-hidden="true" />
+                  <span>Open for SWE Internships</span>
+                </div>
+                <div className="text-sm font-semibold text-[var(--label-primary)]">
+                  Greater Noida &middot; Delhi NCR &middot; Remote
+                </div>
+                <div className="text-xs font-mono text-[var(--label-tertiary)] mt-0.5">
+                  IST (UTC+05:30) &middot; Direct reply within 24h
+                </div>
+              </div>
+              <svg viewBox="0 0 64 48" className="w-16 h-12 shrink-0" aria-hidden="true">
+                <circle cx="32" cy="24" r="18" fill="var(--accent-subtle)" stroke="var(--accent-border)" strokeWidth="1.2" />
+                <circle cx="32" cy="24" r="10" fill="none" stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="3 3" />
+                <circle cx="32" cy="24" r="4" fill="var(--accent)" />
+              </svg>
+            </div>
+          </LiquidGlass>
+
           {/* Quick Connect card */}
           <LiquidGlass
             elevation={2}
             tint="neutral"
-            radius={14}
+            radius={26}
             className="p-6 md:p-7"
           >
             <h3 className="text-lg font-display font-bold text-[var(--text-primary)] mb-2">
@@ -375,7 +404,7 @@ export function ContactSection() {
                         </div>
                       </div>
                     </div>
-                    <ChevronRight size={16} className="text-[var(--label-quaternary)] group-hover:text-[var(--label-secondary)] group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
+                    <ChevronRight size={16} className="text-[var(--label-quaternary)] group-hover:text-[var(--label-secondary)] group-hover:translate-x-0.5 transition-[color,transform]" aria-hidden="true" />
                   </a>
                 );
               })}

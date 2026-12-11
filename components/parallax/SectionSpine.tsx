@@ -20,14 +20,13 @@ export function SectionSpine() {
   });
 
   const progress = shouldReduceMotion ? scrollYProgress : smoothProgress;
-  const dotTop = useTransform(progress, [0, 1], ['40px', 'calc(100vh - 40px)']);
-  const pathHeight = useTransform(progress, [0, 1], ['0%', '100%']);
+  const dotY = useTransform(progress, [0, 1], ['5vh', '92vh']);
 
   return (
     <div
       ref={spineRef}
       aria-hidden="true"
-      className="hidden xl:flex fixed left-7 top-0 bottom-0 z-20 pointer-events-none flex-col items-center justify-center w-6"
+      className="hidden 2xl:flex fixed left-6 top-0 bottom-0 z-20 pointer-events-none flex-col items-center justify-center w-6"
     >
       {/* Background Track and Animated SVG Stroke */}
       <svg
@@ -58,11 +57,11 @@ export function SectionSpine() {
         />
       </svg>
 
-      {/* Glowing Tracker Dot */}
+      {/* Glowing Tracker Dot (GPU transform only) */}
       <motion.div
-        className="absolute w-3.5 h-3.5 rounded-full flex items-center justify-center"
+        className="absolute top-0 w-3.5 h-3.5 rounded-full flex items-center justify-center"
         style={{
-          top: dotTop,
+          y: dotY,
           willChange: shouldReduceMotion ? 'auto' : 'transform',
         }}
       >

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Github, Linkedin, Instagram, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
+import { Github, Linkedin, Instagram } from '@/components/icons/SocialIcons';
 
 export function Footer() {
   const year = new Date().getFullYear();

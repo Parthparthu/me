@@ -11,7 +11,6 @@ import { POINTER_REACTIVE_3D } from '@/lib/config';
 import { useScrollStore } from '@/store/useScrollStore';
 
 export function ContactRoom() {
-  const quality = useSceneStore((s) => s.quality);
   const theme = useSceneStore((s) => s.theme);
   const isDark = theme === 'dark';
 

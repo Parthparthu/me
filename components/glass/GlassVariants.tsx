@@ -120,8 +120,6 @@ interface GlassButtonProps
 export function GlassButton({
   className,
   children,
-  elevation = 2,
-  tint = 'neutral',
   variant = 'secondary',
   disabled,
   ...props

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Sculpture Hero — liquid particle hero
+ * Sculpture Hero: liquid particle hero
  * Adapted from guglielmogiannattasio.it for Pradyumna's portfolio.
  *
  * The sculpture is rebuilt from ~100k GPU-simulated particles sampled from
@@ -1282,10 +1282,10 @@ const DEFAULTS = {
     { label: "Journal", href: "#" },
   ],
   navCta: { label: "Contact", href: "#" },
-  eyebrow: "Independent studio — Est. 2019",
+  eyebrow: "Independent studio: Est. 2019",
   headline: "Form that\nanswers back.",
   headlineAccent: "answers back.",
-  body: "We shape products, identities and spaces with the precision of engineering and the patience of craft — work that holds up under attention.",
+  body: "We shape products, identities and spaces with the precision of engineering and the patience of craft: work that holds up under attention.",
   primaryCta: { label: "Start a project", href: "#" },
   secondaryCta: { label: "Selected work", href: "#" },
   hint: "Move across the form",
@@ -1585,12 +1585,14 @@ export function SculptureHero(props: SculptureHeroProps) {
     x: sculptureX,
     y: sculptureY,
   });
-  layout.current = {
-    scale: clamp(sculptureScale, 0.3, 3),
-    mobileScale: clamp(mobileSculptureScale, 0.3, 3),
-    x: sculptureX,
-    y: sculptureY,
-  };
+  React.useEffect(() => {
+    layout.current = {
+      scale: clamp(sculptureScale, 0.3, 3),
+      mobileScale: clamp(mobileSculptureScale, 0.3, 3),
+      x: sculptureX,
+      y: sculptureY,
+    };
+  }, [sculptureScale, mobileSculptureScale, sculptureX, sculptureY]);
 
   const [mode, setMode] = React.useState<"light" | "dark">(theme);
   React.useEffect(() => {
@@ -1679,7 +1681,9 @@ export function SculptureHero(props: SculptureHeroProps) {
   );
 
   const optsRef = React.useRef(engineOpts);
-  optsRef.current = engineOpts;
+  React.useEffect(() => {
+    optsRef.current = engineOpts;
+  }, [engineOpts]);
 
   React.useEffect(() => {
     if (loadFonts && !visualOnly) injectFonts();

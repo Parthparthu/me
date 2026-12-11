@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="cc-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060B18"/>
+      <stop offset="100%" stop-color="#0E1A2C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#cc-bg)"/>
+
+  <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+    <line x1="160" y1="0" x2="160" y2="800"/>
+    <line x1="400" y1="0" x2="400" y2="800"/>
+    <line x1="640" y1="0" x2="640" y2="800"/>
+    <line x1="880" y1="0" x2="880" y2="800"/>
+    <line x1="1120" y1="0" x2="1120" y2="800"/>
+    <line x1="0" y1="200" x2="1280" y2="200"/>
+    <line x1="0" y1="400" x2="1280" y2="400"/>
+    <line x1="0" y1="600" x2="1280" y2="600"/>
+  </g>
+
+  <rect x="80" y="60" width="1120" height="680" rx="22" fill="#0A1220" stroke="rgba(103,232,249,0.22)" stroke-width="1.5"/>
+  <rect x="80" y="60" width="1120" height="58" rx="22" fill="#0F1A2E"/>
+  <rect x="80" y="98" width="1120" height="20" fill="#0F1A2E"/>
+  <line x1="80" y1="118" x2="1200" y2="118" stroke="rgba(255,255,255,0.08)"/>
+
+  <!-- Match Header -->
+  <text x="116" y="95" fill="#F2F5FA" font-family="sans-serif" font-size="15" font-weight="700">CodeClash AI Arena</text>
+  <rect x="550" y="75" width="180" height="28" rx="10" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.32)"/>
+  <text x="582" y="94" fill="#22D3EE" font-family="monospace" font-size="12" font-weight="700">1v1 · 04:18 LEFT</text>
+
+  <rect x="1010" y="75" width="154" height="28" rx="10" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.32)"/>
+  <text x="1032" y="94" fill="#10B981" font-family="monospace" font-size="11" font-weight="700">SANDBOX READY</text>
+
+  <!-- Left Pane: Problem Spec -->
+  <rect x="108" y="138" width="380" height="574" rx="18" fill="#0E1728" stroke="rgba(255,255,255,0.07)"/>
+  <rect x="132" y="162" width="110" height="24" rx="8" fill="rgba(245,158,11,0.14)" stroke="rgba(245,158,11,0.3)"/>
+  <text x="150" y="178" fill="#F59E0B" font-family="monospace" font-size="11" font-weight="700">MEDIUM · DP</text>
+  <text x="132" y="218" fill="#F2F5FA" font-family="sans-serif" font-size="18" font-weight="700">Optimal Subarray Sum</text>
+  <text x="132" y="246" fill="#A9B4C7" font-family="sans-serif" font-size="12">Find contiguous subarray maximizing</text>
+  <text x="132" y="266" fill="#A9B4C7" font-family="sans-serif" font-size="12">weighted momentum in O(n) time.</text>
+
+  <rect x="132" y="300" width="332" height="128" rx="14" fill="#142036"/>
+  <text x="150" y="328" fill="#8090AB" font-family="monospace" font-size="11">LIVE TEST SUITE</text>
+  <text x="150" y="358" fill="#10B981" font-family="monospace" font-size="12">[PASS] Case 01: Base sequence (0.4ms)</text>
+  <text x="150" y="382" fill="#10B981" font-family="monospace" font-size="12">[PASS] Case 02: Negative spikes (0.6ms)</text>
+  <text x="150" y="406" fill="#22D3EE" font-family="monospace" font-size="12">[RUN ] Case 03: 10^5 stress array</text>
+
+  <rect x="132" y="454" width="332" height="232" rx="14" fill="#142036"/>
+  <text x="150" y="484" fill="#8090AB" font-family="monospace" font-size="11">MATCH SYNC PIPELINE</text>
+  <circle cx="164" cy="526" r="10" fill="#22D3EE" opacity="0.2" stroke="#22D3EE" stroke-width="2"/>
+  <text x="186" y="530" fill="#F2F5FA" font-family="monospace" font-size="12">Monaco Editor Buffer</text>
+  <line x1="164" y1="538" x2="164" y2="574" stroke="#22D3EE" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="164" cy="586" r="10" fill="#10B981" opacity="0.2" stroke="#10B981" stroke-width="2"/>
+  <text x="186" y="590" fill="#F2F5FA" font-family="monospace" font-size="12">FastAPI WS Coordinator</text>
+  <line x1="164" y1="598" x2="164" y2="634" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="164" cy="646" r="10" fill="#F59E0B" opacity="0.2" stroke="#F59E0B" stroke-width="2"/>
+  <text x="186" y="650" fill="#F2F5FA" font-family="monospace" font-size="12">Isolated Python Runner</text>
+
+  <!-- Right Pane: Monaco Code Editor -->
+  <rect x="512" y="138" width="660" height="574" rx="18" fill="#0B1322" stroke="rgba(255,255,255,0.07)"/>
+  <rect x="512" y="138" width="660" height="44" rx="18" fill="#131F33"/>
+  <rect x="512" y="164" width="660" height="18" fill="#131F33"/>
+  <text x="536" y="166" fill="#22D3EE" font-family="monospace" font-size="12" font-weight="600">solution.py</text>
+  <text x="1060" y="166" fill="#8090AB" font-family="monospace" font-size="11">Python 3.13</text>
+
+  <g font-family="monospace" font-size="13">
+    <text x="536" y="218" fill="#6F7B91">01</text><text x="576" y="218" fill="#22D3EE">def</text><text x="608" y="218" fill="#F2F5FA"> max_momentum(nums: list[int]) -&gt; int:</text>
+    <text x="536" y="248" fill="#6F7B91">02</text><text x="596" y="248" fill="#A9B4C7">best = cur = nums[0]</text>
+    <text x="536" y="278" fill="#6F7B91">03</text><text x="596" y="278" fill="#22D3EE">for</text><text x="628" y="278" fill="#F2F5FA"> x </text><text x="652" y="278" fill="#22D3EE">in</text><text x="676" y="278" fill="#F2F5FA"> nums[1:]:</text>
+    <text x="536" y="308" fill="#6F7B91">04</text><text x="616" y="308" fill="#F2F5FA">cur = max(x, cur + x)</text>
+    <text x="536" y="338" fill="#6F7B91">05</text><text x="616" y="338" fill="#F2F5FA">best = max(best, cur)</text>
+    <text x="536" y="368" fill="#6F7B91">06</text><text x="596" y="368" fill="#22D3EE">return</text><text x="652" y="368" fill="#F2F5FA"> best</text>
+  </g>
+
+  <!-- Opponent Progress Card -->
+  <rect x="536" y="546" width="612" height="140" rx="14" fill="#111D30" stroke="rgba(34,211,238,0.2)"/>
+  <text x="560" y="578" fill="#A9B4C7" font-family="monospace" font-size="11">LIVE MATCH TELEMETRY</text>
+  <text x="560" y="610" fill="#F2F5FA" font-family="sans-serif" font-size="13" font-weight="700">You (3/3 Tests)</text>
+  <rect x="720" y="598" width="390" height="12" rx="6" fill="#1C2C45"/>
+  <rect x="720" y="598" width="390" height="12" rx="6" fill="#10B981"/>
+
+  <text x="560" y="652" fill="#A9B4C7" font-family="sans-serif" font-size="13" font-weight="700">Opponent (2/3 Tests)</text>
+  <rect x="720" y="640" width="390" height="12" rx="6" fill="#1C2C45"/>
+  <rect x="720" y="640" width="260" height="12" rx="6" fill="#22D3EE"/>
+</svg>

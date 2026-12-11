@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import ProjectsPageClient from './ProjectsPageClient';
 
 export const metadata: Metadata = {
-  title: 'Projects | Pradyumna',
+  title: 'Projects',
   description: 'A catalog of my software engineering projects, including full-stack applications, distributed systems, and real-time tools.',
 };
 

@@ -43,7 +43,7 @@ export function useGPUTier(): QualityTier {
     );
 
     // Initial safe baseline: Default desktop or default mobile tier
-    let initialTier: QualityTier = isMobile
+    const initialTier: QualityTier = isMobile
       ? QUALITY_CONFIG.defaultMobile
       : (concurrency >= 4 ? QUALITY_CONFIG.defaultDesktop : 'medium');
     setQuality(initialTier);

@@ -2,14 +2,14 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Sparkles, Navigation, Award, Sliders, Clock, Compass, Layers } from "lucide-react";
+import { ArrowLeft, Sparkles } from "lucide-react";
+import { useTheme } from "@/components/ui/ThemeProvider";
 import SculptureHero from "@/components/ui/liquid-sculpture-hero";
 import Timeline from "@/components/ui/timeline";
 import { ShinyButton } from "@/components/ui/shiny-button";
 import { AnimatedNavFramer } from "@/components/ui/navigation-menu";
 import {
   AwardBadge,
-  GoldenKitty,
   ProductOfTheDay,
   ProductOfTheMonth,
   ProductOfTheWeek,
@@ -27,25 +27,26 @@ const DEMO_TABS = [
 ];
 
 export default function DemosPage() {
+  const { theme } = useTheme();
   const [activeDemo, setActiveDemo] = useState("sculpture");
   const [clickCount, setClickCount] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState("all");
 
   return (
-    <div className="min-h-screen bg-[var(--bg-primary,#060B18)] text-[var(--label-primary,#F2F5FA)] flex flex-col">
-      {/* Top Banner Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[var(--separator,rgba(255,255,255,0.08))] bg-[var(--bg-primary,#060B18)]/90 backdrop-blur-md px-4 sm:px-8 py-3">
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--label-primary)] flex flex-col pt-20 md:pt-24">
+      {/* Sub-header Navigation (offset below global floating Header) */}
+      <div className="border-b border-[var(--separator)] bg-[var(--bg-primary)]/90 px-4 sm:px-8 py-3">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--label-secondary,#A9B4C7)] hover:text-[var(--label-primary,#F2F5FA)] transition-colors p-1.5 rounded-[var(--radius-xs,4px)] hover:bg-[var(--bg-hover,rgba(255,255,255,0.05))]"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--label-secondary)] hover:text-[var(--label-primary)] transition-colors p-1.5 rounded-[var(--radius-xs)] hover:bg-[var(--bg-hover)]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Portfolio</span>
             </Link>
-            <div className="h-4 w-px bg-[var(--separator,rgba(255,255,255,0.1))]" />
-            <span className="text-xs font-mono uppercase tracking-widest text-[var(--accent,#22D3EE)]">
+            <div className="h-4 w-px bg-[var(--separator)]" />
+            <span className="text-xs font-mono uppercase tracking-widest text-[var(--accent)]">
               UI Component Showcase
             </span>
           </div>
@@ -59,25 +60,30 @@ export default function DemosPage() {
             />
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Main Preview Area */}
-      <main className="flex-1 w-full">
+      <div className="flex-1 w-full">
         {activeDemo === "sculpture" && (
-          <div className="relative w-full min-h-[90vh]">
-            <div className="absolute top-4 left-6 z-30 pointer-events-none bg-[var(--bg-elevated,#0E1626)]/80 backdrop-blur-sm border border-[var(--separator,rgba(255,255,255,0.1))] rounded-lg px-4 py-2">
-              <p className="text-xs text-[var(--label-secondary,#A9B4C7)]">
-                💡 Move your cursor or touch over the liquid sculpture to deform the particles
+          <div className="relative w-full min-h-[82dvh]">
+            <div className="absolute top-4 left-6 z-30 pointer-events-none bg-[var(--bg-elevated)]/85 backdrop-blur-sm border border-[var(--separator)] rounded-lg px-4 py-2">
+              <p className="text-xs text-[var(--label-secondary)] flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" aria-hidden="true" />
+                <span>Move your cursor or touch over the liquid sculpture to deform the particles</span>
               </p>
             </div>
             <SculptureHero
+              showNav={false}
+              theme={theme}
+              background={theme === "dark" ? "#060B18" : "#F6F8FB"}
+              darkBackground="#060B18"
               eyebrow="Interactive WebGL2 Particle Simulation"
               headline={"Particles in\nmotion."}
               headlineAccent="in motion."
               body="GPU-accelerated GPGPU simulation with ~100k particles sampled from original imagery. The cursor liquefies the material into wake currents before it elastically settles."
               primaryCta={{ label: "View Portfolio Projects", href: "/#selected-work" }}
               secondaryCta={{ label: "Back to Home", href: "/" }}
-              height="calc(100svh - 60px)"
+              height="calc(100svh - 140px)"
             />
           </div>
         )}
@@ -147,7 +153,7 @@ export default function DemosPage() {
 
         {activeDemo === "navigation" && (
           <div className="min-h-[140vh] w-full relative">
-            <AnimatedNavFramer />
+            <AnimatedNavFramer className="top-24" />
 
             <div className="max-w-3xl mx-auto pt-32 px-6 text-center space-y-6">
               <span className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent,#22D3EE)]">
@@ -259,7 +265,7 @@ export default function DemosPage() {
             </div>
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

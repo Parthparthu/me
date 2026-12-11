@@ -11,14 +11,13 @@
  */
 'use client';
 
-import React, { useState, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react';
 import { Tabs, type Tab } from '@/components/ui/vercel-tabs';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
   ExternalLink,
-  Github,
   ArrowRight,
   Eye,
   Maximize2,
@@ -27,9 +26,11 @@ import {
   Layers,
   CheckCircle2,
 } from 'lucide-react';
+import { Github } from '@/components/icons/SocialIcons';
 import { projects } from '@/data/projects';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
 import { ParallaxCard, ParallaxImage, ParallaxLayer } from '@/components/parallax';
+import { ArchitectureFlowStrip } from '@/components/visuals/PictorialWidgets';
 import { POINTER_REACTIVE_3D } from '@/lib/config';
 import { cn } from '@/lib/utils';
 import type { Project } from '@/types/project';
@@ -155,7 +156,7 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
           <LiquidGlass
             elevation={isFeatured ? 3 : 2}
             tint="neutral"
-            radius={20}
+            radius={28}
             dynamicLight={POINTER_REACTIVE_3D}
             className="overflow-hidden border border-[var(--separator)] group-hover:border-[var(--accent-border)] transition-[border-color,box-shadow] duration-[var(--dur-base)]"
             style={{ boxShadow: isFeatured ? 'var(--shadow-md)' : 'var(--shadow-sm)' }}
@@ -181,10 +182,10 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
                       alt={project.imageAlt || `Screenshot and interface visual for ${project.name}`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
-                      className="object-cover object-top opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500"
+                      className="object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-[opacity,transform] duration-500"
                       priority={isFeatured}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-elevated)]/90 via-transparent to-black/40 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15 pointer-events-none" />
                   </ParallaxImage>
                 ) : (
                   /* Fallback atmospheric pattern */
@@ -205,20 +206,21 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
                 </span>
 
                 <div className="flex items-center gap-1.5">
-                  {isFeatured && (
-                    <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold font-mono tracking-wider bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent-border)]">
+                  {project.tier === 'Flagship' ? (
+                    <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold font-mono tracking-wider bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent-border)] backdrop-blur-sm">
                       FLAGSHIP
                     </span>
+                  ) : (
+                    <span
+                      className="px-2 py-0.5 rounded-sm text-[10px] font-bold font-mono tracking-wider bg-black/60 backdrop-blur-sm"
+                      style={{
+                        color: style.accent,
+                        border: `1px solid ${style.accent}40`,
+                      }}
+                    >
+                      {project.tier}
+                    </span>
                   )}
-                  <span
-                    className="px-2 py-0.5 rounded-sm text-[10px] font-bold font-mono tracking-wider bg-black/60 backdrop-blur-sm"
-                    style={{
-                      color: style.accent,
-                      border: `1px solid ${style.accent}40`,
-                    }}
-                  >
-                    {project.tier}
-                  </span>
                 </div>
               </div>
 
@@ -293,10 +295,15 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
                   {project.tagline}
                 </p>
 
-                {/* One concrete sentence (problem and what I built) */}
-                <p className="text-[var(--text-secondary)] text-xs md:text-sm mb-6 leading-relaxed">
+                {/* One concrete sentence + pictorial system data flow */}
+                <p className="text-[var(--text-secondary)] text-xs md:text-sm mb-4 leading-relaxed">
                   {project.shortDescription}
                 </p>
+
+                <ArchitectureFlowStrip
+                  architecture={project.caseStudy.architecture}
+                  accent={style.accent}
+                />
               </div>
 
               <div>
@@ -321,7 +328,7 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-md)] bg-[var(--accent)] text-[var(--bg-primary)] text-xs md:text-sm font-semibold hover:bg-[var(--accent-hover)] transition-all shadow-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-md)] bg-[var(--accent)] text-[var(--bg-primary)] text-xs md:text-sm font-semibold hover:bg-[var(--accent-hover)] transition-[background-color,box-shadow,transform] duration-150 shadow-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                   >
                     <Eye size={15} aria-hidden="true" />
                     <span>Case Study</span>
@@ -373,6 +380,28 @@ function ExpandedProjectModal({
   onClose: () => void;
 }) {
   const style = PROJECT_ACCENTS[project.slug] || PROJECT_ACCENTS.numora;
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    const timer = setTimeout(() => closeBtnRef.current?.focus(), 50);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      clearTimeout(timer);
+    };
+  }, [onClose]);
 
   return (
     <div
@@ -396,6 +425,7 @@ function ExpandedProjectModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 16 }}
         transition={SPRING}
+        style={{ overscrollBehavior: 'contain' }}
         className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-specular)] shadow-2xl p-6 md:p-8"
       >
         <div className="flex items-start justify-between gap-4 mb-6">
@@ -415,6 +445,7 @@ function ExpandedProjectModal({
           </div>
 
           <button
+            ref={closeBtnRef}
             onClick={onClose}
             className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] min-h-[44px] min-w-[44px] flex items-center justify-center"
             aria-label="Close modal"
@@ -612,17 +643,27 @@ export function SelectedWork() {
           />
         </div>
 
-        {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 gap-6">
-          {displayedProjects.map((project, index) => (
-            <ProjectTiltCard
-              key={project.slug}
-              project={project}
-              index={index}
-              onExpand={setExpandedProject}
-            />
-          ))}
-        </div>
+        {/* Project Cards Grid with smooth layout transitions on filter change */}
+        <motion.div layout className="grid grid-cols-1 gap-6">
+          <AnimatePresence mode="popLayout">
+            {displayedProjects.map((project, index) => (
+              <motion.div
+                key={project.slug}
+                layout
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={SPRING}
+              >
+                <ProjectTiltCard
+                  project={project}
+                  index={index}
+                  onExpand={setExpandedProject}
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
         {/* View all button */}
         <div className="mt-14 flex justify-center">

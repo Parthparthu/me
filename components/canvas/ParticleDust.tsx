@@ -13,19 +13,25 @@ export function ParticleDust() {
 
   const count = quality === 'high' ? 140 : 60;
 
-  const [positions, opacities] = useMemo(() => {
+  const positions = useMemo(() => {
     const pos = new Float32Array(count * 3);
-    const op = new Float32Array(count);
+    // Deterministic seeded PRNG (Mulberry32) so particle layout is pure across renders
+    let seed = 0x9e3779b9;
+    const nextRand = () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
 
     for (let i = 0; i < count; i++) {
       // Spread across x [-7, 7], y [5, -38], z [-3, 3]
-      pos[i * 3] = (Math.random() - 0.5) * 14;
-      pos[i * 3 + 1] = 5 - Math.random() * 44;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 6;
-      op[i] = 0.2 + Math.random() * 0.6;
+      pos[i * 3] = (nextRand() - 0.5) * 14;
+      pos[i * 3 + 1] = 5 - nextRand() * 44;
+      pos[i * 3 + 2] = (nextRand() - 0.5) * 6;
     }
 
-    return [pos, op];
+    return pos;
   }, [count]);
 
   useFrame((state) => {

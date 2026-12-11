@@ -64,7 +64,7 @@ export function SectionCrossfade() {
           animate={{ opacity: 1, scale: current.scale }}
           exit={{ opacity: 0, scale: 1.05 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0 w-full h-full transition-all"
+          className="absolute inset-0 w-full h-full"
           style={{
             background: current.color,
             backgroundPosition: `${current.x} ${current.y}`,

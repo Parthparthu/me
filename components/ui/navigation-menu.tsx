@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { Compass, Menu, House, Folder, User, BookOpen, Mail, FileText, LucideIcon } from "lucide-react";
+import { motion, useScroll, useMotionValueEvent, type Variants } from "framer-motion";
+import { Compass, Menu, House, Folder, User, BookOpen, Mail, FileText, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface NavItemConfig {
@@ -23,15 +23,15 @@ const DEFAULT_PORTFOLIO_NAV_ITEMS: NavItemConfig[] = [
 
 const EXPAND_SCROLL_THRESHOLD = 80;
 
-const containerVariants = {
+const containerVariants: Variants = {
   expanded: {
     y: 0,
     opacity: 1,
     width: "auto",
     transition: {
-      y: { type: "spring", damping: 18, stiffness: 250 },
+      y: { type: "spring" as const, damping: 18, stiffness: 250 },
       opacity: { duration: 0.3 },
-      type: "spring",
+      type: "spring" as const,
       damping: 20,
       stiffness: 300,
       staggerChildren: 0.07,
@@ -43,33 +43,33 @@ const containerVariants = {
     opacity: 1,
     width: "3.25rem",
     transition: {
-      type: "spring",
+      type: "spring" as const,
       damping: 20,
       stiffness: 300,
-      when: "afterChildren",
+      when: "afterChildren" as const,
       staggerChildren: 0.05,
       staggerDirection: -1,
     },
   },
 };
 
-const logoVariants = {
-  expanded: { opacity: 1, x: 0, rotate: 0, transition: { type: "spring", damping: 15 } },
+const logoVariants: Variants = {
+  expanded: { opacity: 1, x: 0, rotate: 0, transition: { type: "spring" as const, damping: 15 } },
   collapsed: { opacity: 0, x: -25, rotate: -180, transition: { duration: 0.3 } },
 };
 
-const itemVariants = {
-  expanded: { opacity: 1, x: 0, scale: 1, transition: { type: "spring", damping: 15 } },
+const itemVariants: Variants = {
+  expanded: { opacity: 1, x: 0, scale: 1, transition: { type: "spring" as const, damping: 15 } },
   collapsed: { opacity: 0, x: -20, scale: 0.95, transition: { duration: 0.2 } },
 };
 
-const collapsedIconVariants = {
+const collapsedIconVariants: Variants = {
   expanded: { opacity: 0, scale: 0.8, transition: { duration: 0.2 } },
   collapsed: {
     opacity: 1,
     scale: 1,
     transition: {
-      type: "spring",
+      type: "spring" as const,
       damping: 15,
       stiffness: 300,
       delay: 0.15,

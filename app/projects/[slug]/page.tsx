@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, Github, Cpu, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Cpu, CheckCircle2 } from 'lucide-react';
+import { Github } from '@/components/icons/SocialIcons';
 import { projects } from '@/data/projects';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
 import type { Metadata } from 'next';

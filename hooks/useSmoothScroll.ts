@@ -96,7 +96,17 @@ export function useSmoothScroll() {
       if (typeof target === 'string') {
         const cleanId = target.replace(/^[#/]+/, '');
         if (cleanId === '' || cleanId === 'hero') {
-          scrollTo(0, options);
+          if (prefersReducedMotion || immediate) {
+            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+            onComplete?.();
+            return;
+          }
+          if (lenisRef?.current) {
+            lenisRef.current.scrollTo(0, { offset, duration, easing, onComplete });
+            return;
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          onComplete?.();
           return;
         }
         element =

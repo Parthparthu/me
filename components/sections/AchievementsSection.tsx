@@ -7,7 +7,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Trophy,
   GraduationCap,
-  Github,
   Medal,
   Star,
   Brain,
@@ -18,6 +17,7 @@ import {
   ChevronDown,
   type LucideIcon,
 } from 'lucide-react';
+import { Github } from '@/components/icons/SocialIcons';
 import { achievements, verifiedCertificates, type VerifiedCertificate } from '@/data/achievements';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
 import { ParallaxCard, ParallaxImage } from '@/components/parallax';
@@ -42,6 +42,7 @@ export function AchievementsSection() {
   const additionalCerts = verifiedCertificates.filter((c) => c.id !== primaryCert?.id);
 
   const [activeModal, setActiveModal] = useState<VerifiedCertificate | null>(null);
+  const [certsExpanded, setCertsExpanded] = useState(false);
   const triggerRef = useRef<HTMLElement | null>(null);
   const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null);
 
@@ -117,7 +118,7 @@ export function AchievementsSection() {
           <LiquidGlass
             elevation={4}
             tint="amber"
-            radius={16}
+            radius={26}
             dynamicLight={POINTER_REACTIVE_3D}
             className="p-7 md:p-9 relative overflow-hidden border border-[var(--separator)]"
           >
@@ -227,7 +228,7 @@ export function AchievementsSection() {
                 <LiquidGlass
                   elevation={2}
                   tint="neutral"
-                  radius={14}
+                  radius={22}
                   dynamicLight={POINTER_REACTIVE_3D}
                   className="h-full p-6 flex items-start gap-4 border border-[var(--separator)]"
                 >
@@ -283,7 +284,7 @@ export function AchievementsSection() {
               <LiquidGlass
                 elevation={3}
                 tint="amber"
-                radius={16}
+                radius={24}
                 dynamicLight={POINTER_REACTIVE_3D}
                 className="p-6 md:p-7 flex flex-col md:flex-row gap-6 items-start md:items-center justify-between border border-[var(--separator)]"
               >
@@ -352,8 +353,14 @@ export function AchievementsSection() {
         )}
 
         {/* Collapsible Disclosure for 6 Foundational & Academic Credentials */}
-        <details className="group border border-[var(--separator)] rounded-[14px] bg-[var(--bg-surface)] overflow-hidden transition-all duration-300">
-          <summary className="flex items-center justify-between p-5 cursor-pointer list-none select-none hover:bg-[var(--bg-surface-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] min-h-[48px]">
+        <div className="border border-[var(--separator)] rounded-[24px] bg-[var(--bg-surface)] overflow-hidden">
+          <button
+            type="button"
+            aria-expanded={certsExpanded}
+            aria-controls="foundational-credentials-panel"
+            onClick={() => setCertsExpanded((prev) => !prev)}
+            className="w-full flex items-center justify-between p-5 cursor-pointer select-none hover:bg-[var(--bg-surface-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] min-h-[48px]"
+          >
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-[var(--bg-secondary)] border border-[var(--separator)] flex items-center justify-center text-[var(--accent)]">
                 <FileCheck size={16} aria-hidden="true" />
@@ -367,98 +374,118 @@ export function AchievementsSection() {
                 </span>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-[var(--accent)] group-open:hidden">
-                Show All
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="text-xs font-mono text-[var(--accent)]">
+                {certsExpanded ? 'Hide' : 'Show All'}
               </span>
-              <span className="text-xs font-mono text-[var(--accent)] hidden group-open:inline">
-                Hide
-              </span>
-              <ChevronDown
-                size={16}
-                className="text-[var(--text-muted)] group-open:rotate-180 transition-transform duration-200"
+              <motion.span
+                animate={{ rotate: certsExpanded ? 180 : 0 }}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-flex text-[var(--text-muted)]"
                 aria-hidden="true"
-              />
+              >
+                <ChevronDown size={16} />
+              </motion.span>
             </div>
-          </summary>
+          </button>
 
-          <div className="p-5 pt-2 border-t border-[var(--separator)]">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-3">
-              {additionalCerts.map((cert, index) => (
-                <ParallaxCard key={cert.id} index={index} className="h-full">
-                  <LiquidGlass
-                    elevation={2}
-                    tint="neutral"
-                    radius={14}
-                    dynamicLight={POINTER_REACTIVE_3D}
-                    className="p-5 flex flex-col justify-between group hover:border-[var(--accent-border)] transition-[border-color] duration-[var(--dur-base)] border border-[var(--separator)] h-full"
-                  >
-                    <div>
-                      {/* Thumbnail with internal parallax */}
-                      <button
-                        type="button"
-                        onClick={(e) => openModal(cert, e)}
-                        className="relative w-full aspect-[16/10] rounded-lg overflow-hidden bg-[var(--bg-secondary)] border border-[var(--separator)] mb-4 block group-hover:border-[var(--accent-border)] transition-[border-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] min-h-[44px]"
-                        aria-label={`View full certificate: ${cert.title}`}
-                      >
-                        <ParallaxImage containerClassName="w-full h-full relative overflow-hidden">
-                          <Image
-                            src={getAssetPath(cert.imagePreview)}
-                            alt={cert.title}
-                            fill
-                            className="object-cover object-top group-hover:scale-105 transition-transform duration-200"
-                            sizes="(max-width: 768px) 100vw, 33vw"
-                          />
-                          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-opacity" />
-                        </ParallaxImage>
-                      </button>
+          <AnimatePresence initial={false}>
+            {certsExpanded && (
+              <motion.div
+                id="foundational-credentials-panel"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="p-5 pt-2 border-t border-[var(--separator)]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-3">
+                    {additionalCerts.map((cert, index) => (
+                      <ParallaxCard key={cert.id} index={index} className="h-full">
+                        <motion.div
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ ...SPRING, delay: index * 0.04 }}
+                          className="h-full"
+                        >
+                          <LiquidGlass
+                            elevation={2}
+                            tint="neutral"
+                            radius={14}
+                            dynamicLight={POINTER_REACTIVE_3D}
+                            className="p-5 flex flex-col justify-between group hover:border-[var(--accent-border)] transition-[border-color] duration-[var(--dur-base)] border border-[var(--separator)] h-full"
+                          >
+                            <div>
+                              {/* Thumbnail with internal parallax */}
+                              <button
+                                type="button"
+                                onClick={(e) => openModal(cert, e)}
+                                className="relative w-full aspect-[16/10] rounded-lg overflow-hidden bg-[var(--bg-secondary)] border border-[var(--separator)] mb-4 block group-hover:border-[var(--accent-border)] transition-[border-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] min-h-[44px]"
+                                aria-label={`View full certificate: ${cert.title}`}
+                              >
+                                <ParallaxImage containerClassName="w-full h-full relative overflow-hidden">
+                                  <Image
+                                    src={getAssetPath(cert.imagePreview)}
+                                    alt={cert.title}
+                                    fill
+                                    className="object-cover object-top group-hover:scale-105 transition-transform duration-200"
+                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                  />
+                                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-opacity" />
+                                </ParallaxImage>
+                              </button>
 
-                      <div className="flex items-center justify-between gap-2 mb-2 font-mono text-[11px]">
-                        <span className="text-[var(--accent)] font-medium">
-                          {cert.issuer}
-                        </span>
-                        <span className="text-[var(--text-muted)] tabular-nums">
-                          {cert.year}
-                        </span>
-                      </div>
+                              <div className="flex items-center justify-between gap-2 mb-2 font-mono text-[11px]">
+                                <span className="text-[var(--accent)] font-medium">
+                                  {cert.issuer}
+                                </span>
+                                <span className="text-[var(--text-muted)] tabular-nums">
+                                  {cert.year}
+                                </span>
+                              </div>
 
-                      <h4 className="text-sm font-bold text-[var(--text-primary)] leading-snug mb-2 font-sans">
-                        {cert.title}
-                      </h4>
+                              <h4 className="text-sm font-bold text-[var(--text-primary)] leading-snug mb-2 font-sans">
+                                {cert.title}
+                              </h4>
 
-                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed mb-4">
-                        {cert.description}
-                      </p>
-                    </div>
+                              <p className="text-xs text-[var(--text-secondary)] leading-relaxed mb-4">
+                                {cert.description}
+                              </p>
+                            </div>
 
-                    {/* Action Buttons */}
-                    <div className="pt-3 border-t border-[var(--separator)] flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={(e) => openModal(cert, e)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline min-h-[44px] px-2 py-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                      >
-                        <FileCheck size={14} aria-hidden="true" />
-                        <span>Inspect Document</span>
-                      </button>
+                            {/* Action Buttons */}
+                            <div className="pt-3 border-t border-[var(--separator)] flex items-center justify-between gap-2">
+                              <button
+                                type="button"
+                                onClick={(e) => openModal(cert, e)}
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline min-h-[44px] px-2 py-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                              >
+                                <FileCheck size={14} aria-hidden="true" />
+                                <span>Inspect Document</span>
+                              </button>
 
-                      <a
-                        href={getAssetPath(cert.documentUrl)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors min-h-[44px] px-2 py-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                        aria-label={`Open original document for ${cert.title}`}
-                      >
-                        <span>Raw File</span>
-                        <ExternalLink size={12} aria-hidden="true" />
-                      </a>
-                    </div>
-                  </LiquidGlass>
-                </ParallaxCard>
-              ))}
-            </div>
-          </div>
-        </details>
+                              <a
+                                href={getAssetPath(cert.documentUrl)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors min-h-[44px] px-2 py-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                                aria-label={`Open original document for ${cert.title}`}
+                              >
+                                <span>Raw File</span>
+                                <ExternalLink size={12} aria-hidden="true" />
+                              </a>
+                            </div>
+                          </LiquidGlass>
+                        </motion.div>
+                      </ParallaxCard>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </motion.div>
 
       {/* Accessible Document Preview Lightbox Modal with Keyboard Trap & Escape Listener */}
@@ -477,6 +504,7 @@ export function AchievementsSection() {
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
+              style={{ overscrollBehavior: 'contain' }}
               className="relative max-w-3xl w-full max-h-[90vh] bg-[var(--bg-elevated)] border border-[var(--separator)] rounded-[14px] shadow-2xl flex flex-col overflow-hidden"
             >
               {/* Modal header */}

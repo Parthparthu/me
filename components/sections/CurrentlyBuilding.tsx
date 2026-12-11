@@ -6,12 +6,14 @@
 import { motion } from 'framer-motion';
 import { ExternalLink, Hammer, Laptop, Terminal, type LucideIcon } from 'lucide-react';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
+import { BuildingSchematic } from '@/components/visuals/PictorialWidgets';
 
 interface CurrentProject {
   id: string;
   name: string;
   task: string;
   status: string;
+  progress: number;
   icon: LucideIcon;
   url: string;
 }
@@ -22,6 +24,7 @@ const CURRENT_PROJECTS: CurrentProject[] = [
     name: 'Oweo',
     task: 'Implementing recurring expense templates and biometric authentication',
     status: 'Active Development',
+    progress: 78,
     icon: Laptop,
     url: 'https://github.com/Parthparthu/Oweo',
   },
@@ -30,14 +33,16 @@ const CURRENT_PROJECTS: CurrentProject[] = [
     name: 'CodeClash AI',
     task: 'Designing sandboxed Python code evaluation and WebSocket match synchronization',
     status: 'Product Concept',
+    progress: 45,
     icon: Terminal,
     url: 'https://github.com/Parthparthu/MVP',
   },
   {
     id: 'portfolio-v2',
     name: 'Portfolio v2',
-    task: 'Restrained design system refactor and accessible static export',
+    task: 'Next.js 16 + Tailwind v4 pictorial visuals and curved design system',
     status: 'In Progress',
+    progress: 92,
     icon: Hammer,
     url: 'https://github.com/Parthparthu',
   },
@@ -81,18 +86,19 @@ export function CurrentlyBuilding() {
               key={project.id}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -3 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ ...SPRING, delay: index * 0.08 }}
             >
               <LiquidGlass
                 elevation={2}
                 tint="neutral"
-                radius={14}
+                radius={24}
                 className="h-full p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex justify-between items-start mb-4">
-                    <div className="p-2.5 rounded-lg bg-[var(--bg-surface-active)] border border-[var(--border-subtle)] text-[var(--accent-primary)]">
+                    <div className="p-2.5 rounded-[14px] bg-[var(--bg-surface-active)] border border-[var(--border-subtle)] text-[var(--accent-primary)]">
                       <Icon size={20} aria-hidden="true" />
                     </div>
                     {project.url !== '#' && (
@@ -100,7 +106,7 @@ export function CurrentlyBuilding() {
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] rounded-lg transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--border-focus)]"
+                        className="p-2 text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] rounded-[12px] transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--border-focus)]"
                         aria-label={`View ${project.name} on GitHub`}
                       >
                         <ExternalLink size={16} aria-hidden="true" />
@@ -111,9 +117,11 @@ export function CurrentlyBuilding() {
                   <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2 leading-tight">
                     {project.name}
                   </h3>
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-6">
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
                     {project.task}
                   </p>
+
+                  <BuildingSchematic id={project.id} progress={project.progress} />
                 </div>
 
                 {/* Status indicator */}

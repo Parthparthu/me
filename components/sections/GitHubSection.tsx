@@ -6,8 +6,11 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Github, Star, GitFork, BookOpen, Activity, ArrowUpRight } from 'lucide-react';
+import { Star, GitFork, BookOpen, Activity, ArrowUpRight } from 'lucide-react';
+import { Github } from '@/components/icons/SocialIcons';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
+import { AnimatedCounter } from '@/components/motion/MotionPrimitives';
+import { GitHubLanguageBar } from '@/components/visuals/PictorialWidgets';
 import staticActivity from '@/data/github-activity.json';
 
 interface GitHubUser {
@@ -42,7 +45,6 @@ const SPRING = { type: 'spring', stiffness: 280, damping: 28 } as const;
 export function GitHubSection() {
   const [user, setUser] = useState<GitHubUser | null>(staticActivity.user);
   const [repos, setRepos] = useState<GitHubRepo[]>(staticActivity.repos as GitHubRepo[]);
-  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     async function revalidateGitHubData() {
@@ -133,12 +135,12 @@ export function GitHubSection() {
                 <LiquidGlass
                   elevation={2}
                   tint="neutral"
-                  radius={14}
+                  radius={22}
                   className="p-5 text-center"
                 >
                   <Icon size={20} className="mx-auto mb-2" style={{ color: stat.color }} aria-hidden="true" />
                   <div className="text-2xl md:text-3xl font-bold font-mono text-[var(--text-primary)] tabular-nums">
-                    {loading ? '…' : stat.value}
+                    <AnimatedCounter value={stat.value} />
                   </div>
                   <div className="text-xs text-[var(--text-tertiary)] uppercase tracking-wider font-semibold font-mono mt-1">
                     {stat.label}
@@ -150,81 +152,78 @@ export function GitHubSection() {
         </div>
       )}
 
+      {/* Pictorial Language Breakdown */}
+      <GitHubLanguageBar repos={repos} langColors={LANG_COLORS} />
+
       {/* Recent repositories grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {loading
-          ? Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={i}
-                className="h-44 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] animate-pulse"
-              />
-            ))
-          : repos.map((repo, i) => {
-              const langColor = LANG_COLORS[repo.language] || 'var(--accent)';
+        {repos.map((repo, i) => {
+          const langColor = LANG_COLORS[repo.language] || 'var(--accent)';
 
-              return (
-                <motion.a
-                  key={repo.id}
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
-                  transition={{ ...SPRING, delay: i * 0.05 }}
-                  className="group block"
-                  aria-label={`Repository ${repo.name} on GitHub`}
-                >
-                  <LiquidGlass
-                    elevation={2}
-                    tint="neutral"
-                    radius={14}
-                    className="p-5 h-full flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <h3 className="font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors truncate text-sm md:text-base">
-                          {repo.name}
-                        </h3>
-                        <ArrowUpRight size={14} className="text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors flex-shrink-0" aria-hidden="true" />
-                      </div>
+          return (
+            <motion.a
+              key={repo.id}
+              href={repo.html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -3 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ ...SPRING, delay: i * 0.05 }}
+              className="group block"
+              aria-label={`Repository ${repo.name} on GitHub`}
+            >
+              <LiquidGlass
+                elevation={2}
+                tint="neutral"
+                radius={22}
+                className="p-5 h-full flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <h3 className="font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors truncate text-sm md:text-base">
+                      {repo.name}
+                    </h3>
+                    <ArrowUpRight size={14} className="text-[var(--text-muted)] group-hover:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[color,transform] flex-shrink-0" aria-hidden="true" />
+                  </div>
 
-                      <p className="text-xs text-[var(--text-tertiary)] line-clamp-2 leading-relaxed mb-4">
-                        {repo.description || 'Public software engineering repository.'}
-                      </p>
-                    </div>
+                  <p className="text-xs text-[var(--text-tertiary)] line-clamp-2 leading-relaxed mb-4">
+                    {repo.description || 'Public software engineering repository.'}
+                  </p>
+                </div>
 
-                    <div className="flex items-center justify-between text-xs text-[var(--text-muted)] pt-3 border-t border-[var(--border-subtle)] font-mono">
-                      {repo.language && (
-                        <span className="flex items-center gap-1.5 font-medium">
-                          <span
-                            className="w-2 h-2 rounded-xs"
-                            style={{ backgroundColor: langColor }}
-                            aria-hidden="true"
-                          />
-                          {repo.language}
-                        </span>
-                      )}
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] pt-3 border-t border-[var(--border-subtle)] font-mono">
+                  {repo.language && (
+                    <span className="flex items-center gap-1.5 font-medium">
+                      <span
+                        className="w-2 h-2 rounded-xs"
+                        style={{ backgroundColor: langColor }}
+                        aria-hidden="true"
+                      />
+                      {repo.language}
+                    </span>
+                  )}
 
-                      <div className="flex items-center gap-3 tabular-nums">
-                        {repo.stargazers_count > 0 && (
-                          <span className="flex items-center gap-1">
-                            <Star size={12} aria-hidden="true" />
-                            {repo.stargazers_count}
-                          </span>
-                        )}
-                        {repo.forks_count > 0 && (
-                          <span className="flex items-center gap-1">
-                            <GitFork size={12} aria-hidden="true" />
-                            {repo.forks_count}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </LiquidGlass>
-                </motion.a>
-              );
-            })}
+                  <div className="flex items-center gap-3 tabular-nums">
+                    {repo.stargazers_count > 0 && (
+                      <span className="flex items-center gap-1">
+                        <Star size={12} aria-hidden="true" />
+                        {repo.stargazers_count}
+                      </span>
+                    )}
+                    {repo.forks_count > 0 && (
+                      <span className="flex items-center gap-1">
+                        <GitFork size={12} aria-hidden="true" />
+                        {repo.forks_count}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </LiquidGlass>
+            </motion.a>
+          );
+        })}
       </div>
     </section>
   );

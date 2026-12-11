@@ -62,6 +62,7 @@ export const useSceneStore = create<SceneStore>()(
       }),
       {
         name: 'portfolio-scene-store',
+        skipHydration: true,
         partialize: (state) => ({
           theme: state.theme,
           accent: state.accent,

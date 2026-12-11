@@ -8,10 +8,11 @@
  */
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, X, ArrowUpRight, Github, ArrowRight, Maximize2, Layers, CheckCircle2 } from 'lucide-react';
+import { Search, X, ArrowUpRight, ArrowRight, Maximize2, Layers } from 'lucide-react';
+import { Github } from '@/components/icons/SocialIcons';
 import { projects } from '@/data/projects';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
 import { POINTER_REACTIVE_3D } from '@/lib/config';
@@ -36,6 +37,28 @@ export default function ProjectsPageClient() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedTier, setSelectedTier] = useState('All');
   const [expandedProject, setExpandedProject] = useState<Project | null>(null);
+  const modalCloseRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!expandedProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setExpandedProject(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    const t = setTimeout(() => modalCloseRef.current?.focus(), 50);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      clearTimeout(t);
+    };
+  }, [expandedProject]);
 
   const filteredProjects = useMemo(() => {
     return projects.filter((project) => {
@@ -135,12 +158,12 @@ export default function ProjectsPageClient() {
             </div>
           </div>
 
-          {/* Category Segmented Control with smooth scroll */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          {/* Category Segmented Control */}
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-medium text-[var(--label-tertiary)] flex-shrink-0 mr-1">
               Category:
             </span>
-            <div className="inline-flex p-1 rounded-[var(--radius-sm)] bg-[var(--bg-grouped)] border border-[var(--separator)]">
+            <div className="inline-flex flex-wrap p-1 rounded-[var(--radius-sm)] bg-[var(--bg-grouped)] border border-[var(--separator)] gap-1">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
@@ -302,6 +325,7 @@ export default function ProjectsPageClient() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
               transition={SPRING}
+              style={{ overscrollBehavior: 'contain' }}
               className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-medium)] shadow-2xl p-6 md:p-8"
             >
               <div className="flex items-start justify-between gap-4 mb-6">
@@ -315,6 +339,7 @@ export default function ProjectsPageClient() {
                   </p>
                 </div>
                 <button
+                  ref={modalCloseRef}
                   onClick={() => setExpandedProject(null)}
                   className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--border-focus)] min-h-[44px] min-w-[44px] flex items-center justify-center"
                   aria-label="Close dialog"

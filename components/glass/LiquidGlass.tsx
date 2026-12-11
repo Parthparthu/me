@@ -160,9 +160,9 @@ function resolveRadius(radius: number | string | undefined): string {
   if (radius === undefined) return 'var(--radius-lg)';
   if (typeof radius === 'string') return radius;
   if (radius <= 6) return 'var(--radius-xs)';
-  if (radius <= 8) return 'var(--radius-sm)';
-  if (radius <= 12) return 'var(--radius-md)';
-  if (radius <= 20) return 'var(--radius-lg)';
+  if (radius <= 12) return 'var(--radius-sm)';
+  if (radius <= 18) return 'var(--radius-md)';
+  if (radius <= 26) return 'var(--radius-lg)';
   return 'var(--radius-xl)';
 }
 
@@ -170,11 +170,11 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
   function LiquidGlass(
     {
       elevation = 3,
-      refraction = 0.4,
+      refraction: _refraction = 0.4,
       tint = 'neutral',
       radius,
       dynamicLight = true,
-      variant = 'default',
+      variant: _variant = 'default',
       as: Tag = 'div',
       isNav = false,
       className,
@@ -187,7 +187,6 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
     const internalRef = useRef<HTMLDivElement>(null);
     const ref = (forwardedRef as React.RefObject<HTMLDivElement>) || internalRef;
 
-    const quality = useSceneStore((s) => s.quality);
     const theme = useSceneStore((s) => s.theme);
     const isDark = theme === 'dark';
 

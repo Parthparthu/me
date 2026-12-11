@@ -6,10 +6,11 @@
 
 import { useRef, useState } from 'react';
 import { Timeline } from '@/components/ui/timeline';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { Calendar, ChevronRight } from 'lucide-react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { Calendar, ChevronRight, GitCommitHorizontal, LayoutList } from 'lucide-react';
 import { milestones, type Milestone } from '@/data/journey';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
+import { MilestoneVisual } from '@/components/visuals/PictorialWidgets';
 import { cn } from '@/lib/utils';
 
 const BADGE_TINTS: Record<string, 'cyan' | 'amber' | 'emerald' | 'neutral'> = {
@@ -63,22 +64,50 @@ export function JourneySection() {
 
         {/* View Mode Switcher */}
         <div className="mt-4 flex items-center gap-3">
-          <button
+          <motion.button
             type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => setViewMode(viewMode === 'vertical' ? 'horizontal' : 'vertical')}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-[var(--accent)] bg-[var(--accent-subtle)] border border-[var(--accent-border)] hover:bg-[var(--accent)]/20 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-sm)] text-xs font-mono font-medium text-[var(--accent)] bg-[var(--accent-subtle)] border border-[var(--accent-border)] hover:bg-[var(--accent)]/20 transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
           >
-            <span>{viewMode === 'vertical' ? '⚡ Switch to Horizontal Scroll Timeline' : '📋 Switch to Vertical Cards View'}</span>
-          </button>
+            {viewMode === 'vertical' ? (
+              <>
+                <GitCommitHorizontal size={14} aria-hidden="true" />
+                <span>Switch to Horizontal Scroll Timeline</span>
+              </>
+            ) : (
+              <>
+                <LayoutList size={14} aria-hidden="true" />
+                <span>Switch to Vertical Cards View</span>
+              </>
+            )}
+          </motion.button>
         </div>
       </motion.div>
 
+      <AnimatePresence mode="wait">
       {viewMode === 'horizontal' ? (
-        <div className="w-full -mx-4 md:-mx-8">
+        <motion.div
+          key="horizontal"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full -mx-4 md:-mx-8"
+        >
           <Timeline />
-        </div>
+        </motion.div>
       ) : (
-      <div ref={containerRef} className="relative">
+      <motion.div
+        key="vertical"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        ref={containerRef}
+        className="relative"
+      >
         {/* Timeline spine */}
         <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-[var(--border-subtle)] -translate-x-1/2">
           <motion.div
@@ -102,8 +131,12 @@ export function JourneySection() {
                 )}
               >
                 {/* Timeline node */}
-                <div
-                  className="absolute left-4 md:left-1/2 w-3 h-3 rounded-full -translate-x-1/2 mt-3.5 z-10 border border-[var(--border-strong)] bg-[var(--accent-primary)]"
+                <motion.div
+                  initial={{ scale: 0.4, opacity: 0 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
+                  viewport={{ once: true, margin: '-80px' }}
+                  transition={SPRING}
+                  className="absolute left-4 md:left-1/2 w-3 h-3 rounded-full -translate-x-1/2 mt-3.5 z-10 border border-[var(--border-strong)] bg-[var(--accent-primary)] shadow-[0_0_8px_var(--accent-subtle)]"
                   aria-hidden="true"
                 />
 
@@ -133,33 +166,37 @@ export function JourneySection() {
                   <motion.div
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
+                    whileHover={{ y: -2 }}
                     viewport={{ once: true, margin: '-80px' }}
                     transition={{ ...SPRING, delay: 0.05 }}
                   >
                     <LiquidGlass
                       elevation={3}
                       tint={tint}
-                      radius={14}
+                      radius={24}
                       className="p-6 md:p-7 relative group"
                     >
-                      {/* Top info row */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 mb-3 font-mono">
-                        {milestone.badge && (
-                          <span
-                            className="px-2.5 py-0.5 text-xs font-semibold rounded-sm border"
-                            style={{
-                              backgroundColor: tint === 'amber' ? 'var(--accent-amber-subtle)' : 'var(--accent-primary-subtle)',
-                              borderColor: tint === 'amber' ? 'var(--accent-amber-border)' : 'var(--accent-primary-border)',
-                              color: tint === 'amber' ? 'var(--accent-amber)' : 'var(--accent-primary)',
-                            }}
-                          >
-                            {milestone.badge.label}
+                      {/* Top info row with pictorial milestone scene */}
+                      <div className="flex items-center justify-between gap-3 mb-3 font-mono">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {milestone.badge && (
+                            <span
+                              className="px-2.5 py-1 text-xs font-semibold rounded-[10px] border"
+                              style={{
+                                backgroundColor: tint === 'amber' ? 'var(--accent-amber-subtle)' : 'var(--accent-primary-subtle)',
+                                borderColor: tint === 'amber' ? 'var(--accent-amber-border)' : 'var(--accent-primary-border)',
+                                color: tint === 'amber' ? 'var(--accent-amber)' : 'var(--accent-primary)',
+                              }}
+                            >
+                              {milestone.badge.label}
+                            </span>
+                          )}
+                          <span className="md:hidden text-xs text-[var(--text-muted)] flex items-center gap-1">
+                            <Calendar size={12} aria-hidden="true" />
+                            <span>{milestone.year}</span>
                           </span>
-                        )}
-                        <span className="md:hidden text-xs text-[var(--text-muted)] flex items-center gap-1">
-                          <Calendar size={12} aria-hidden="true" />
-                          <span>{milestone.year}</span>
-                        </span>
+                        </div>
+                        <MilestoneVisual year={milestone.year} />
                       </div>
 
                       {/* Title and Subtitle */}
@@ -175,12 +212,15 @@ export function JourneySection() {
                         {milestone.description}
                       </p>
 
-                      {/* Highlights */}
+                      {/* Highlights as scannable curved chips */}
                       {milestone.highlights && milestone.highlights.length > 0 && (
-                        <div className="pt-3 border-t border-[var(--separator)] space-y-2">
+                        <div className="pt-3 border-t border-[var(--separator)] flex flex-wrap gap-2">
                           {milestone.highlights.map((highlight: string, i: number) => (
-                            <div key={i} className="flex items-start gap-2 text-xs text-[var(--label-secondary)] leading-relaxed">
-                              <ChevronRight size={14} className="text-[var(--accent)] mt-0.5 flex-shrink-0" aria-hidden="true" />
+                            <div
+                              key={i}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator)] text-xs text-[var(--label-secondary)] leading-snug"
+                            >
+                              <ChevronRight size={12} className="text-[var(--accent)] flex-shrink-0" aria-hidden="true" />
                               <span>{highlight}</span>
                             </div>
                           ))}
@@ -193,8 +233,9 @@ export function JourneySection() {
             );
           })}
         </div>
-      </div>
+      </motion.div>
       )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ExternalLink,
@@ -17,6 +17,7 @@ import { skillCategories, type SkillCategory, type Skill } from '@/data/skills';
 import { SkillIcon } from '@/components/icons/SkillIcons';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
 import { ParallaxCard } from '@/components/parallax';
+import { SkillsDistributionVisual, SkillDepthMeter } from '@/components/visuals/PictorialWidgets';
 import { POINTER_REACTIVE_3D } from '@/lib/config';
 import { cn } from '@/lib/utils';
 
@@ -93,6 +94,17 @@ export function SkillsSection() {
         </p>
       </motion.div>
 
+      {/* Pictorial Stack Distribution Chart */}
+      <SkillsDistributionVisual
+        categories={skillCategories.map((c) => ({
+          id: c.id,
+          title: c.title,
+          count: c.skills.length,
+        }))}
+        activeId={activeCategoryId}
+        onSelect={setActiveCategoryId}
+      />
+
       {/* Segmented Control (Sliding rounded rectangle highlight) */}
       <div className="mb-10">
         <div
@@ -141,7 +153,7 @@ export function SkillsSection() {
         </div>
       </div>
 
-      {/* Skills Display Panel */}
+      {/* Skills Display Panel with smooth crossfade */}
       <div
         id={`skill-panel-${activeCategoryId}`}
         role="tabpanel"
@@ -149,31 +161,53 @@ export function SkillsSection() {
         tabIndex={0}
         className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-xl"
       >
-        {activeCategoryId === 'all' ? (
-          /* Clean multi-category grid on large screens */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skillCategories.map((category, idx) => (
-              <ParallaxCard key={category.id} index={idx} className="h-full">
-                <SkillCategoryCard category={category} />
-              </ParallaxCard>
-            ))}
-          </div>
-        ) : activeCategory ? (
-          /* Focused single-category view */
-          <div className="space-y-6">
-            <div className="p-4 rounded-[var(--radius-md)] bg-[var(--bg-secondary)] border border-[var(--separator)]">
-              <h3 className="text-base font-bold text-[var(--text-primary)]">{activeCategory.title}</h3>
-              <p className="text-xs text-[var(--text-muted)] font-mono mt-0.5">{activeCategory.subtitle}</p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {activeCategory.skills.map((skill, idx) => (
-                <ParallaxCard key={skill.name} index={idx}>
-                  <SkillTile skill={skill} />
+        <AnimatePresence mode="wait">
+          {activeCategoryId === 'all' ? (
+            /* Clean multi-category grid on large screens */
+            <motion.div
+              key="all"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {skillCategories.map((category, idx) => (
+                <ParallaxCard key={category.id} index={idx} className="h-full">
+                  <motion.div
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-60px' }}
+                    transition={{ ...SPRING, delay: idx * 0.05 }}
+                    className="h-full"
+                  >
+                    <SkillCategoryCard category={category} />
+                  </motion.div>
                 </ParallaxCard>
               ))}
-            </div>
-          </div>
-        ) : null}
+            </motion.div>
+          ) : activeCategory ? (
+            /* Focused single-category view */
+            <motion.div
+              key={activeCategory.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="space-y-6"
+            >
+              <div className="p-4 rounded-[var(--radius-md)] bg-[var(--bg-secondary)] border border-[var(--separator)]">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">{activeCategory.title}</h3>
+                <p className="text-xs text-[var(--text-muted)] font-mono mt-0.5">{activeCategory.subtitle}</p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {activeCategory.skills.map((skill) => (
+                  <SkillTile key={skill.name} skill={skill} />
+                ))}
+              </div>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </div>
     </section>
   );
@@ -186,7 +220,7 @@ function SkillCategoryCard({ category }: { category: SkillCategory }) {
     <LiquidGlass
       elevation={2}
       tint="neutral"
-      radius={16}
+      radius={24}
       dynamicLight={POINTER_REACTIVE_3D}
       className="p-5 flex flex-col h-full border border-[var(--separator)]"
     >
@@ -204,27 +238,27 @@ function SkillCategoryCard({ category }: { category: SkillCategory }) {
       {/* Skills list with self-hosted icons & doc links */}
       <div className="flex flex-col gap-2 flex-1">
         {category.skills.map((skill) => (
-          <SkillTile key={skill.name} skill={skill} compact />
+          <SkillTile key={skill.name} skill={skill} />
         ))}
       </div>
     </LiquidGlass>
   );
 }
 
-function SkillTile({ skill, compact = false }: { skill: Skill; compact?: boolean }) {
+function SkillTile({ skill }: { skill: Skill }) {
   return (
     <a
       href={skill.docUrl}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'group relative flex items-center justify-between p-3 rounded-[var(--radius-md)] bg-[var(--bg-secondary)] border border-[var(--separator)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-hover)] transition-all min-h-[44px]',
+        'group relative flex items-center justify-between p-3 rounded-[16px] bg-[var(--bg-secondary)] border border-[var(--separator)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-hover)] transition-[border-color,background-color] duration-200 min-h-[44px]',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]'
       )}
       aria-label={`${skill.name} (opens official documentation)`}
     >
       <div className="flex items-center gap-3 min-w-0 pr-2">
-        <div className="w-7 h-7 rounded-[var(--radius-xs)] bg-[var(--bg-grouped)] border border-[var(--separator)] flex items-center justify-center text-[var(--accent)] flex-shrink-0 group-hover:scale-105 transition-transform">
+        <div className="w-7 h-7 rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator)] flex items-center justify-center text-[var(--accent)] flex-shrink-0 group-hover:scale-105 transition-transform">
           <SkillIcon name={skill.name} size={15} aria-hidden="true" />
         </div>
         <div className="min-w-0 truncate">
@@ -237,12 +271,8 @@ function SkillTile({ skill, compact = false }: { skill: Skill; compact?: boolean
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5 flex-shrink-0">
-        {skill.verifiedIn && skill.verifiedIn.length > 0 && (
-          <span className="hidden sm:inline-block text-[9px] px-1.5 py-0.5 rounded-[var(--radius-xs)] bg-[var(--bg-grouped)] text-[var(--text-secondary)] border border-[var(--separator)] font-mono">
-            {skill.verifiedIn[0]}
-          </span>
-        )}
+      <div className="flex items-center gap-2 flex-shrink-0">
+        <SkillDepthMeter count={skill.verifiedIn?.length || 1} />
         <ExternalLink
           size={12}
           className="text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors shrink-0"

@@ -19,6 +19,7 @@ import { profile } from '@/data/profile';
 import { type FocusArea } from '@/types/profile';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
 import { GlassCard as GlassCardVariant } from '@/components/glass/GlassVariants';
+import { CapabilityRadarVisual, FocusVisualGlyph } from '@/components/visuals/PictorialWidgets';
 import { POINTER_REACTIVE_3D } from '@/lib/config';
 
 const SPRING = { type: 'spring', stiffness: 280, damping: 28 } as const;
@@ -71,15 +72,18 @@ export function AboutSection() {
           viewport={{ once: true, margin: '-80px' }}
           transition={SPRING}
         >
+          {/* Pictorial Capability Radar & Memory-to-Systems Flow */}
+          <CapabilityRadarVisual />
+
           {/* WMC Bronze Medal card */}
           <LiquidGlass
             elevation={3}
             tint="amber"
-            radius={20}
+            radius={26}
             className="p-6"
           >
             <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-12 h-12 rounded-[var(--radius-sm)] bg-[var(--accent-amber-subtle)] border border-[var(--accent-amber-border)] flex items-center justify-center">
+              <div className="flex-shrink-0 w-12 h-12 rounded-[16px] bg-[var(--accent-amber-subtle)] border border-[var(--accent-amber-border)] flex items-center justify-center">
                 <Trophy size={22} className="text-[var(--accent-amber)]" aria-hidden="true" />
               </div>
               <div>
@@ -96,21 +100,21 @@ export function AboutSection() {
             </div>
           </LiquidGlass>
 
-          {/* Bio paragraphs */}
-          <GlassCardVariant radius={20} className="p-7">
-            <div className="space-y-4 text-[var(--text-secondary)] text-sm md:text-base leading-relaxed">
-              {profile.fullBio.map((paragraph, i) => (
+          {/* Concise Bio Card */}
+          <GlassCardVariant radius={26} className="p-7">
+            <div className="space-y-3 text-[var(--text-secondary)] text-sm md:text-base leading-relaxed">
+              {profile.fullBio.slice(0, 2).map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
             </div>
 
             {/* Education and status */}
-            <div className="mt-6 pt-5 border-t border-[var(--border-subtle)] flex flex-wrap gap-4 text-xs md:text-sm text-[var(--text-muted)] font-mono">
-              <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
+            <div className="mt-6 pt-5 border-t border-[var(--border-subtle)] flex flex-wrap gap-3 text-xs font-mono">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] bg-[var(--bg-grouped)] border border-[var(--separator)] text-[var(--text-secondary)]">
                 <Brain size={14} className="text-[var(--accent-primary)]" aria-hidden="true" />
                 <span>{profile.education.degree} ({profile.education.year})</span>
               </span>
-              <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] bg-[var(--bg-grouped)] border border-[var(--separator)] text-[var(--text-secondary)]">
                 <MapPin size={14} className="text-[var(--accent-primary)]" aria-hidden="true" />
                 <span>{profile.education.institution}, {profile.education.location}</span>
               </span>
@@ -196,19 +200,19 @@ function FocusTiltCard({ area, index }: FocusTiltCardProps) {
           transform: 'rotateX(0deg) rotateY(0deg) translateZ(0px)',
           transition: 'transform 200ms ease-out',
         }}
-        className="group relative h-full rounded-[20px] will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] select-none active:scale-[0.99] transition-transform"
+        className="group relative h-full rounded-[26px] will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] select-none active:scale-[0.99] transition-transform"
       >
         <LiquidGlass
           elevation={2}
           tint={cfg.tint as 'cyan' | 'amber'}
-          radius={20}
+          radius={26}
           dynamicLight={POINTER_REACTIVE_3D}
           className="p-5 h-full flex flex-col justify-between border border-[var(--separator)] group-hover:border-[var(--accent-border)] group-focus-visible:border-[var(--accent)] transition-[border-color,box-shadow] duration-[var(--dur-base)]"
         >
           <div>
-            <div className="flex items-center justify-between gap-3 mb-3">
+            <div className="flex items-center justify-between gap-2 mb-3">
               <div
-                className="w-10 h-10 rounded-[var(--radius-sm)] flex items-center justify-center flex-shrink-0"
+                className="w-10 h-10 rounded-[14px] flex items-center justify-center flex-shrink-0"
                 style={{
                   background: cfg.tint === 'amber' ? 'var(--accent-amber-subtle)' : 'var(--accent-subtle)',
                   border: `1px solid ${cfg.tint === 'amber' ? 'var(--accent-amber-border)' : 'var(--accent-border)'}`,
@@ -220,9 +224,7 @@ function FocusTiltCard({ area, index }: FocusTiltCardProps) {
                   aria-hidden="true"
                 />
               </div>
-              <span className="text-[10px] font-mono text-[var(--text-muted)] tracking-wider uppercase font-semibold">
-                Area 0{index + 1}
-              </span>
+              <FocusVisualGlyph index={index} />
             </div>
 
             <h3 className="font-semibold text-sm text-[var(--text-primary)] mb-1.5 group-hover:text-[var(--accent)] transition-colors">
