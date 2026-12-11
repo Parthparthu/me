@@ -27,7 +27,7 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useScrollStore, type RoomId } from '@/store/useScrollStore';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { NAV_BLUR } from '@/lib/config';
-import { cn } from '@/lib/utils';
+import { cn, getRouteUrl } from '@/lib/utils';
 
 /* ---- Constants ---- */
 const NAV_LINKS = [
@@ -171,7 +171,7 @@ export function Header() {
           duration: 1.25,
           onComplete: () => {
             useScrollStore.getState().unlockActiveRoom();
-            window.history.pushState(null, '', '/');
+            window.history.pushState(null, '', getRouteUrl('/'));
           },
         });
       } else {
@@ -183,7 +183,7 @@ export function Header() {
           duration: 1.25,
           onComplete: () => {
             useScrollStore.getState().unlockActiveRoom();
-            window.history.pushState(null, '', `/#${targetId}`);
+            window.history.pushState(null, '', getRouteUrl(`/#${targetId}`));
           },
         });
       }
@@ -279,7 +279,7 @@ export function Header() {
                 if (pathname === '/') {
                   e.preventDefault();
                   useScrollStore.getState().lockActiveRoom('hero', 3000);
-                  window.history.pushState(null, '', '/');
+                  window.history.pushState(null, '', getRouteUrl('/'));
                   scrollTo(0, {
                     duration: 1.25,
                     onComplete: () => useScrollStore.getState().unlockActiveRoom(),

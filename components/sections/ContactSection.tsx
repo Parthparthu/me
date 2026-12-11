@@ -6,7 +6,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Mail, CheckCircle2, AlertCircle, Loader2, ChevronRight } from 'lucide-react';
+import { Send, Mail, CheckCircle2, AlertCircle, Loader2, ChevronRight, MapPin, Briefcase, Clock } from 'lucide-react';
 import { Github, Linkedin, Instagram } from '@/components/icons/SocialIcons';
 import { socials } from '@/data/socials';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
@@ -329,24 +329,21 @@ export function ContactSection() {
 
         {/* Socials & Info Column with Settling Physics */}
         <ContactSettling side="right" className="lg:col-span-5 flex flex-col gap-4">
-          {/* Pictorial Availability & Location Card */}
+          {/* Pictorial Availability, Location & Opportunity Visual Card */}
           <LiquidGlass
             elevation={2}
             tint="cyan"
             radius={24}
-            className="p-5"
+            className="p-5 space-y-4"
           >
             <div className="flex items-center justify-between gap-4">
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--success)] mb-1">
                   <span className="w-2 h-2 rounded-full bg-[var(--success)]" aria-hidden="true" />
-                  <span>Open for SWE Internships</span>
+                  <span>Open for SWE &amp; Web Internships</span>
                 </div>
-                <div className="text-sm font-semibold text-[var(--label-primary)]">
-                  Greater Noida &middot; Delhi NCR &middot; Remote
-                </div>
-                <div className="text-xs font-mono text-[var(--label-tertiary)] mt-0.5">
-                  IST (UTC+05:30) &middot; Direct reply within 24h
+                <div className="text-sm font-bold text-[var(--label-primary)]">
+                  Greater Noida &middot; Noida &middot; Delhi NCR &middot; Remote
                 </div>
               </div>
               <svg viewBox="0 0 64 48" className="w-16 h-12 shrink-0" aria-hidden="true">
@@ -355,6 +352,30 @@ export function ContactSection() {
                 <circle cx="32" cy="24" r="4" fill="var(--accent)" />
               </svg>
             </div>
+
+            <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[var(--separator)] text-[11px]">
+              <div className="p-2 rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator)]">
+                <div className="flex items-center gap-1 font-mono text-[var(--accent)] mb-0.5">
+                  <Briefcase size={11} aria-hidden="true" />
+                  <span>Focus</span>
+                </div>
+                <div className="text-[var(--label-primary)] font-medium truncate">Full-Stack / Python</div>
+              </div>
+              <div className="p-2 rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator)]">
+                <div className="flex items-center gap-1 font-mono text-[var(--accent)] mb-0.5">
+                  <MapPin size={11} aria-hidden="true" />
+                  <span>Region</span>
+                </div>
+                <div className="text-[var(--label-primary)] font-medium truncate">NCR / Remote</div>
+              </div>
+              <div className="p-2 rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator)]">
+                <div className="flex items-center gap-1 font-mono text-[var(--accent)] mb-0.5">
+                  <Clock size={11} aria-hidden="true" />
+                  <span>Timezone</span>
+                </div>
+                <div className="text-[var(--label-primary)] font-medium truncate">IST +05:30</div>
+              </div>
+            </div>
           </LiquidGlass>
 
           {/* Quick Connect card */}
@@ -362,13 +383,13 @@ export function ContactSection() {
             elevation={2}
             tint="neutral"
             radius={26}
-            className="p-6 md:p-7"
+            className="p-6"
           >
-            <h3 className="text-lg font-display font-bold text-[var(--text-primary)] mb-2">
+            <h3 className="text-lg font-display font-bold text-[var(--text-primary)] mb-1">
               Direct Channels
             </h3>
-            <p className="text-sm text-[var(--text-tertiary)] leading-relaxed mb-6">
-              Prefer asynchronous direct communication? Reach out directly via GitHub, LinkedIn, Instagram, or Email.
+            <p className="text-xs text-[var(--text-tertiary)] leading-relaxed mb-4">
+              Asynchronous engineering inquiries, repository discussions, and internship outreach.
             </p>
 
             <div className="rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--bg-grouped)] overflow-hidden divide-y divide-[var(--separator)]">

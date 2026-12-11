@@ -1,10 +1,12 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, Cpu, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { Github } from '@/components/icons/SocialIcons';
 import { projects } from '@/data/projects';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
+import { ProjectArchitectureDiagram } from '@/components/visuals/ProjectArchitectureDiagram';
+import { getAssetPath } from '@/lib/utils';
 import type { Metadata } from 'next';
 
 interface Props {
@@ -123,13 +125,16 @@ export default async function ProjectPage({ params }: Props) {
         {project.image && (
           <div className="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-xl overflow-hidden mb-12 border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <Image
-              src={project.image}
+              src={getAssetPath(project.image)}
               alt={project.imageAlt || `${project.name} interface preview`}
               fill
               className="object-cover object-top"
               sizes="(max-width: 1200px) 100vw, 1024px"
               priority
             />
+            <span className="absolute top-3 right-3 px-2.5 py-1 rounded-[6px] text-[10px] font-mono font-semibold bg-slate-950/85 text-sky-200 border border-sky-400/35">
+              {project.visualType === 'screenshot' ? 'Authentic Screenshot' : 'Conceptual Schematic'}
+            </span>
           </div>
         )}
 
@@ -156,17 +161,9 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
 
-          {/* Architecture Highlight */}
+          {/* Interactive System Architecture Diagram */}
           {caseStudy?.architecture && (
-            <LiquidGlass elevation={3} tint="neutral" radius={14} className="p-7 md:p-8 relative overflow-hidden">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] font-bold mb-3">
-                <Cpu size={16} aria-hidden="true" />
-                <span>System Architecture</span>
-              </div>
-              <p className="text-base text-[var(--text-secondary)] leading-relaxed font-sans">
-                {caseStudy.architecture}
-              </p>
-            </LiquidGlass>
+            <ProjectArchitectureDiagram architecture={caseStudy.architecture} />
           )}
 
           {/* Key Features */}

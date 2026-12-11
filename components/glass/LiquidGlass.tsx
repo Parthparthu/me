@@ -194,20 +194,13 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
     const themeCfg = isDark ? cfg.dark : cfg.light;
     const tintCfg = TINT_COLORS[tint] || TINT_COLORS.neutral;
 
-    // Nav-specific behavior: if isNav and !NAV_BLUR, use solid background token
+    // Crisp solid/layered surfaces for cards (avoids heavy GPU backdrop blur);
+    // subtle blur only when NAV_BLUR is explicitly enabled on nav surfaces.
     const isNavSolid = isNav && !NAV_BLUR;
     const isNavBlurred = isNav && NAV_BLUR;
-
-    // Backdrop filter: crisp, GPU-friendly blur and saturation without heavy SVG distortion
-    let backdropFilter: string | undefined;
-
-    if (isNavSolid) {
-      backdropFilter = undefined;
-    } else if (isNavBlurred) {
-      backdropFilter = 'blur(16px) saturate(160%)';
-    } else {
-      backdropFilter = `blur(${Math.min(cfg.blur, 18)}px) saturate(${cfg.saturate}%) brightness(${isDark ? '1.03' : '1.01'})`;
-    }
+    const backdropFilter: string | undefined = isNavBlurred
+      ? 'blur(16px) saturate(160%)'
+      : undefined;
 
     // Dynamic specular highlight responds to pointer movement on the element with rAF throttling
     useEffect(() => {

@@ -181,15 +181,15 @@ export const AwardBadge = ({
     setOverlayPosition(0);
   };
 
-  // 10 prismatic iridescent slices spanning visible spectrum
+  // 10 metallic navy, cyan, sky, amber, and emerald sheen slices (no purple/pink)
   const overlayHues = [
-    "hsl(358, 100%, 65%)",
-    "hsl(30, 100%, 55%)",
-    "hsl(55, 100%, 50%)",
-    "hsl(135, 75%, 45%)",
-    "hsl(215, 88%, 55%)",
-    "hsl(270, 85%, 55%)",
-    "hsl(315, 75%, 50%)",
+    "hsl(188, 92%, 55%)",
+    "hsl(199, 89%, 52%)",
+    "hsl(43, 96%, 56%)",
+    "hsl(158, 74%, 46%)",
+    "hsl(206, 86%, 48%)",
+    "hsl(192, 95%, 65%)",
+    "hsl(36, 92%, 52%)",
     "rgba(255, 255, 255, 0.4)",
     "rgba(255, 255, 255, 0.6)",
     "rgba(255, 255, 255, 0.8)",

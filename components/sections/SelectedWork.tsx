@@ -23,16 +23,19 @@ import {
   Maximize2,
   X,
   Cpu,
-  Layers,
   CheckCircle2,
+  Camera,
+  Compass,
+  AlertTriangle,
+  Sparkles,
 } from 'lucide-react';
 import { Github } from '@/components/icons/SocialIcons';
 import { projects } from '@/data/projects';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
 import { ParallaxCard, ParallaxImage, ParallaxLayer } from '@/components/parallax';
-import { ArchitectureFlowStrip } from '@/components/visuals/PictorialWidgets';
+import { ProjectArchitectureDiagram } from '@/components/visuals/ProjectArchitectureDiagram';
 import { POINTER_REACTIVE_3D } from '@/lib/config';
-import { cn } from '@/lib/utils';
+import { cn, getAssetPath } from '@/lib/utils';
 import type { Project } from '@/types/project';
 
 // Project visual color palettes using deep navy, cyan, emerald, amber (strictly non-purple)
@@ -76,11 +79,12 @@ const PROJECT_ACCENTS: Record<string, { from: string; to: string; accent: string
 };
 
 const STATUS_STYLES: Record<string, string> = {
-  Production: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-  Prototype: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-  'Product Concept': 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-  'Active Development': 'bg-sky-500/10 text-sky-400 border-sky-500/20',
-  Completed: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
+  Live: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+  Production: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+  Prototype: 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/30',
+  'Product Concept': 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/30',
+  'Active Development': 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/30',
+  Completed: 'bg-slate-500/12 text-slate-700 dark:text-slate-300 border-slate-500/30',
 };
 
 const SPRING = { type: 'spring', stiffness: 280, damping: 28 } as const;
@@ -174,18 +178,18 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
                   background: `linear-gradient(135deg, ${style.from} 0%, ${style.to} 100%)`,
                 }}
               >
-                {/* Real screenshot or architectural SVG mockup with internal parallax */}
+                {/* Real screenshot or conceptual architectural schematic with internal parallax */}
                 {project.image ? (
                   <ParallaxImage containerClassName="absolute inset-0 z-0 overflow-hidden">
                     <Image
-                      src={project.image}
-                      alt={project.imageAlt || `Screenshot and interface visual for ${project.name}`}
+                      src={getAssetPath(project.image)}
+                      alt={project.imageAlt || `Visual preview for ${project.name}`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
                       className="object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-[opacity,transform] duration-500"
                       priority={isFeatured}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none" />
                   </ParallaxImage>
                 ) : (
                   /* Fallback atmospheric pattern */
@@ -197,25 +201,47 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
                 )}
 
               {/* Top metadata tags */}
-              <div className="relative z-10 flex items-center justify-between">
+              <div className="relative z-10 flex items-center justify-between gap-2">
                 <span
-                  className="font-mono text-xs font-bold px-2 py-0.5 rounded-sm bg-black/60 backdrop-blur-sm border border-white/10"
+                  className="font-mono text-xs font-bold px-2 py-0.5 rounded-[6px] bg-black/70 border border-white/15"
                   style={{ color: style.accent }}
                 >
                   {String(index + 1).padStart(2, '0')}
                 </span>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center justify-end gap-1.5">
+                  {/* Truthful evidence label: Authentic Screenshot vs Conceptual Schematic */}
+                  <span
+                    className={cn(
+                      'inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] text-[10px] font-mono font-semibold border',
+                      project.visualType === 'screenshot'
+                        ? 'bg-emerald-950/85 text-emerald-300 border-emerald-400/40'
+                        : 'bg-slate-950/85 text-sky-200 border-sky-400/35'
+                    )}
+                  >
+                    {project.visualType === 'screenshot' ? (
+                      <>
+                        <Camera size={10} aria-hidden="true" />
+                        <span>Authentic Screenshot</span>
+                      </>
+                    ) : (
+                      <>
+                        <Compass size={10} aria-hidden="true" />
+                        <span>Conceptual Schematic</span>
+                      </>
+                    )}
+                  </span>
+
                   {project.tier === 'Flagship' ? (
-                    <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold font-mono tracking-wider bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent-border)] backdrop-blur-sm">
+                    <span className="px-2 py-0.5 rounded-[6px] text-[10px] font-bold font-mono tracking-wider bg-slate-950/85 text-cyan-300 border border-cyan-400/35">
                       FLAGSHIP
                     </span>
                   ) : (
                     <span
-                      className="px-2 py-0.5 rounded-sm text-[10px] font-bold font-mono tracking-wider bg-black/60 backdrop-blur-sm"
+                      className="px-2 py-0.5 rounded-[6px] text-[10px] font-bold font-mono tracking-wider bg-black/70"
                       style={{
                         color: style.accent,
-                        border: `1px solid ${style.accent}40`,
+                        border: `1px solid ${style.accent}55`,
                       }}
                     >
                       {project.tier}
@@ -284,25 +310,45 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
                 <h3 className="text-xl md:text-2xl font-display font-bold text-[var(--text-primary)] mb-2 leading-tight group-hover:text-[var(--accent)] transition-colors">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="relative inline-block py-1 hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] rounded before:absolute before:-inset-y-2 before:inset-x-0"
+                    className="relative inline-flex items-center min-h-[44px] py-1.5 hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] rounded"
                   >
                     {project.name}
                   </Link>
                 </h3>
 
                 {/* Tagline */}
-                <p className="text-[var(--text-secondary)] text-sm mb-2 leading-relaxed font-medium">
+                <p className="text-[var(--text-secondary)] text-sm mb-3 leading-relaxed font-medium">
                   {project.tagline}
                 </p>
 
-                {/* One concrete sentence + pictorial system data flow */}
-                <p className="text-[var(--text-secondary)] text-xs md:text-sm mb-4 leading-relaxed">
-                  {project.shortDescription}
-                </p>
+                {/* Visual Problem -> Solution narrative panels */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+                  <div className="p-3 rounded-[12px] bg-[var(--bg-grouped)] border border-[var(--separator)]">
+                    <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--warning)] font-semibold mb-1">
+                      <AlertTriangle size={11} aria-hidden="true" />
+                      <span>Problem</span>
+                    </div>
+                    <p className="text-xs text-[var(--label-secondary)] leading-snug line-clamp-3">
+                      {project.caseStudy.problem}
+                    </p>
+                  </div>
+                  <div className="p-3 rounded-[12px] bg-[var(--bg-grouped)] border border-[var(--separator)]">
+                    <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--success)] font-semibold mb-1">
+                      <Sparkles size={11} aria-hidden="true" />
+                      <span>Solution</span>
+                    </div>
+                    <p className="text-xs text-[var(--label-secondary)] leading-snug line-clamp-3">
+                      {project.caseStudy.solution}
+                    </p>
+                  </div>
+                </div>
 
-                <ArchitectureFlowStrip
+                {/* Interactive Architecture Pipeline */}
+                <ProjectArchitectureDiagram
                   architecture={project.caseStudy.architecture}
                   accent={style.accent}
+                  compact
+                  className="mb-4"
                 />
               </div>
 
@@ -454,34 +500,35 @@ function ExpandedProjectModal({
           </button>
         </div>
 
-        {/* Real screenshot or architectural visual preview if available */}
+        {/* Real screenshot or conceptual schematic preview if available */}
         {project.image && (
           <div className="relative aspect-video w-full rounded-xl overflow-hidden mb-6 border border-[var(--separator)] bg-[var(--bg-elevated)]">
             <Image
-              src={project.image}
+              src={getAssetPath(project.image)}
               alt={project.imageAlt || `${project.name} visual preview`}
               fill
               className="object-cover object-top"
               sizes="(max-width: 768px) 100vw, 768px"
             />
+            <span
+              className={cn(
+                'absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] text-[10px] font-mono font-semibold border',
+                project.visualType === 'screenshot'
+                  ? 'bg-emerald-950/85 text-emerald-300 border-emerald-400/40'
+                  : 'bg-slate-950/85 text-sky-200 border-sky-400/35'
+              )}
+            >
+              {project.visualType === 'screenshot' ? 'Authentic Screenshot' : 'Conceptual Schematic'}
+            </span>
           </div>
         )}
 
-        {/* Architecture schematic box */}
-        <div
-          className="rounded-xl p-5 mb-6 border border-[var(--separator)] bg-[var(--bg-secondary)]"
-          style={{
-            boxShadow: `inset 0 0 20px ${style.accent}10`,
-          }}
-        >
-          <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)] uppercase mb-2">
-            <Layers size={14} style={{ color: style.accent }} aria-hidden="true" />
-            <span>Architecture Pipeline</span>
-          </div>
-          <code className="text-xs md:text-sm font-mono text-[var(--text-primary)] block break-all">
-            {project.caseStudy.architecture}
-          </code>
-        </div>
+        {/* Interactive Architecture Diagram */}
+        <ProjectArchitectureDiagram
+          architecture={project.caseStudy.architecture}
+          accent={style.accent}
+          className="mb-6"
+        />
 
         {/* Problem and Solution */}
         <div className="space-y-4 mb-6 text-sm text-[var(--text-secondary)] leading-relaxed">

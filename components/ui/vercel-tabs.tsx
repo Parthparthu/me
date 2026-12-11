@@ -142,9 +142,9 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
           aria-label="Filter navigation"
           className="relative inline-flex items-center min-w-full sm:min-w-0"
         >
-          {/* Hover Highlight Pill */}
+          {/* Hover Highlight */}
           <div
-            className="pointer-events-none absolute h-[34px] rounded-[var(--radius-sm,8px)] bg-[var(--bg-hover,rgba(255,255,255,0.06))] transition-all duration-200 ease-out"
+            className="pointer-events-none absolute h-[44px] rounded-[var(--radius-sm,8px)] bg-[var(--bg-hover,rgba(255,255,255,0.06))] transition-all duration-200 ease-out"
             style={{
               ...hoverStyle,
               opacity: hoveredIndex !== null ? 1 : 0,
@@ -177,7 +177,7 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
                   aria-controls={`panel-${tab.id}`}
                   tabIndex={isActive ? 0 : -1}
                   className={cn(
-                    "relative px-3.5 py-1.5 h-[34px] cursor-pointer rounded-[var(--radius-sm,8px)] transition-colors duration-200",
+                    "relative px-3.5 py-2 min-h-[44px] min-w-[44px] cursor-pointer rounded-[var(--radius-sm,8px)] transition-colors duration-200",
                     "text-xs sm:text-sm font-medium tracking-tight whitespace-nowrap flex items-center gap-1.5",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#22D3EE)] touch-action-manipulation",
                     isActive
@@ -193,7 +193,7 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
                   {typeof tab.count === "number" && (
                     <span
                       className={cn(
-                        "text-[10px] font-mono px-1.5 py-0.5 rounded-full",
+                        "text-[10px] font-mono px-1.5 py-0.5 rounded-[6px]",
                         isActive
                           ? "bg-[var(--accent,#22D3EE)]/20 text-[var(--accent,#22D3EE)]"
                           : "bg-[var(--separator,rgba(255,255,255,0.08))] text-[var(--label-tertiary,#8090AB)]"

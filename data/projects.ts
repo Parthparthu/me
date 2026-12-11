@@ -18,6 +18,7 @@ export const projects: Project[] = [
     liveUrl: 'https://parthparthu.github.io/Numora/',
     image: '/projects/numora.png',
     imageAlt: 'Screenshot of Numora progressive web application showing number analysis interface',
+    visualType: 'screenshot',
     role: 'Solo Developer & Designer',
     date: '2026',
     caseStudy: {
@@ -75,7 +76,8 @@ export const projects: Project[] = [
     repositoryUrl: 'https://github.com/Parthparthu/Oweo',
     liveUrl: 'https://oweo.vercel.app',
     image: '/projects/oweo.svg',
-    imageAlt: 'Architectural interface mockup of Oweo offline-first expense tracking PWA with IndexedDB and Firestore sync',
+    imageAlt: 'Conceptual architectural schematic of Oweo offline-first expense tracking PWA with IndexedDB and Firestore sync',
+    visualType: 'schematic',
     role: 'Solo Developer & Designer',
     date: '2026',
     caseStudy: {
@@ -132,7 +134,8 @@ export const projects: Project[] = [
     primaryLanguage: 'Python',
     repositoryUrl: 'https://github.com/Parthparthu/InsiderTracker',
     image: '/projects/insidertracker.svg',
-    imageAlt: 'Architectural mockup of InsiderTracker SEC EDGAR data pipeline and React dashboard',
+    imageAlt: 'Conceptual architectural schematic of InsiderTracker SEC EDGAR data pipeline and React dashboard',
+    visualType: 'schematic',
     role: 'Solo Developer',
     date: '2026',
     caseStudy: {
@@ -187,7 +190,8 @@ export const projects: Project[] = [
     primaryLanguage: 'Python',
     repositoryUrl: 'https://github.com/Parthparthu/BilingSystem',
     image: '/projects/bilingsystem.svg',
-    imageAlt: 'Interface mockup of BilingSystem Python desktop billing application with SQLite invoice table',
+    imageAlt: 'Conceptual schematic of BilingSystem Python desktop billing application with SQLite invoice table',
+    visualType: 'schematic',
     role: 'Solo Developer',
     date: '2026',
     caseStudy: {
@@ -244,7 +248,8 @@ export const projects: Project[] = [
     primaryLanguage: 'Python',
     repositoryUrl: 'https://github.com/Parthparthu/StockScreener',
     image: '/projects/stockscreener.svg',
-    imageAlt: 'Interface mockup of StockScreener real-time WebSocket market scanner and RSI dashboard',
+    imageAlt: 'Conceptual schematic of StockScreener real-time WebSocket market scanner and RSI dashboard',
+    visualType: 'schematic',
     role: 'Solo Developer',
     date: '2026',
     caseStudy: {
@@ -294,7 +299,8 @@ export const projects: Project[] = [
     primaryLanguage: 'TypeScript',
     repositoryUrl: 'https://github.com/Parthparthu/MVP',
     image: '/projects/codeclash-ai.svg',
-    imageAlt: 'Architectural interface mockup of CodeClash AI 1v1 coding arena with Monaco editor and live test runner',
+    imageAlt: 'Conceptual architectural schematic of CodeClash AI 1v1 coding arena with Monaco editor and live test runner',
+    visualType: 'schematic',
     role: 'Solo Developer & Architect',
     date: '2026',
     caseStudy: {

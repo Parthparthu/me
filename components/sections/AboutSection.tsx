@@ -11,15 +11,17 @@ import {
   Code2,
   TrendingUp,
   Award,
-  MapPin,
   Layers,
   type LucideIcon,
 } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { type FocusArea } from '@/types/profile';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
-import { GlassCard as GlassCardVariant } from '@/components/glass/GlassVariants';
-import { CapabilityRadarVisual, FocusVisualGlyph } from '@/components/visuals/PictorialWidgets';
+import {
+  CapabilityRadarVisual,
+  FocusVisualGlyph,
+  ProfileIllustrationCard,
+} from '@/components/visuals/PictorialWidgets';
 import { POINTER_REACTIVE_3D } from '@/lib/config';
 
 const SPRING = { type: 'spring', stiffness: 280, damping: 28 } as const;
@@ -59,12 +61,15 @@ export function AboutSection() {
           About
         </span>
         <h2 className="section-title text-[var(--text-primary)] mt-1">
-          Background and Engineering Focus
+          Personal Profile &amp; Academic Path
         </h2>
+        <p className="section-subtitle mt-2">
+          Visual snapshot of my background, undergraduate specialization, and how competitive memory discipline informs my engineering.
+        </p>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Bio column */}
+        {/* Illustrated Profile + Education Roadmap + Interactive Focus Map */}
         <motion.div
           className="lg:col-span-7 flex flex-col gap-5"
           initial={{ opacity: 0, y: 16 }}
@@ -72,61 +77,51 @@ export function AboutSection() {
           viewport={{ once: true, margin: '-80px' }}
           transition={SPRING}
         >
-          {/* Pictorial Capability Radar & Memory-to-Systems Flow */}
-          <CapabilityRadarVisual />
+          <ProfileIllustrationCard
+            institution={profile.education.institution}
+            location={profile.education.location}
+            degree={profile.education.degree}
+            field={profile.education.field}
+            period={profile.education.period}
+            year={profile.education.year}
+          />
 
-          {/* WMC Bronze Medal card */}
+          {/* Interactive Capability Radar & Memory-to-Systems Bridge */}
+          <CapabilityRadarVisual />
+        </motion.div>
+
+        {/* Right column: WMC Highlight + 4 Focus Area Visual Cards */}
+        <div className="lg:col-span-5 flex flex-col gap-4">
+          {/* WMC Bronze Medal highlight */}
           <LiquidGlass
             elevation={3}
             tint="amber"
-            radius={26}
-            className="p-6"
+            radius={24}
+            className="p-5"
           >
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-12 h-12 rounded-[16px] bg-[var(--accent-amber-subtle)] border border-[var(--accent-amber-border)] flex items-center justify-center">
-                <Trophy size={22} className="text-[var(--accent-amber)]" aria-hidden="true" />
+            <div className="flex items-start gap-3.5">
+              <div className="flex-shrink-0 w-11 h-11 rounded-[14px] bg-[var(--accent-amber-subtle)] border border-[var(--accent-amber-border)] flex items-center justify-center">
+                <Trophy size={20} className="text-[var(--accent-amber)]" aria-hidden="true" />
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-bold tracking-wider uppercase font-mono text-[var(--accent-amber)]">
-                    World Memory Championship: 2023
+                  <span className="text-[11px] font-bold tracking-wider uppercase font-mono text-[var(--accent-amber)]">
+                    IAM World Memory Championship &middot; 2023
                   </span>
-                  <Award size={14} className="text-[var(--accent-amber)]" aria-hidden="true" />
+                  <Award size={13} className="text-[var(--accent-amber)]" aria-hidden="true" />
                 </div>
-                <p className="text-[var(--text-primary)] font-semibold text-base leading-snug">
-                  Bronze Medalist: Applying systematic spatial loci, speed recall, and pattern recognition directly to system architecture, debugging, and data modeling.
+                <p className="text-[var(--text-primary)] font-semibold text-sm leading-snug">
+                  Bronze Medalist (Top Amateur): Spatial loci and structured recall applied directly to system design and debugging.
                 </p>
               </div>
             </div>
           </LiquidGlass>
 
-          {/* Concise Bio Card */}
-          <GlassCardVariant radius={26} className="p-7">
-            <div className="space-y-3 text-[var(--text-secondary)] text-sm md:text-base leading-relaxed">
-              {profile.fullBio.slice(0, 2).map((paragraph, i) => (
-                <p key={i}>{paragraph}</p>
-              ))}
-            </div>
-
-            {/* Education and status */}
-            <div className="mt-6 pt-5 border-t border-[var(--border-subtle)] flex flex-wrap gap-3 text-xs font-mono">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] bg-[var(--bg-grouped)] border border-[var(--separator)] text-[var(--text-secondary)]">
-                <Brain size={14} className="text-[var(--accent-primary)]" aria-hidden="true" />
-                <span>{profile.education.degree} ({profile.education.year})</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] bg-[var(--bg-grouped)] border border-[var(--separator)] text-[var(--text-secondary)]">
-                <MapPin size={14} className="text-[var(--accent-primary)]" aria-hidden="true" />
-                <span>{profile.education.institution}, {profile.education.location}</span>
-              </span>
-            </div>
-          </GlassCardVariant>
-        </motion.div>
-
-        {/* Focus areas column: What I do focus cards with 3D tilt & focus states */}
-        <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {profile.focusAreas.map((area, index) => (
-            <FocusTiltCard key={area.label} area={area} index={index} />
-          ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {profile.focusAreas.map((area, index) => (
+              <FocusTiltCard key={area.label} area={area} index={index} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

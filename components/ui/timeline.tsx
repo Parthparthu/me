@@ -1,555 +1,130 @@
-// Built using Hyperiux Vault: https://vault.hyperiux.com - Adapted for Portfolio
-"use client";
+'use client';
 
-import {
-  type CSSProperties,
-  useLayoutEffect,
-  useRef,
-  useSyncExternalStore,
-} from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
+import React, { useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
+import { milestones } from '@/data/journey';
+import { MilestoneVisual } from '@/components/visuals/PictorialWidgets';
+import { cn } from '@/lib/utils';
 
-if (typeof window !== "undefined") {
-  try {
-    gsap.registerPlugin(ScrollTrigger, SplitText);
-  } catch {
-    // Graceful fallback if plugins register asynchronously
-  }
-}
+/**
+ * Horizontal Chronological Visual Track (no scroll-jacking, no stock photos).
+ * Driven directly from data/journey.ts with native horizontal scrolling and button controls.
+ */
+export function Timeline() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
 
-/* Inline stand-in for @gsap/react's useGSAP. Mirrors its default
-   `revertOnUpdate: false`: one gsap.context lives for the component's
-   lifetime, the callback is re-added when dependencies change, and the
-   context is reverted only on unmount. A callback may return its own
-   cleanup, which runs before the next re-add and on unmount. */
-function useGSAP(
-  callback: () => void | (() => void),
-  options?: {
-    dependencies?: unknown[];
-    scope?: { current: Element | null } | Element | null;
-  }
-) {
-  const deps = options?.dependencies ?? [];
-  const scope = options?.scope;
-  const ctxRef = useRef<gsap.Context | null>(null);
-  const cleanupRef = useRef<(() => void) | undefined>(undefined);
-
-  useLayoutEffect(() => {
-    const el =
-      scope && typeof scope === "object" && "current" in scope
-        ? scope.current
-        : (scope as Element | null);
-    ctxRef.current = gsap.context(() => {}, el ?? undefined);
-    return () => {
-      cleanupRef.current?.();
-      cleanupRef.current = undefined;
-      ctxRef.current?.revert();
-      ctxRef.current = null;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!ctxRef.current) return;
-    cleanupRef.current?.();
-    const ret = ctxRef.current.add(callback);
-    cleanupRef.current = typeof ret === "function" ? ret : undefined;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
-}
-
-const monthOrder = {
-  January: 1,
-  February: 2,
-  March: 3,
-  April: 4,
-  May: 5,
-  June: 6,
-  July: 7,
-  August: 8,
-  September: 9,
-  October: 10,
-  November: 11,
-  December: 12,
-} as const;
-
-export type Month = keyof typeof monthOrder;
-
-export type JourneyItem = {
-  id: string;
-  year: string;
-  month: Month;
-  content: string;
-};
-
-type SplitTextInstance = InstanceType<typeof SplitText>;
-
-export type TimelineProps = {
-  title?: string;
-  periodLabel?: string;
-  textColor?: string;
-  mutedTextColor?: string;
-  activeColor?: string;
-  backgroundColor?: string;
-  imageUrl?: string;
-  imageAlt?: string;
-  /** Reveal animation duration, in seconds. */
-  duration?: number;
-  /** Fallback reveal duration when `duration` is omitted, in seconds. */
-  scrollDuration?: number;
-  topItems?: JourneyItem[];
-  bottomItems?: JourneyItem[];
-};
-
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribeToReducedMotion(callback: () => void) {
-  if (typeof window === "undefined") return () => {};
-
-  const mediaQueryList = window.matchMedia(REDUCED_MOTION_QUERY);
-  mediaQueryList.addEventListener("change", callback);
-
-  return () => mediaQueryList.removeEventListener("change", callback);
-}
-
-function getReducedMotionSnapshot() {
-  if (typeof window === "undefined") return false;
-
-  return window.matchMedia?.(REDUCED_MOTION_QUERY)?.matches ?? false;
-}
-
-function getServerReducedMotionSnapshot() {
-  return false;
-}
-
-function usePrefersReducedMotion() {
-  return useSyncExternalStore(
-    subscribeToReducedMotion,
-    getReducedMotionSnapshot,
-    getServerReducedMotionSnapshot,
-  );
-}
-
-const defaultTopJourneyData: JourneyItem[] = [
-  {
-    id: "2019-july",
-    year: "2019",
-    month: "July",
-    content: "WhiteHat Jr foundations: core algorithmic thinking, UI/UX logic, and game mechanics",
-  },
-  {
-    id: "2021-august",
-    year: "2021",
-    month: "August",
-    content: "Self-directed Python: automation tools, standalone scripts, and local data persistence",
-  },
-  {
-    id: "2023-november",
-    year: "2023",
-    month: "November",
-    content: "World Memory Championship (Navi Mumbai): Bronze Medalist in the Amateur category",
-  },
-  {
-    id: "2025-may",
-    year: "2025",
-    month: "May",
-    content: "Modern WebGL & Systems: 3D interactive graphics, Next.js architecture, and PWA pipelines",
-  },
-];
-
-const defaultBottomJourneyData: JourneyItem[] = [
-  {
-    id: "2020-december",
-    year: "2020",
-    month: "December",
-    content: "Certified Android & Game Developer honors; built 20+ JS canvas and physics projects",
-  },
-  {
-    id: "2022-july",
-    year: "2022",
-    month: "July",
-    content: "Countdown utility launch with custom birthday dictionary and persistent timing engine",
-  },
-  {
-    id: "2024-october",
-    year: "2024",
-    month: "October",
-    content: "Numora PWA flagship: pure TypeScript recursive digit reduction and Three.js visual field",
-  },
-];
-
-export default function Timeline({
-  title = "Engineering Journey",
-  periodLabel = "2019 to Present",
-  textColor = "var(--label-primary, #F2F5FA)",
-  mutedTextColor = "var(--label-secondary, #A9B4C7)",
-  activeColor = "var(--accent, #22D3EE)",
-  backgroundColor = "var(--bg-primary, #060B18)",
-  imageUrl = "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80",
-  imageAlt = "High-performance software engineering workspace",
-  duration,
-  scrollDuration = 1.2,
-  topItems = defaultTopJourneyData,
-  bottomItems = defaultBottomJourneyData,
-}: TimelineProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const wholeSliderRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = usePrefersReducedMotion();
-  const animationDuration = duration ?? scrollDuration;
-  const normalizedDuration = Math.max(0.2, animationDuration);
-
-  const allJourneyItems: JourneyItem[] = [
-    ...topItems,
-    ...bottomItems,
-  ].sort((a, b) => {
-    const yearDiff = Number(a.year) - Number(b.year);
-    if (yearDiff !== 0) return yearDiff;
-    return monthOrder[a.month] - monthOrder[b.month];
-  });
-
-  const sectionStyle: CSSProperties = {
-    color: textColor,
-    backgroundColor,
+  const scrollToCard = (idx: number) => {
+    const clamped = Math.max(0, Math.min(milestones.length - 1, idx));
+    setActiveIdx(clamped);
+    const el = trackRef.current?.querySelectorAll<HTMLElement>('[data-timeline-card]')[clamped];
+    el?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   };
-  const activeStyle: CSSProperties = {
-    backgroundColor: activeColor,
-  };
-  const mutedTextStyle: CSSProperties = {
-    color: mutedTextColor,
-  };
-
-  useGSAP(() => {
-    const section = sectionRef.current;
-
-    if (!section) return;
-
-    const isMobile = window.innerWidth < 600;
-    const slidePercent = isMobile ? -57 : -65;
-    const lineWidth = isMobile ? "65%" : "98%";
-    const lineStart = isMobile ? "top 30%" : "top 25%";
-    const slideEnd = isMobile ? "82% 50%" : "92% bottom";
-    const lineEnd = isMobile ? "80% 50%" : "92% bottom";
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: slideEnd,
-        scrub: true,
-      },
-      defaults: {
-        ease: "none",
-      },
-    });
-
-    tl.fromTo(
-      wholeSliderRef.current,
-      { xPercent: 0 },
-      { xPercent: slidePercent },
-    );
-
-    if (reducedMotion) {
-      gsap.set(".journey-line", { width: lineWidth });
-      return;
-    }
-
-    gsap.to(".journey-line", {
-      width: lineWidth,
-      ease: "none",
-      scrollTrigger: {
-        trigger: section,
-        start: lineStart,
-        end: lineEnd,
-        scrub: true,
-      },
-    });
-  }, { dependencies: [reducedMotion], scope: sectionRef });
-
-  useGSAP(() => {
-    const section = sectionRef.current;
-
-    if (!section) return;
-
-    const items = allJourneyItems;
-
-    if (reducedMotion) {
-      items.forEach((item) => {
-        gsap.set(`.jl-${item.id}`, { scaleY: 1 });
-        gsap.set(`.jd-${item.id}`, { scale: 1 });
-        gsap.set(`.title-${item.id}`, { opacity: 1, clearProps: "transform" });
-        gsap.set(`.description-${item.id}`, {
-          opacity: 1,
-          clearProps: "transform",
-        });
-      });
-      return;
-    }
-
-    items.forEach((item) => {
-      gsap.set(`.jl-${item.id}`, {
-        scaleY: 0,
-        transformOrigin: "bottom bottom",
-      });
-      gsap.set(`.jd-${item.id}`, { scale: 0 });
-      gsap.set(`.title-${item.id}`, { opacity: 1 });
-      gsap.set(`.description-${item.id}`, { opacity: 1 });
-    });
-
-    const titleSplits: Partial<Record<string, SplitTextInstance>> = {};
-    const descriptionSplits: Partial<Record<string, SplitTextInstance>> = {};
-
-    items.forEach((item) => {
-      try {
-        titleSplits[item.id] = new SplitText(`.title-${item.id}`, {
-          type: "chars, words, lines",
-          mask: "lines",
-        });
-
-        descriptionSplits[item.id] = new SplitText(`.description-${item.id}`, {
-          type: "chars, words, lines",
-          mask: "lines",
-        });
-      } catch {
-        // SplitText fallback
-      }
-    });
-
-    const createItemTimeline = (
-      item: JourneyItem,
-      startPos: number,
-      endPos: number,
-    ) => {
-      const lineSelector = `.jl-${item.id}`;
-      const dotSelector = `.jd-${item.id}`;
-      const titleLines = titleSplits[item.id]?.lines || [`.title-${item.id}`];
-      const descriptionLines = descriptionSplits[item.id]?.lines || [`.description-${item.id}`];
-
-      const isTop = topItems.some((topItem) => topItem.id === item.id);
-
-      if (!isTop) {
-        gsap.set(lineSelector, { transformOrigin: "top top" });
-      }
-
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: `${startPos}% 30%`,
-          end: `${endPos}% 50%`,
-          scrub: true,
-        },
-      });
-
-      timeline
-        .to(lineSelector, {
-          scaleY: 1,
-          duration: normalizedDuration * 0.4,
-        })
-        .to(
-          dotSelector,
-          {
-            scale: 1,
-            duration: normalizedDuration * 0.4,
-          },
-          "<",
-        )
-        .fromTo(
-          titleLines,
-          { y: 60, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            delay: -0.6 * normalizedDuration,
-            duration: normalizedDuration,
-            stagger: 0.02,
-            ease: "power2.out",
-          },
-        )
-        .fromTo(
-          descriptionLines,
-          { y: 60, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: normalizedDuration,
-            stagger: 0.02,
-            ease: "power2.out",
-          },
-          "<",
-        );
-
-      return timeline;
-    };
-
-    const positions: ReadonlyArray<readonly [number, number]> =
-      window.innerWidth < 600
-        ? [
-            [22, 32],
-            [28, 38],
-            [36, 46],
-            [45, 55],
-            [52, 62],
-            [60, 70],
-            [69, 79],
-          ]
-        : [
-            [6, 26],
-            [16, 36],
-            [26, 46],
-            [35, 55],
-            [45, 65],
-            [55, 75],
-            [65, 85],
-          ];
-
-    items.forEach((item, index) => {
-      const [startPos, endPos] = positions[index] || [10 + index * 10, 25 + index * 10];
-      createItemTimeline(item, startPos, endPos);
-    });
-
-    const handleResize = () => {
-      ScrollTrigger.refresh();
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      Object.values(titleSplits).forEach((split) => split?.revert?.());
-      Object.values(descriptionSplits).forEach((split) => split?.revert?.());
-      window.removeEventListener("resize", handleResize);
-    };
-  }, { dependencies: [normalizedDuration, reducedMotion, topItems, bottomItems], scope: sectionRef });
 
   return (
-    <section
-      ref={sectionRef}
-      id="journey-horizontal"
-      className="h-[200vw] max-[600px]:h-[400vh] w-full relative"
-      style={sectionStyle}
-      aria-label="Engineering Milestones Timeline"
+    <div
+      className="w-full rounded-[24px] bg-[var(--bg-secondary)] border border-[var(--separator)] p-5 md:p-7 shadow-[var(--shadow-sm)]"
+      role="region"
+      aria-label="Horizontal engineering timeline"
     >
-      <div className="h-screen w-screen sticky top-[0%] pt-[10%] overflow-hidden max-[600px]:top-[5%]">
-        <div
-          ref={wholeSliderRef}
-          className="mr-[2vw] flex h-[30vw] w-[240vw] items-center gap-[5vw] px-[5vw] max-[600px]:h-[80vh] max-[600px]:w-[800vw] max-[600px]:px-[7vw]"
-        >
-          <div className="h-full w-[30vw] overflow-hidden rounded-[var(--radius-lg,20px)] border border-[var(--separator,rgba(255,255,255,0.08))] max-[600px]:h-[65vw] max-[600px]:w-[85vw] shadow-2xl">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={imageUrl}
-              alt={imageAlt}
-              draggable={false}
-              className="h-full w-full object-cover"
-            />
-          </div>
+      {/* Track header & stepper controls */}
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-[var(--separator)]">
+        <div>
+          <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">
+            Chronological Track
+          </span>
+          <h3 className="text-lg font-display font-bold text-[var(--label-primary)]">
+            2019 to 2030 Engineering Arc
+          </h3>
+        </div>
 
-          <div className="relative h-full w-full">
-            <div className="w-full absolute left-0 top-[49%] -translate-y-1/2 flex items-center h-fit">
-              <div
-                className="h-[.8vw] max-[600px]:h-[2vw] max-[600px]:w-[2vw] w-[.8vw] rounded-full shadow-[0_0_8px_var(--accent,#22D3EE)]"
-                style={activeStyle}
-              ></div>
-              <div
-                className="h-px w-[0%] rounded-full journey-line"
-                style={activeStyle}
-              ></div>
-              <div
-                className="h-[.8vw] max-[600px]:h-[2vw] max-[600px]:w-[2vw] w-[.8vw] rounded-full shadow-[0_0_8px_var(--accent,#22D3EE)]"
-                style={activeStyle}
-              ></div>
-            </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToCard(activeIdx - 1)}
+            disabled={activeIdx === 0}
+            aria-label="Previous milestone"
+            className="p-2.5 rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator)] text-[var(--label-primary)] hover:border-[var(--accent-border)] disabled:opacity-35 min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+          >
+            <ChevronLeft size={16} aria-hidden="true" />
+          </button>
+          <span className="text-xs font-mono text-[var(--label-tertiary)] tabular-nums px-2">
+            {activeIdx + 1} / {milestones.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => scrollToCard(activeIdx + 1)}
+            disabled={activeIdx === milestones.length - 1}
+            aria-label="Next milestone"
+            className="p-2.5 rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator)] text-[var(--label-primary)] hover:border-[var(--accent-border)] disabled:opacity-35 min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+          >
+            <ChevronRight size={16} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
 
-            <div className="flex h-1/2 w-full items-center justify-start gap-[.5vw]">
-              <div className="h-full w-[20%] pt-[2vw] max-[600px]:h-fit max-[600px]:pt-[5vw]">
-                <h2 className="w-[85%] text-[3vw] font-bold tracking-tight leading-[0.95] max-[600px]:text-[8.5vw]">
-                  {title}
-                </h2>
-              </div>
-
-              <div className="w-full flex h-full gap-x-[15vw] max-[600px]:gap-x-[40vw]">
-                {topItems.map((item) => (
-                  <div
-                    key={`top-${item.id}`}
-                    className="relative h-full w-[30vw] px-[3vw] max-[600px]:flex max-[600px]:w-[70vw] max-[600px]:flex-col max-[600px]:px-[7vw]"
-                  >
-                    <div className="w-full absolute left-0 bottom-0 top-0 h-full">
-                      <div
-                        className={`size-[1vw] max-[600px]:size-[2.5vw] -translate-x-1/2 relative aspect-square rounded-full jd-${item.id} shadow-[0_0_6px_var(--accent,#22D3EE)]`}
-                        style={activeStyle}
-                      ></div>
-                      <div
-                        className={`h-[94%] w-px origin-bottom rounded-full jl-${item.id}`}
-                        style={activeStyle}
-                      ></div>
-                    </div>
-
-                    <div className="mt-[-1vw] space-y-[0.8vw] max-[600px]:mt-[-2vw]">
-                      <h4
-                        className={`title-${item.id} text-[2.2vw] font-semibold leading-none max-[600px]:text-[6.4vw] text-[var(--label-primary,#F2F5FA)]`}
-                      >
-                        {item.year} {item.month}
-                      </h4>
-                      <p
-                        className={`description-${item.id} w-[90%] text-[1.3vw] leading-[1.2] max-[600px]:w-[90%] max-[600px]:text-[4.5vw]`}
-                        style={mutedTextStyle}
-                      >
-                        {item.content}
-                      </p>
-                    </div>
+      {/* Horizontal Scrollable Track */}
+      <div
+        ref={trackRef}
+        className="flex gap-5 overflow-x-auto pb-3 snap-x snap-mandatory"
+        tabIndex={0}
+        aria-label="Scrollable milestone cards"
+      >
+        {milestones.map((m, idx) => {
+          const isSelected = idx === activeIdx;
+          return (
+            <article
+              key={m.id}
+              data-timeline-card
+              onClick={() => setActiveIdx(idx)}
+              className={cn(
+                'snap-center shrink-0 w-[85vw] sm:w-[340px] md:w-[370px] rounded-[20px] p-5 border transition-colors cursor-pointer flex flex-col justify-between',
+                isSelected
+                  ? 'bg-[var(--bg-elevated)] border-[var(--accent-border)]'
+                  : 'bg-[var(--bg-grouped)] border-[var(--separator)] hover:border-[var(--separator-strong)]'
+              )}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[var(--bg-secondary)] border border-[var(--separator)] text-xs font-mono font-bold text-[var(--accent)]">
+                      <Calendar size={12} aria-hidden="true" />
+                      <span>{m.year}</span>
+                    </span>
+                    {m.badge && (
+                      <span className="px-2 py-0.5 rounded-[6px] text-[10px] font-mono bg-[var(--bg-secondary)] border border-[var(--separator)] text-[var(--label-secondary)]">
+                        {m.badge.label}
+                      </span>
+                    )}
                   </div>
-                ))}
-              </div>
-            </div>
+                  <MilestoneVisual year={m.year} />
+                </div>
 
-            <div className="h-1/2 flex items-center justify-start w-full">
-              <div className="w-[34%] pt-[2vw] max-[600px]:pt-[5vw] max-[600px]:w-[30%] h-full">
-                <p
-                  className="text-[1.65vw] font-mono tracking-widest leading-none max-[600px]:text-[4.2vw] text-[var(--accent,#22D3EE)]"
-                >
-                  {periodLabel}
+                <h4 className="text-base font-display font-bold text-[var(--label-primary)] mb-1">
+                  {m.title}
+                </h4>
+                <p className="text-xs font-mono text-[var(--accent)] mb-2.5">
+                  {m.subtitle}
+                </p>
+                <p className="text-xs text-[var(--label-secondary)] leading-relaxed mb-4">
+                  {m.takeaway}
                 </p>
               </div>
 
-              <div className="w-full flex h-full gap-x-[20vw] ml-[7vw] max-[600px]:gap-x-[40vw] max-[600px]:ml-[7vw]">
-                {bottomItems.map((item) => (
-                  <div
-                    key={`bottom-${item.id}`}
-                    className="relative h-full w-[25vw] px-[3vw] max-[600px]:w-[70vw] max-[600px]:px-[7vw]"
-                  >
-                    <div className="w-full absolute left-0 bottom-[-1%] h-full">
-                      <div
-                        className={`h-[94%] origin-top w-px rounded-full max-[600px]:h-full jl-${item.id}`}
-                        style={activeStyle}
-                      ></div>
-                      <div
-                        className={`size-[1vw] max-[600px]:size-[2.5vw] -translate-x-1/2 relative w-auto aspect-square rounded-full jd-${item.id} shadow-[0_0_6px_var(--accent,#22D3EE)]`}
-                        style={activeStyle}
-                      ></div>
-                    </div>
-
-                    <div className="flex h-full w-full flex-col justify-end space-y-[0.8vw]">
-                      <h4
-                        className={`title-${item.id} text-[2.2vw] font-semibold leading-none max-[600px]:text-[6.4vw] text-[var(--label-primary,#F2F5FA)]`}
-                      >
-                        {item.year} {item.month}
-                      </h4>
-                      <p
-                        className={`description-${item.id} w-[90%] text-[1.3vw] leading-[1.2] max-[600px]:w-[90%] max-[600px]:text-[4.5vw]`}
-                        style={mutedTextStyle}
-                      >
-                        {item.content}
-                      </p>
-                    </div>
+              <div className="pt-3 border-t border-[var(--separator)] space-y-1.5">
+                {m.highlights.slice(0, 3).map((h) => (
+                  <div key={h} className="flex items-start gap-1.5 text-[11px] text-[var(--label-tertiary)]">
+                    <span className="w-1.5 h-1.5 rounded-[2px] bg-[var(--accent)] mt-1.5 shrink-0" aria-hidden="true" />
+                    <span className="leading-snug">{h}</span>
                   </div>
                 ))}
               </div>
-            </div>
-          </div>
-        </div>
+            </article>
+          );
+        })}
       </div>
-    </section>
+    </div>
   );
 }
 
-export { Timeline };
+export default Timeline;

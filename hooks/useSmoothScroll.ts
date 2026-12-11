@@ -4,6 +4,7 @@ import { useCallback } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useLenis } from '@/components/common/SmoothScrollProvider';
 import { useScrollStore, type RoomId } from '@/store/useScrollStore';
+import { getRouteUrl } from '@/lib/utils';
 
 export interface SmoothScrollOptions {
   offset?: number;
@@ -183,7 +184,7 @@ export function useSmoothScroll() {
 
         if (!targetId || targetId === 'hero') {
           useScrollStore.getState().lockActiveRoom('hero', 3000);
-          window.history.pushState(null, '', '/');
+          window.history.pushState(null, '', getRouteUrl('/'));
           scrollTo(0, {
             onComplete: () => useScrollStore.getState().unlockActiveRoom(),
           });
@@ -199,7 +200,7 @@ export function useSmoothScroll() {
           if (room) {
             useScrollStore.getState().lockActiveRoom(room, 3000);
           }
-          window.history.pushState(null, '', `/#${targetId}`);
+          window.history.pushState(null, '', getRouteUrl(`/#${targetId}`));
           scrollTo(targetId, {
             offset: -60,
             onComplete: () => useScrollStore.getState().unlockActiveRoom(),

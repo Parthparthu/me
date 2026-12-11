@@ -7,20 +7,23 @@
 
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ChevronDown, ArrowRight, Code2, TrendingUp, Layers } from 'lucide-react';
 import { GlassButton } from '@/components/glass/GlassVariants';
-import { LiquidGlass } from '@/components/glass/LiquidGlass';
 import { SculptureHero } from '@/components/ui/liquid-sculpture-hero';
 import { useTheme } from '@/components/ui/ThemeProvider';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { useScrollStore } from '@/store/useScrollStore';
 import { PARALLAX_CONFIG } from '@/lib/parallax-config';
-import { POINTER_REACTIVE_3D } from '@/lib/config';
 import { ScrollCue, EASE_EXPO, SPRING_SNAPPY } from '@/components/motion/MotionPrimitives';
 import { HeroVisualStats } from '@/components/visuals/PictorialWidgets';
-import { cn } from '@/lib/utils';
+import { cn, getRouteUrl } from '@/lib/utils';
 
-const TECH_BADGES = ['React', 'TypeScript', 'Python', 'Next.js', 'Three.js', 'FastAPI', 'PostgreSQL'];
+const TECH_BADGES = ['React', 'TypeScript', 'Python', 'Next.js', 'Three.js', 'FastAPI', 'SQLite'];
+const ENGINEERING_INTERESTS = [
+  { icon: Code2, label: 'Web & Offline-First PWAs' },
+  { icon: TrendingUp, label: 'Financial Data Pipelines' },
+  { icon: Layers, label: '3D Graphics & Systems' },
+];
 
 const heroStagger = {
   hidden: {},
@@ -212,34 +215,26 @@ export function HeroSection() {
           animate="visible"
           className="flex flex-col items-center gap-6"
         >
-          {/* Status badge: 8px radius with emerald liquid glass */}
+          {/* Status badge: 10px radius crisp surface */}
           <motion.div variants={heroItem} className="pointer-events-auto">
-            <LiquidGlass
-              elevation={2}
-              tint="emerald"
-              radius={8}
-              dynamicLight={POINTER_REACTIVE_3D}
-              className="p-0 border border-[var(--success-border)]"
-            >
-              <div className="relative z-10 inline-flex items-center gap-2.5 px-3.5 py-1.5">
-                <span className="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
-                  <span
-                    className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                    style={{ backgroundColor: 'var(--success)' }}
-                  />
-                  <span
-                    className="relative inline-flex rounded-full h-2 w-2"
-                    style={{ backgroundColor: 'var(--success)' }}
-                  />
-                </span>
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-[10px] bg-[var(--bg-secondary)] border border-[var(--success-border)] shadow-[var(--shadow-sm)]">
+              <span className="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
                 <span
-                  className="text-xs font-medium leading-none"
-                  style={{ color: 'var(--success)' }}
-                >
-                  Open to Internships &middot; Greater Noida, Noida, Delhi NCR &amp; Remote
-                </span>
-              </div>
-            </LiquidGlass>
+                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                  style={{ backgroundColor: 'var(--success)' }}
+                />
+                <span
+                  className="relative inline-flex rounded-full h-2 w-2"
+                  style={{ backgroundColor: 'var(--success)' }}
+                />
+              </span>
+              <span
+                className="text-xs font-medium leading-none"
+                style={{ color: 'var(--success)' }}
+              >
+                Open to SWE Internships &middot; Greater Noida, Noida, Delhi NCR &amp; Remote
+              </span>
+            </div>
           </motion.div>
 
           {/* Name */}
@@ -258,25 +253,34 @@ export function HeroSection() {
             Pradyumna
           </motion.h1>
 
-          {/* Role */}
+          {/* Role & Institution */}
           <motion.p
             variants={heroItem}
-            className="text-base md:text-lg font-medium font-mono"
+            className="text-sm sm:text-base md:text-lg font-medium font-mono"
             style={{ color: 'var(--accent)' }}
           >
-            B.Tech CSE (AI/ML) &middot; Software &amp; Web Developer
+            B.Tech CSE (AI/ML) at GL Bajaj ITM &middot; Software &amp; Web Developer
           </motion.p>
 
-          {/* Bio: concise, scannable */}
-          <motion.p
+          {/* Visual Engineering Interests Strip (replaces prose block) */}
+          <motion.div
             variants={heroItem}
-            className="text-base md:text-lg max-w-xl mx-auto leading-relaxed"
-            style={{ color: 'var(--label-secondary)' }}
+            className="flex flex-wrap items-center justify-center gap-2 pointer-events-auto"
+            aria-label="Primary engineering interests"
           >
-            Building practical web apps, offline-first PWAs, and real-time data systems at{' '}
-            <span className="text-[var(--label-primary)] font-medium">GL Bajaj ITM</span>,
-            Greater Noida (2030). Open to SWE internships across Delhi NCR &amp; remote.
-          </motion.p>
+            {ENGINEERING_INTERESTS.map((interest) => {
+              const Icon = interest.icon;
+              return (
+                <div
+                  key={interest.label}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px] bg-[var(--bg-secondary)]/90 border border-[var(--separator)] text-xs font-medium text-[var(--label-secondary)] shadow-[var(--shadow-sm)]"
+                >
+                  <Icon size={14} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
+                  <span>{interest.label}</span>
+                </div>
+              );
+            })}
+          </motion.div>
 
           {/* Pictorial summary stats */}
           <HeroVisualStats />
@@ -297,7 +301,7 @@ export function HeroSection() {
                     duration: 1.25,
                     onComplete: () => {
                       useScrollStore.getState().unlockActiveRoom();
-                      window.history.pushState(null, '', '/#selected-work');
+                      window.history.pushState(null, '', getRouteUrl('/#selected-work'));
                     },
                   });
                 }}
@@ -321,7 +325,7 @@ export function HeroSection() {
                     duration: 1.25,
                     onComplete: () => {
                       useScrollStore.getState().unlockActiveRoom();
-                      window.history.pushState(null, '', '/#contact');
+                      window.history.pushState(null, '', getRouteUrl('/#contact'));
                     },
                   });
                 }}
@@ -331,10 +335,10 @@ export function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* Tech badges: 6px radius liquid glass */}
+          {/* Tech badges: 8px radius */}
           <motion.div
             variants={badgeStagger}
-            className="hidden md:flex flex-wrap justify-center gap-2 mt-4 pointer-events-auto"
+            className="hidden md:flex flex-wrap justify-center gap-2 mt-2 pointer-events-auto"
             aria-label="Core technologies"
           >
             {TECH_BADGES.map((badge) => (
@@ -343,18 +347,11 @@ export function HeroSection() {
                 variants={badgeItem}
                 whileHover={{ y: -2 }}
                 transition={SPRING_SNAPPY}
+                className="px-2.5 py-1 rounded-[8px] bg-[var(--bg-secondary)]/90 border border-[var(--separator)] shadow-[var(--shadow-sm)]"
               >
-                <LiquidGlass
-                  elevation={1}
-                  tint="neutral"
-                  radius={6}
-                  dynamicLight={false}
-                  className="px-2.5 py-1"
-                >
-                  <span className="text-xs font-mono text-[var(--label-secondary)]">
-                    {badge}
-                  </span>
-                </LiquidGlass>
+                <span className="text-xs font-mono text-[var(--label-secondary)]">
+                  {badge}
+                </span>
               </motion.div>
             ))}
           </motion.div>

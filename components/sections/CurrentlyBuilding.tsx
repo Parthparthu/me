@@ -1,19 +1,25 @@
 /**
- * CurrentlyBuilding: Status cards for active technical work and codebases in progress.
+ * CurrentlyBuilding: Development stage pipelines for active builds,
+ * plus currently learning tracks and 2026-2030 engineering direction.
  */
 'use client';
 
 import { motion } from 'framer-motion';
 import { ExternalLink, Hammer, Laptop, Terminal, type LucideIcon } from 'lucide-react';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
-import { BuildingSchematic } from '@/components/visuals/PictorialWidgets';
+import {
+  StagePipelineSchematic,
+  LearningAndDirectionPanel,
+  type BuildStage,
+} from '@/components/visuals/PictorialWidgets';
 
 interface CurrentProject {
   id: string;
   name: string;
   task: string;
-  status: string;
-  progress: number;
+  stage: BuildStage;
+  architectureFlow: string;
+  statusLabel: string;
   icon: LucideIcon;
   url: string;
 }
@@ -22,29 +28,32 @@ const CURRENT_PROJECTS: CurrentProject[] = [
   {
     id: 'oweo',
     name: 'Oweo',
-    task: 'Implementing recurring expense templates and biometric authentication',
-    status: 'Active Development',
-    progress: 78,
+    task: 'Adding recurring expense templates and tightening offline-to-Firestore sync handling.',
+    stage: 'Active Build',
+    architectureFlow: 'IndexedDB <-> Firestore Sync',
+    statusLabel: 'Active Development',
     icon: Laptop,
     url: 'https://github.com/Parthparthu/Oweo',
   },
   {
     id: 'codeclash',
     name: 'CodeClash AI',
-    task: 'Designing sandboxed Python code evaluation and WebSocket match synchronization',
-    status: 'Product Concept',
-    progress: 45,
+    task: 'Designing isolated Python evaluation sandbox boundaries and WebSocket match state.',
+    stage: 'Architecture',
+    architectureFlow: 'Monaco <-> Match WS <-> Sandbox',
+    statusLabel: 'Product Concept',
     icon: Terminal,
     url: 'https://github.com/Parthparthu/MVP',
   },
   {
     id: 'portfolio-v2',
     name: 'Portfolio v2',
-    task: 'Next.js 16 + Tailwind v4 pictorial visuals and curved design system',
-    status: 'In Progress',
-    progress: 92,
+    task: 'Visual-first biography diagrams, static export verification, and dark/light polish.',
+    stage: 'Hardening',
+    architectureFlow: 'Next 16 + Tailwind 4 + R3F',
+    statusLabel: 'Release Hardening',
     icon: Hammer,
-    url: 'https://github.com/Parthparthu',
+    url: 'https://github.com/Parthparthu/me',
   },
 ];
 
@@ -55,7 +64,7 @@ export function CurrentlyBuilding() {
     <section
       id="now"
       className="py-24 px-4 md:px-8 max-w-6xl mx-auto w-full scroll-mt-24"
-      aria-label="Currently Building"
+      aria-label="Currently Building and Learning"
     >
       {/* Header */}
       <motion.div
@@ -67,13 +76,13 @@ export function CurrentlyBuilding() {
       >
         <span className="section-label">
           <span aria-hidden="true">#</span>
-          Now
+          Now &amp; Next
         </span>
         <h2 className="section-title text-[var(--text-primary)] mt-1">
-          Currently Building
+          Currently Building &amp; Direction
         </h2>
         <p className="section-subtitle mt-2">
-          Active engineering tasks, architectural experiments, and commits in progress.
+          Active repositories mapped by concrete development stage alongside current study tracks and 2026 to 2030 direction.
         </p>
       </motion.div>
 
@@ -121,17 +130,26 @@ export function CurrentlyBuilding() {
                     {project.task}
                   </p>
 
-                  <BuildingSchematic id={project.id} progress={project.progress} />
+                  <StagePipelineSchematic
+                    id={project.id}
+                    currentStage={project.stage}
+                    architectureFlow={project.architectureFlow}
+                  />
                 </div>
 
                 {/* Status indicator */}
-                <div className="flex items-center gap-2 pt-4 border-t border-[var(--border-subtle)] font-mono">
-                  <div className="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                <div className="flex items-center justify-between gap-2 pt-4 border-t border-[var(--border-subtle)] font-mono">
+                  <div className="flex items-center gap-2">
+                    <div className="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                    </div>
+                    <span className="text-xs font-medium leading-none text-[var(--text-secondary)]">
+                      {project.statusLabel}
+                    </span>
                   </div>
-                  <span className="text-xs font-medium leading-none text-[var(--text-secondary)]">
-                    {project.status}
+                  <span className="text-[10px] text-[var(--accent)] font-semibold">
+                    {project.stage}
                   </span>
                 </div>
               </LiquidGlass>
@@ -139,6 +157,9 @@ export function CurrentlyBuilding() {
           );
         })}
       </div>
+
+      {/* Currently Learning & Future Direction Panel */}
+      <LearningAndDirectionPanel />
     </section>
   );
 }

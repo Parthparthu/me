@@ -28,6 +28,8 @@ export interface CaseStudy {
   }>;
 }
 
+export type ProjectVisualType = 'screenshot' | 'schematic';
+
 export interface Project {
   id: string;
   slug: string;
@@ -45,6 +47,7 @@ export interface Project {
   liveUrl?: string;
   image?: string;
   imageAlt?: string;
+  visualType?: ProjectVisualType;
   role: string;
   date: string;
   caseStudy: CaseStudy;

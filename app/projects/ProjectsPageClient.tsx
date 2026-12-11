@@ -11,10 +11,11 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, ArrowUpRight, ArrowRight, Maximize2, Layers } from 'lucide-react';
+import { Search, X, ArrowUpRight, ArrowRight, Maximize2 } from 'lucide-react';
 import { Github } from '@/components/icons/SocialIcons';
 import { projects } from '@/data/projects';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
+import { ProjectArchitectureDiagram } from '@/components/visuals/ProjectArchitectureDiagram';
 import { POINTER_REACTIVE_3D } from '@/lib/config';
 import { cn } from '@/lib/utils';
 import type { Project } from '@/types/project';
@@ -348,16 +349,11 @@ export default function ProjectsPageClient() {
                 </button>
               </div>
 
-              {/* Architecture schematic box */}
-              <div className="rounded-xl p-4 mb-5 border border-[var(--border-subtle)] bg-[var(--bg-surface-active)]">
-                <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)] uppercase mb-2">
-                  <Layers size={13} className="text-[var(--accent-primary)]" aria-hidden="true" />
-                  <span>Architecture Pipeline</span>
-                </div>
-                <p className="text-xs font-mono text-[var(--text-secondary)] leading-relaxed">
-                  {expandedProject.caseStudy.architecture}
-                </p>
-              </div>
+              {/* Interactive Architecture Diagram */}
+              <ProjectArchitectureDiagram
+                architecture={expandedProject.caseStudy.architecture}
+                className="mb-5"
+              />
 
               {/* Highlights */}
               <div className="space-y-3 mb-6 text-xs text-[var(--text-secondary)] leading-relaxed">

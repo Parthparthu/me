@@ -20,6 +20,7 @@ import { projects } from '@/data/projects';
 import { useTheme } from '@/components/ui/ThemeProvider';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { useScrollStore } from '@/store/useScrollStore';
+import { getRouteUrl } from '@/lib/utils';
 
 interface CommandItem {
   id: string;
@@ -80,7 +81,7 @@ export function CommandPalette() {
           close();
           if (pathname === '/') {
             useScrollStore.getState().lockActiveRoom('hero', 3000);
-            window.history.pushState(null, '', '/');
+            window.history.pushState(null, '', getRouteUrl('/'));
             scrollTo(0, {
               duration: 1.25,
               onComplete: () => useScrollStore.getState().unlockActiveRoom(),
@@ -106,7 +107,7 @@ export function CommandPalette() {
           close();
           if (pathname === '/') {
             useScrollStore.getState().lockActiveRoom('about', 3000);
-            window.history.pushState(null, '', '/#about');
+            window.history.pushState(null, '', getRouteUrl('/#about'));
             scrollTo('about', {
               offset: -60,
               duration: 1.25,
@@ -126,7 +127,7 @@ export function CommandPalette() {
           close();
           if (pathname === '/') {
             useScrollStore.getState().lockActiveRoom('journey', 3000);
-            window.history.pushState(null, '', '/#journey');
+            window.history.pushState(null, '', getRouteUrl('/#journey'));
             scrollTo('journey', {
               offset: -60,
               duration: 1.25,
@@ -146,7 +147,7 @@ export function CommandPalette() {
           close();
           if (pathname === '/') {
             useScrollStore.getState().lockActiveRoom('contact', 3000);
-            window.history.pushState(null, '', '/#contact');
+            window.history.pushState(null, '', getRouteUrl('/#contact'));
             scrollTo('contact', {
               offset: -60,
               duration: 1.25,

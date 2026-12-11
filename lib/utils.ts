@@ -48,3 +48,12 @@ export function getAssetPath(path: string): string {
   return `${basePath}${cleanPath}`;
 }
 
+/**
+ * Resolves a route path or hash URL preserving configured NEXT_PUBLIC_BASE_PATH
+ * (e.g. '/me' on GitHub Pages) for history.pushState calls.
+ */
+export function getRouteUrl(path: string): string {
+  return getAssetPath(path || '/') || '/';
+}
+
+
