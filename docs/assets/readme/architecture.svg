@@ -1,142 +1,138 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="auto" role="img" aria-label="Portfolio System Architecture and Execution Pipeline">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="100%" height="auto" role="img" aria-label="Portfolio System Architecture and Execution Pipeline">
   <defs>
     <linearGradient id="arch-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#141518" />
-      <stop offset="50%" stop-color="#1C1D20" />
-      <stop offset="100%" stop-color="#151619" />
+      <stop offset="0%" stop-color="#060709" />
+      <stop offset="50%" stop-color="#08090B" />
+      <stop offset="100%" stop-color="#0E1014" />
     </linearGradient>
 
     <linearGradient id="card-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#242529" />
-      <stop offset="100%" stop-color="#1E1F23" />
+      <stop offset="0%" stop-color="#121419" />
+      <stop offset="100%" stop-color="#161920" />
     </linearGradient>
 
     <linearGradient id="line-gold" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFC928" />
+      <stop offset="0%" stop-color="#FFC900" />
       <stop offset="50%" stop-color="#22D3EE" />
       <stop offset="100%" stop-color="#10B981" />
     </linearGradient>
-
-    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.45" />
-    </filter>
   </defs>
 
   <style>
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-    .title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif; font-weight: 700; }
+    .title { font-family: "Kanit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-weight: 800; }
   </style>
 
-  <rect width="1200" height="620" rx="16" fill="url(#arch-bg)" stroke="#2F3136" stroke-width="1.5" />
+  <rect width="1200" height="630" rx="18" fill="url(#arch-bg)" stroke="#242730" stroke-width="1.5" />
 
   <!-- Header -->
   <g transform="translate(48, 42)">
-    <text x="0" y="0" fill="#FFC928" font-size="11.5" font-weight="700" letter-spacing="0.16em" class="mono">
-      VERIFIED CODEBASE ARCHITECTURE · NEXT.JS 16 + REACT 19 + WEBGL2
+    <text x="0" y="0" fill="#FFC900" font-size="11.5" font-weight="700" letter-spacing="0.16em" class="mono">
+      VERIFIED CODEBASE ARCHITECTURE · NEXT.JS 16 + REACT 19 + MOTION + GSAP + WEBGL2
     </text>
-    <text x="0" y="28" fill="#F2F4F1" font-size="24" class="title">
+    <text x="0" y="30" fill="#F5F3EF" font-size="25" class="title">
       How Everything Connects Under the Hood
     </text>
   </g>
 
   <!-- Trunk Connectors -->
-  <path d="M 600, 168 L 600, 206" stroke="url(#line-gold)" stroke-width="2" stroke-dasharray="4 4" />
-  <path d="M 218, 206 L 982, 206" stroke="url(#line-gold)" stroke-width="1.8" />
-  <path d="M 218, 206 L 218, 232" stroke="#FFC928" stroke-width="1.8" />
-  <path d="M 600, 206 L 600, 232" stroke="#22D3EE" stroke-width="1.8" />
-  <path d="M 982, 206 L 982, 232" stroke="#10B981" stroke-width="1.8" />
+  <path d="M 600, 172 L 600, 208" stroke="url(#line-gold)" stroke-width="2" stroke-dasharray="4 4" />
+  <path d="M 218, 208 L 982, 208" stroke="url(#line-gold)" stroke-width="1.8" />
+  <path d="M 218, 208 L 218, 234" stroke="#FFC900" stroke-width="1.8" />
+  <path d="M 600, 208 L 600, 234" stroke="#22D3EE" stroke-width="1.8" />
+  <path d="M 982, 208 L 982, 234" stroke="#10B981" stroke-width="1.8" />
 
-  <path d="M 218, 408 L 218, 434" stroke="#FFC928" stroke-width="1.6" stroke-dasharray="4 4" />
-  <path d="M 600, 408 L 600, 434" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="4 4" />
-  <path d="M 982, 408 L 982, 434" stroke="#10B981" stroke-width="1.6" stroke-dasharray="4 4" />
-  <path d="M 218, 434 L 982, 434" stroke="url(#line-gold)" stroke-width="1.6" />
-  <path d="M 600, 434 L 600, 460" stroke="#F97316" stroke-width="2" />
+  <path d="M 218, 412 L 218, 438" stroke="#FFC900" stroke-width="1.6" stroke-dasharray="4 4" />
+  <path d="M 600, 412 L 600, 438" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="4 4" />
+  <path d="M 982, 412 L 982, 438" stroke="#10B981" stroke-width="1.6" stroke-dasharray="4 4" />
+  <path d="M 218, 438 L 982, 438" stroke="url(#line-gold)" stroke-width="1.6" />
+  <path d="M 600, 438 L 600, 464" stroke="#F97316" stroke-width="2" />
 
-  <!-- LAYER 1: App Router & Zero-FOUC Shell -->
-  <g transform="translate(120, 88)" filter="url(#card-shadow)">
-    <rect width="960" height="80" rx="12" fill="url(#card-bg)" stroke="#FFC928" stroke-opacity="0.55" stroke-width="1.5" />
-    <rect x="0" y="0" width="6" height="80" rx="3" fill="#FFC928" />
-    <text x="26" y="28" fill="#FFC928" font-size="11" font-weight="700" letter-spacing="0.12em" class="mono">
-      LAYER 1 · ROOT SHELL &amp; RUNTIME PROVIDERS (app/layout.tsx)
+  <!-- LAYER 1: Root Shell -->
+  <g transform="translate(80, 92)">
+    <rect width="1040" height="80" rx="14" fill="url(#card-bg)" stroke="#FFC900" stroke-opacity="0.6" stroke-width="1.5" />
+    <rect x="0" y="0" width="6" height="80" rx="3" fill="#FFC900" />
+    <text x="26" y="28" fill="#FFC900" font-size="11" font-weight="700" letter-spacing="0.12em" class="mono">
+      LAYER 1 · ZERO-FOUC ROOT SHELL &amp; FLUID NAVIGATION (app/layout.tsx · Header.tsx)
     </text>
-    <text x="26" y="54" fill="#F2F4F1" font-size="15" font-weight="600" class="sans">
-      Zero-FOUC data-theme Script  ·  ThemeProvider (Graphite / Cloud / Sunshine)  ·  Lenis Real-Timestamp SmoothScroll  ·  Cmd+K Palette
+    <text x="26" y="54" fill="#F5F3EF" font-size="14.5" font-weight="600" class="sans">
+      Inline Theme Script (#08090B / #F5F3EF)  ·  Kanit + Geist Fonts  ·  Lenis SmoothScroll  ·  Floating Island Nav &amp; Cmd+K Palette
     </text>
   </g>
 
-  <!-- LAYER 2A: WebGL2 & R3F Graphics -->
-  <g transform="translate(48, 232)" filter="url(#card-shadow)">
-    <rect width="340" height="176" rx="12" fill="url(#card-bg)" stroke="#FFC928" stroke-opacity="0.45" stroke-width="1.5" />
-    <circle cx="24" cy="26" r="5" fill="#FFC928" />
-    <text x="38" y="30" fill="#FFC928" font-size="11" font-weight="700" letter-spacing="0.08em" class="mono">
-      1. GRAPHICS &amp; GPGPU
+  <!-- LAYER 2A: Homepage Motion & Sticky Deck -->
+  <g transform="translate(48, 234)">
+    <rect width="340" height="178" rx="14" fill="url(#card-bg)" stroke="#FFC900" stroke-opacity="0.5" stroke-width="1.5" />
+    <circle cx="24" cy="26" r="5" fill="#FFC900" />
+    <text x="38" y="30" fill="#FFC900" font-size="11" font-weight="700" letter-spacing="0.08em" class="mono">
+      1. HOMEPAGE MOTION &amp; DECK
     </text>
-    <text x="24" y="58" fill="#F2F4F1" font-size="16" class="title">
-      SculptureHero &amp; R3F Scene
+    <text x="24" y="58" fill="#F5F3EF" font-size="16" class="title">
+      Hero, Reel &amp; Sticky Deck
     </text>
-    <text x="24" y="84" fill="#C6C9C4" font-size="12.5" class="sans">• ~100k WebGL2 particles + corner auto-keying</text>
-    <text x="24" y="106" fill="#C6C9C4" font-size="12.5" class="sans">• Persistent R3F canvas (Work / Skills / Contact)</text>
-    <text x="24" y="128" fill="#C6C9C4" font-size="12.5" class="sans">• detect-gpu adaptive DPR (capped at 1.5)</text>
-    <text x="24" y="150" fill="#9B9E9A" font-size="11.5" class="mono">liquid-sculpture-hero.tsx · SceneCanvas.tsx</text>
+    <text x="24" y="84" fill="#CBC8C1" font-size="12.5" class="sans">• SplitText, ShinyText, GlareHover, Magnet</text>
+    <text x="24" y="106" fill="#CBC8C1" font-size="12.5" class="sans">• Dual-row scroll-linked WorkReelSection</text>
+    <text x="24" y="128" fill="#CBC8C1" font-size="12.5" class="sans">• Sticky-stacking 01-03 flagship cards</text>
+    <text x="24" y="154" fill="#96938C" font-size="11" class="mono">HeroSection · WorkReel · SelectedWork</text>
   </g>
 
-  <!-- LAYER 2B: Motion & Surfaces -->
-  <g transform="translate(430, 232)" filter="url(#card-shadow)">
-    <rect width="340" height="176" rx="12" fill="url(#card-bg)" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.5" />
+  <!-- LAYER 2B: Capabilities & Interactive /demos Lab -->
+  <g transform="translate(430, 234)">
+    <rect width="340" height="178" rx="14" fill="url(#card-bg)" stroke="#22D3EE" stroke-opacity="0.5" stroke-width="1.5" />
     <circle cx="24" cy="26" r="5" fill="#22D3EE" />
     <text x="38" y="30" fill="#22D3EE" font-size="11" font-weight="700" letter-spacing="0.08em" class="mono">
-      2. MOTION &amp; INTERACTION
+      2. CAPABILITIES &amp; /DEMOS LAB
     </text>
-    <text x="24" y="58" fill="#F2F4F1" font-size="16" class="title">
-      React Bits + MotionSites Craft
+    <text x="24" y="58" fill="#F5F3EF" font-size="16" class="title">
+      WebGL2 Sculpture &amp; Euler 3D
     </text>
-    <text x="24" y="84" fill="#C6C9C4" font-size="12.5" class="sans">• Magnet spring physics &amp; BlurText reveal</text>
-    <text x="24" y="106" fill="#C6C9C4" font-size="12.5" class="sans">• StickyProjectSlot scale-down deck on md+</text>
-    <text x="24" y="128" fill="#C6C9C4" font-size="12.5" class="sans">• Euler 3D matrix &amp; holographic AwardBadge</text>
-    <text x="24" y="150" fill="#9B9E9A" font-size="11.5" class="mono">Magnet.tsx · BlurText.tsx · award-badge.tsx</text>
+    <text x="24" y="84" fill="#CBC8C1" font-size="12.5" class="sans">• Word-opacity scroll manifesto + 01-04 sheet</text>
+    <text x="24" y="106" fill="#CBC8C1" font-size="12.5" class="sans">• ~100k WebGL2 GPGPU particles on /demos</text>
+    <text x="24" y="128" fill="#CBC8C1" font-size="12.5" class="sans">• 4x4 Euler perspective AwardBadge</text>
+    <text x="24" y="154" fill="#96938C" font-size="11" class="mono">AboutSection · liquid-sculpture-hero.tsx</text>
   </g>
 
-  <!-- LAYER 2C: Data & Accessibility -->
-  <g transform="translate(812, 232)" filter="url(#card-shadow)">
-    <rect width="340" height="176" rx="12" fill="url(#card-bg)" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5" />
+  <!-- LAYER 2C: Verified Data, Certs & Contact -->
+  <g transform="translate(812, 234)">
+    <rect width="340" height="178" rx="14" fill="url(#card-bg)" stroke="#10B981" stroke-opacity="0.5" stroke-width="1.5" />
     <circle cx="24" cy="26" r="5" fill="#10B981" />
     <text x="38" y="30" fill="#10B981" font-size="11" font-weight="700" letter-spacing="0.08em" class="mono">
-      3. DATA, FORMS &amp; ROUTES
+      3. DATA, CERTS &amp; CONTACT
     </text>
-    <text x="24" y="58" fill="#F2F4F1" font-size="16" class="title">
-      Case Studies, Certs &amp; Contact
+    <text x="24" y="58" fill="#F5F3EF" font-size="16" class="title">
+      Case Studies, Certs &amp; GitHub
     </text>
-    <text x="24" y="84" fill="#C6C9C4" font-size="12.5" class="sans">• 10 documented projects (/projects/[slug])</text>
-    <text x="24" y="106" fill="#C6C9C4" font-size="12.5" class="sans">• Prebuild GitHub activity JSON snapshot</text>
-    <text x="24" y="128" fill="#C6C9C4" font-size="12.5" class="sans">• Static contact (Formspree / Web3Forms / mailto)</text>
-    <text x="24" y="150" fill="#9B9E9A" font-size="11.5" class="mono">data/projects.ts · ContactSection.tsx</text>
+    <text x="24" y="84" fill="#CBC8C1" font-size="12.5" class="sans">• 10 projects + interactive pipeline diagram</text>
+    <text x="24" y="106" fill="#CBC8C1" font-size="12.5" class="sans">• WMC 2023 Bronze + 7 verified certs</text>
+    <text x="24" y="128" fill="#CBC8C1" font-size="12.5" class="sans">• Live GitHub CountUp + validated Contact</text>
+    <text x="24" y="154" fill="#96938C" font-size="11" class="mono">data/projects.ts · NowAndGitHubSection</text>
   </g>
 
-  <!-- LAYER 3: Static Build, Verification & GitHub Pages -->
-  <g transform="translate(120, 460)" filter="url(#card-shadow)">
-    <rect width="960" height="114" rx="12" fill="url(#card-bg)" stroke="#F97316" stroke-opacity="0.55" stroke-width="1.5" />
-    <rect x="0" y="0" width="6" height="114" rx="3" fill="#F97316" />
+  <!-- LAYER 3: Verification & GitHub Pages -->
+  <g transform="translate(80, 464)">
+    <rect width="1040" height="118" rx="14" fill="url(#card-bg)" stroke="#F97316" stroke-opacity="0.6" stroke-width="1.5" />
+    <rect x="0" y="0" width="6" height="118" rx="3" fill="#F97316" />
     <text x="26" y="28" fill="#FB923C" font-size="11" font-weight="700" letter-spacing="0.12em" class="mono">
       LAYER 3 · VERIFICATION &amp; STATIC DEPLOYMENT PIPELINE (.github/workflows/deploy.yml)
     </text>
 
-    <g transform="translate(26, 44)">
-      <rect x="0" y="0" width="208" height="48" rx="8" fill="#1C1D20" stroke="#FFC928" stroke-opacity="0.35" />
-      <text x="14" y="20" fill="#FFC928" font-size="11" font-weight="700" class="mono">1. QUALITY GATES</text>
-      <text x="14" y="37" fill="#C6C9C4" font-size="11.5" class="sans">typecheck · lint · standards</text>
+    <g transform="translate(26, 46)">
+      <rect x="0" y="0" width="232" height="50" rx="10" fill="#08090B" stroke="#FFC900" stroke-opacity="0.45" />
+      <text x="14" y="21" fill="#FFC900" font-size="11" font-weight="700" class="mono">1. QUALITY GATES</text>
+      <text x="14" y="38" fill="#CBC8C1" font-size="11.5" class="sans">tsc --noEmit · eslint .</text>
 
-      <rect x="230" y="0" width="218" height="48" rx="8" fill="#1C1D20" stroke="#22D3EE" stroke-opacity="0.35" />
-      <text x="244" y="20" fill="#22D3EE" font-size="11" font-weight="700" class="mono">2. PREBUILD SNAPSHOT</text>
-      <text x="244" y="37" fill="#C6C9C4" font-size="11.5" class="sans">fetch-github-activity.mjs</text>
+      <rect x="252" y="0" width="238" height="50" rx="10" fill="#08090B" stroke="#22D3EE" stroke-opacity="0.45" />
+      <text x="266" y="21" fill="#22D3EE" font-size="11" font-weight="700" class="mono">2. PREBUILD SNAPSHOT</text>
+      <text x="266" y="38" fill="#CBC8C1" font-size="11.5" class="sans">fetch-github-activity.mjs</text>
 
-      <rect x="470" y="0" width="210" height="48" rx="8" fill="#1C1D20" stroke="#10B981" stroke-opacity="0.35" />
-      <text x="484" y="20" fill="#10B981" font-size="11" font-weight="700" class="mono">3. NEXT STATIC EXPORT</text>
-      <text x="484" y="37" fill="#C6C9C4" font-size="11.5" class="sans">21 SSG routes into ./out</text>
+      <rect x="510" y="0" width="232" height="50" rx="10" fill="#08090B" stroke="#10B981" stroke-opacity="0.45" />
+      <text x="524" y="21" fill="#10B981" font-size="11" font-weight="700" class="mono">3. STATIC EXPORT</text>
+      <text x="524" y="38" fill="#CBC8C1" font-size="11.5" class="sans">21 SSG routes into ./out</text>
 
-      <rect x="702" y="0" width="208" height="48" rx="8" fill="#1C1D20" stroke="#F97316" stroke-opacity="0.4" />
-      <text x="716" y="20" fill="#FB923C" font-size="11" font-weight="700" class="mono">4. GITHUB PAGES</text>
-      <text x="716" y="37" fill="#C6C9C4" font-size="11.5" class="sans">deploy-pages@v4 (/me)</text>
+      <rect x="762" y="0" width="226" height="50" rx="10" fill="#08090B" stroke="#F97316" stroke-opacity="0.45" />
+      <text x="776" y="21" fill="#FB923C" font-size="11" font-weight="700" class="mono">4. GITHUB PAGES</text>
+      <text x="776" y="38" fill="#CBC8C1" font-size="11.5" class="sans">deploy-pages@v4 (/me)</text>
     </g>
   </g>
 </svg>

@@ -1,139 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="auto" role="img" aria-label="Pradyumna Portfolio Hero Banner - Light Mode">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" height="auto" role="img" aria-label="Pradyumna Portfolio Hero Banner - Light Mode">
   <defs>
-    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F2F4F1" />
+    <linearGradient id="bg-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F3EF" />
       <stop offset="55%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#E6E9E4" />
+      <stop offset="100%" stop-color="#ECE9E2" />
     </linearGradient>
 
-    <radialGradient id="sun-aura-light" cx="76%" cy="46%" r="48%">
-      <stop offset="0%" stop-color="#FFC928" stop-opacity="0.34" />
-      <stop offset="50%" stop-color="#F97316" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#F2F4F1" stop-opacity="0" />
+    <radialGradient id="gold-aura-l" cx="78%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#FFC900" stop-opacity="0.34" />
+      <stop offset="45%" stop-color="#F97316" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#F5F3EF" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="teal-aura-light" cx="18%" cy="85%" r="52%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.14" />
-      <stop offset="55%" stop-color="#10B981" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#F2F4F1" stop-opacity="0" />
+    <radialGradient id="cyan-aura-l" cx="18%" cy="84%" r="52%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.14" />
+      <stop offset="55%" stop-color="#059669" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#F5F3EF" stop-opacity="0" />
     </radialGradient>
 
-    <linearGradient id="ribbon-gold-l" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#D97706" />
-      <stop offset="35%" stop-color="#FFC928" />
-      <stop offset="70%" stop-color="#EA580C" />
+    <linearGradient id="ring-gold-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFC900" />
+      <stop offset="50%" stop-color="#D97706" />
       <stop offset="100%" stop-color="#0284C7" />
     </linearGradient>
 
-    <linearGradient id="ribbon-prism-l" x1="100%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="ring-prism-l" x1="100%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#0284C7" />
-      <stop offset="35%" stop-color="#059669" />
-      <stop offset="70%" stop-color="#D97706" />
-      <stop offset="100%" stop-color="#EA580C" />
+      <stop offset="45%" stop-color="#059669" />
+      <stop offset="85%" stop-color="#FFC900" />
     </linearGradient>
 
-    <linearGradient id="sculpture-fill-l" x1="0%" y1="20%" x2="100%" y2="80%">
-      <stop offset="0%" stop-color="#FFC928" stop-opacity="0.28" />
-      <stop offset="50%" stop-color="#0EA5E9" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.18" />
-    </linearGradient>
-
-    <linearGradient id="border-spectrum-l" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#946600" stop-opacity="0.45" />
-      <stop offset="40%" stop-color="#FFC928" stop-opacity="0.75" />
-      <stop offset="75%" stop-color="#0284C7" stop-opacity="0.40" />
-      <stop offset="100%" stop-color="#059669" stop-opacity="0.35" />
+    <linearGradient id="border-vibrant-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8A6500" stop-opacity="0.50" />
+      <stop offset="35%" stop-color="#FFC900" stop-opacity="0.85" />
+      <stop offset="70%" stop-color="#0284C7" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.45" />
     </linearGradient>
   </defs>
 
   <style>
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-    .display { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif; font-weight: 800; }
+    .display { font-family: "Kanit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-weight: 900; }
   </style>
 
-  <!-- Base Canvas -->
-  <rect width="1200" height="420" rx="18" fill="url(#bg-light)" />
-  <rect width="1200" height="420" rx="18" fill="url(#sun-aura-light)" />
-  <rect width="1200" height="420" rx="18" fill="url(#teal-aura-light)" />
+  <rect width="1200" height="440" rx="22" fill="url(#bg-paper)" />
+  <rect width="1200" height="440" rx="22" fill="url(#gold-aura-l)" />
+  <rect width="1200" height="440" rx="22" fill="url(#cyan-aura-l)" />
 
-  <!-- Architectural Grid -->
-  <g stroke="#1C1D20" stroke-opacity="0.055" stroke-width="1">
-    <line x1="120" y1="0" x2="120" y2="420" />
-    <line x1="300" y1="0" x2="300" y2="420" />
-    <line x1="480" y1="0" x2="480" y2="420" />
-    <line x1="660" y1="0" x2="660" y2="420" />
-    <line x1="840" y1="0" x2="840" y2="420" />
-    <line x1="1020" y1="0" x2="1020" y2="420" />
-    <line x1="0" y1="84" x2="1200" y2="84" />
-    <line x1="0" y1="168" x2="1200" y2="168" />
-    <line x1="0" y1="252" x2="1200" y2="252" />
-    <line x1="0" y1="336" x2="1200" y2="336" />
+  <g stroke="#08090B" stroke-opacity="0.055" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="440" />
+    <line x1="300" y1="0" x2="300" y2="440" />
+    <line x1="480" y1="0" x2="480" y2="440" />
+    <line x1="660" y1="0" x2="660" y2="440" />
+    <line x1="840" y1="0" x2="840" y2="440" />
+    <line x1="1020" y1="0" x2="1020" y2="440" />
+    <line x1="0" y1="88" x2="1200" y2="88" />
+    <line x1="0" y1="176" x2="1200" y2="176" />
+    <line x1="0" y1="264" x2="1200" y2="264" />
+    <line x1="0" y1="352" x2="1200" y2="352" />
   </g>
 
-  <!-- Right Artwork: Liquid Sculpture Vector -->
-  <g transform="translate(890, 212)">
-    <ellipse cx="0" cy="0" rx="205" ry="96" fill="none" stroke="#946600" stroke-opacity="0.24" stroke-width="1.4" stroke-dasharray="6 8" transform="rotate(-22)" />
-    <ellipse cx="0" cy="0" rx="165" ry="74" fill="none" stroke="#0284C7" stroke-opacity="0.24" stroke-width="1.4" transform="rotate(28)" />
-    <ellipse cx="0" cy="0" rx="115" ry="52" fill="none" stroke="#059669" stroke-opacity="0.22" stroke-width="1.2" transform="rotate(-8)" />
+  <g transform="translate(905, 220)">
+    <ellipse cx="0" cy="0" rx="205" ry="96" fill="none" stroke="#0284C7" stroke-opacity="0.30" stroke-width="1.4" stroke-dasharray="7 7" transform="rotate(-20)">
+      <animateTransform attributeName="transform" type="rotate" from="-20 0 0" to="340 0 0" dur="36s" repeatCount="indefinite" />
+    </ellipse>
+    <ellipse cx="0" cy="0" rx="176" ry="82" fill="none" stroke="#059669" stroke-opacity="0.28" stroke-width="1.3" transform="rotate(26)">
+      <animateTransform attributeName="transform" type="rotate" from="26 0 0" to="-334 0 0" dur="28s" repeatCount="indefinite" />
+    </ellipse>
 
-    <path d="M-185,22 C-120,-115 20,-145 125,-65 C195,-12 175,112 95,126 C-15,146 -130,88 -185,22 Z"
-          fill="url(#sculpture-fill-l)" stroke="url(#ribbon-gold-l)" stroke-width="3.2" />
-    <path d="M-160,-46 C-65,-145 85,-112 148,-24 C192,48 118,142 22,130 C-68,118 -155,48 -160,-46 Z"
-          fill="none" stroke="url(#ribbon-prism-l)" stroke-width="2.4" opacity="0.88" />
-    <path d="M-118,14 C-68,-68 18,-86 82,-36 C126,-2 98,64 44,72 C-24,82 -95,46 -118,14 Z"
-          fill="none" stroke="#1C1D20" stroke-opacity="0.35" stroke-width="1.4" />
+    <circle cx="0" cy="0" r="134" fill="#08090B" stroke="#22252C" stroke-width="2" />
+    <circle cx="0" cy="0" r="112" fill="#121419" stroke="url(#ring-gold-l)" stroke-width="3.2" />
+    <circle cx="0" cy="0" r="88" fill="#08090B" stroke="url(#ring-prism-l)" stroke-width="2.2" />
+    <circle cx="0" cy="0" r="64" fill="#121419" stroke="#FFC900" stroke-width="2.6" />
+    <circle cx="0" cy="0" r="40" fill="#08090B" stroke="#F5F3EF" stroke-opacity="0.25" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="16" fill="#FFC900">
+      <animate attributeName="opacity" values="0.75;1;0.75" dur="3.5s" repeatCount="indefinite" />
+    </circle>
 
-    <circle cx="-170" cy="-38" r="3" fill="#0284C7" opacity="0.9" />
-    <circle cx="-132" cy="-98" r="4" fill="#D97706" opacity="0.95" />
-    <circle cx="-55" cy="-134" r="2.5" fill="#059669" opacity="0.85" />
-    <circle cx="48" cy="-126" r="4.2" fill="#FFC928" stroke="#1C1D20" stroke-width="1" />
-    <circle cx="132" cy="-82" r="3" fill="#EA580C" opacity="0.9" />
-    <circle cx="176" cy="-18" r="3.5" fill="#0284C7" opacity="0.85" />
-    <circle cx="148" cy="78" r="4" fill="#FFC928" stroke="#1C1D20" stroke-width="1" />
-    <circle cx="52" cy="134" r="2.8" fill="#059669" opacity="0.85" />
+    <circle cx="-176" cy="-42" r="4" fill="#0284C7" />
+    <circle cx="-140" cy="-108" r="4.5" fill="#D97706" />
+    <circle cx="136" cy="-94" r="4" fill="#EA580C" />
+    <circle cx="182" cy="18" r="4" fill="#059669" />
+    <circle cx="118" cy="120" r="4.5" fill="#FFC900" stroke="#08090B" stroke-width="1" />
+    <circle cx="-118" cy="116" r="3.5" fill="#0284C7" />
   </g>
 
-  <!-- Left Editorial Content -->
-  <g transform="translate(64, 72)">
-    <rect x="0" y="0" width="332" height="30" rx="8" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.45" stroke-width="1" />
-    <circle cx="18" cy="15" r="4.5" fill="#059669" />
-    <text x="32" y="19" fill="#059669" font-size="11.5" font-weight="700" letter-spacing="0.06em" class="mono">
-      NEXT.JS 16 · WEBGL2 · STATIC EXPORT
+  <g transform="translate(64, 66)">
+    <rect x="0" y="0" width="386" height="32" rx="16" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.45" stroke-width="1.2" />
+    <circle cx="18" cy="16" r="4.5" fill="#059669" />
+    <text x="34" y="20" fill="#059669" font-size="11.5" font-weight="700" letter-spacing="0.08em" class="mono">
+      NEXT.JS 16 · REACT 19 · WEBGL2 · 21 SSG
     </text>
 
-    <text x="0" y="96" fill="#1C1D20" font-size="62" letter-spacing="-0.035em" class="display">
-      Pradyumna
+    <text x="0" y="106" fill="#08090B" font-size="68" letter-spacing="-0.03em" class="display">
+      PRADYUMNA
     </text>
 
-    <text x="0" y="136" fill="#946600" font-size="19" font-weight="700" letter-spacing="-0.01em" class="sans">
-      Software &amp; Web Developer · B.Tech CSE (AI/ML)
+    <text x="0" y="146" fill="#8A6500" font-size="19.5" font-weight="700" letter-spacing="0.02em" class="sans">
+      Software &amp; Web Developer · B.Tech CSE (AI/ML) at GL Bajaj ITM
     </text>
 
-    <text x="0" y="174" fill="#41444A" font-size="15.5" class="sans">
-      Interactive WebGL2 liquid particle simulation (~100k particles), Three.js R3F
+    <text x="0" y="186" fill="#34363C" font-size="15.5" class="sans">
+      Midnight Black (#08090B), Pure White (#F5F3EF) &amp; Golden Yellow (#FFC900)
     </text>
-    <text x="0" y="198" fill="#41444A" font-size="15.5" class="sans">
-      multi-room scene, sticky case-study deck, and zero-FOUC Graphite/Sunshine UI.
+    <text x="0" y="210" fill="#34363C" font-size="15.5" class="sans">
+      portfolio with MotionSites scroll reels, sticky case-study deck &amp; WebGL2 lab.
     </text>
 
-    <g transform="translate(0, 232)">
-      <rect x="0" y="0" width="142" height="32" rx="8" fill="#FFC928" stroke="#1C1D20" stroke-opacity="0.18" stroke-width="1" />
-      <text x="71" y="20" text-anchor="middle" fill="#1C1D20" font-size="12" font-weight="700" class="mono">
-        #FFC928 ACCENT
+    <g transform="translate(0, 248)">
+      <rect x="0" y="0" width="144" height="34" rx="17" fill="#FFC900" stroke="#08090B" stroke-opacity="0.2" stroke-width="1" />
+      <text x="72" y="21" text-anchor="middle" fill="#08090B" font-size="12" font-weight="800" class="mono">
+        #FFC900 GOLD
       </text>
 
-      <rect x="154" y="0" width="136" height="32" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.45" stroke-width="1" />
-      <text x="222" y="20" text-anchor="middle" fill="#0369A1" font-size="12" font-weight="700" class="mono">
-        21 SSG PAGES
+      <rect x="156" y="0" width="144" height="34" rx="17" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.5" stroke-width="1.2" />
+      <text x="228" y="21" text-anchor="middle" fill="#0369A1" font-size="12" font-weight="700" class="mono">
+        REACT BITS
       </text>
 
-      <rect x="302" y="0" width="142" height="32" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-opacity="0.45" stroke-width="1" />
-      <text x="373" y="20" text-anchor="middle" fill="#C2410C" font-size="12" font-weight="700" class="mono">
+      <rect x="312" y="0" width="154" height="34" rx="17" fill="#FFFFFF" stroke="#EA580C" stroke-opacity="0.5" stroke-width="1.2" />
+      <text x="389" y="21" text-anchor="middle" fill="#C2410C" font-size="12" font-weight="700" class="mono">
         WMC 2023 BRONZE
       </text>
     </g>
   </g>
 
-  <rect x="1" y="1" width="1198" height="418" rx="17" fill="none" stroke="url(#border-spectrum-l)" stroke-width="1.5" />
+  <rect x="1" y="1" width="1198" height="438" rx="21" fill="none" stroke="url(#border-vibrant-l)" stroke-width="1.75" />
 </svg>
