@@ -15,8 +15,8 @@ export function ShinyButton({
   children,
   onClick,
   className = "",
-  shinyColor = "var(--accent, #22D3EE)",
-  shinySubtleColor = "var(--accent-hover, #67E8F9)",
+  shinyColor = "var(--accent, #FFC928)",
+  shinySubtleColor = "var(--accent-hover, #FFD65C)",
   type = "button",
   ...props
 }: ShinyButtonProps) {
@@ -49,9 +49,9 @@ export function ShinyButton({
     }
 
     .${buttonClass} {
-      --shiny-cta-bg: var(--bg-primary, #060B18);
-      --shiny-cta-bg-subtle: var(--bg-secondary, #0E1626);
-      --shiny-cta-fg: var(--label-primary, #F2F5FA);
+      --shiny-cta-bg: var(--bg-primary, #1C1D20);
+      --shiny-cta-bg-subtle: var(--bg-secondary, #242529);
+      --shiny-cta-fg: var(--label-primary, #F2F4F1);
       --shiny-cta-highlight: ${shinyColor};
       --shiny-cta-highlight-subtle: ${shinySubtleColor};
       --animation: gradient-angle-${uniqueId} linear infinite;
@@ -175,8 +175,8 @@ export function ShinyButton({
       --gradient-percent-${uniqueId}: 20%;
       --gradient-angle-offset-${uniqueId}: 95deg;
       --gradient-shine-${uniqueId}: var(--shiny-cta-highlight-subtle);
-      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.3),
-                  0 0 24px rgba(34, 211, 238, 0.25);
+      box-shadow: inset 0 0 0 1px rgba(255, 201, 40, 0.35),
+                  0 0 24px rgba(255, 201, 40, 0.25);
     }
 
     .${buttonClass}:is(:hover, :focus-visible),
@@ -216,7 +216,7 @@ export function ShinyButton({
       <style dangerouslySetInnerHTML={{ __html: styles }} />
       <button
         type={type}
-        className={cn(buttonClass, "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#22D3EE)]", className)}
+        className={cn(buttonClass, "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#FFC928)]", className)}
         onClick={onClick}
         {...props}
       >

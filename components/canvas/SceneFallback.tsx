@@ -13,13 +13,13 @@ export function SceneFallback() {
       <div
         className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(255,201,40,0.12) 0%, transparent 70%)',
         }}
       />
       <div
         className="absolute top-2/3 left-1/3 w-80 h-80 rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(28,29,32,0.08) 0%, transparent 70%)',
         }}
       />
     </div>

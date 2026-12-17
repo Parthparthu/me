@@ -52,9 +52,9 @@ export function ParticleDust() {
       </bufferGeometry>
       <pointsMaterial
         size={0.06}
-        color={isDark ? '#22D3EE' : '#0369A1'}
+        color={isDark ? '#FFC928' : '#946600'}
         transparent
-        opacity={isDark ? 0.45 : 0.32}
+        opacity={isDark ? 0.42 : 0.30}
         sizeAttenuation
         blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
         depthWrite={false}

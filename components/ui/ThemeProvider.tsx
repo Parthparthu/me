@@ -73,7 +73,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.style.colorScheme = zustandTheme;
 
     // Update meta theme-color
-    const themeColor = zustandTheme === 'dark' ? '#060B18' : '#F6F8FB';
+    const themeColor = zustandTheme === 'dark' ? '#1C1D20' : '#F2F4F1';
     const metaThemeColors = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
     if (metaThemeColors.length > 0) {
       metaThemeColors.forEach((m) => m.setAttribute('content', themeColor));

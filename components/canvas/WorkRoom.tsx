@@ -9,13 +9,13 @@ import { useMouseParallax } from '@/hooks/useMouseParallax';
 import { POINTER_REACTIVE_3D } from '@/lib/config';
 import { projects } from '@/data/projects';
 
-// Project accent colors (strictly non-purple)
+// Project accent colors (Graphite, Sunshine Yellow, Cloud, Emerald)
 const PROJECT_ACCENTS: Record<string, { primary: string; secondary: string }> = {
   oweo: { primary: '#10b981', secondary: '#059669' },
-  numora: { primary: '#22D3EE', secondary: '#0369A1' },
-  insidertracker: { primary: '#F59E0B', secondary: '#B45309' },
-  'codeclash-ai': { primary: '#67E8F9', secondary: '#22D3EE' },
-  stockscreener: { primary: '#0369A1', secondary: '#075985' },
+  numora: { primary: '#FFC928', secondary: '#946600' },
+  insidertracker: { primary: '#FFC928', secondary: '#D99B00' },
+  'codeclash-ai': { primary: '#F2F4F1', secondary: '#C6C9C4' },
+  stockscreener: { primary: '#946600', secondary: '#755000' },
 };
 
 function FloatingProjectPanel({
@@ -32,7 +32,7 @@ function FloatingProjectPanel({
   const isDark = theme === 'dark';
 
   const pointer = useMouseParallax();
-  const colors = PROJECT_ACCENTS[projectSlug] || { primary: '#22D3EE', secondary: '#0369A1' };
+  const colors = PROJECT_ACCENTS[projectSlug] || { primary: '#FFC928', secondary: '#946600' };
 
   useFrame((state, delta) => {
     if (!meshRef.current) return;
@@ -63,7 +63,7 @@ function FloatingProjectPanel({
           metalness={0.12}
           clearcoat={1.0}
           clearcoatRoughness={0.06}
-          color={isDark ? '#0E1626' : '#FFFFFF'}
+          color={isDark ? '#242529' : '#FFFFFF'}
           emissive={colors.primary}
           emissiveIntensity={isDark ? 0.15 : 0.08}
           transparent
@@ -141,11 +141,11 @@ export function WorkRoom() {
         </Float>
       ))}
 
-      {/* Spatial backdrop glow: luminous sky in light mode, dark navy in dark */}
+      {/* Spatial backdrop glow: soft cloud in light mode, deep graphite in dark */}
       <mesh position={[0, -9, -3.5]}>
         <planeGeometry args={[14, 8]} />
         <meshBasicMaterial
-          color={isDark ? '#060B18' : '#F6F8FB'}
+          color={isDark ? '#1C1D20' : '#F2F4F1'}
           transparent
           opacity={isDark ? 0.25 : 0.45}
         />

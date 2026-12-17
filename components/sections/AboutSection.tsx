@@ -17,6 +17,7 @@ import {
 import { profile } from '@/data/profile';
 import { type FocusArea } from '@/types/profile';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
+import { ScrollRevealParagraph } from '@/components/motion/ScrollRevealParagraph';
 import {
   CapabilityRadarVisual,
   FocusVisualGlyph,
@@ -66,6 +67,12 @@ export function AboutSection() {
         <p className="section-subtitle mt-2">
           Visual snapshot of my background, undergraduate specialization, and how competitive memory discipline informs my engineering.
         </p>
+        <div className="mt-8 p-5 sm:p-6 rounded-[20px] bg-[var(--bg-secondary)] border border-[var(--separator)] shadow-[var(--shadow-sm)] max-w-4xl">
+          <ScrollRevealParagraph
+            text="Programming since 2019 and competing as a World Memory Championship Bronze Medalist, I apply spatial indexing and structured recall to build offline-first PWAs, financial data tools, and interactive 3D web systems."
+            className="text-lg sm:text-xl md:text-2xl font-display font-medium leading-relaxed text-[var(--text-primary)]"
+          />
+        </div>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

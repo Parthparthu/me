@@ -31,7 +31,7 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName
 
 const sheetVariants = cva(
-  "fixed z-50 gap-4 bg-[var(--bg-elevated,#0E1626)] p-6 shadow-2xl transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500 text-[var(--label-primary,#F2F5FA)] border-[var(--separator,rgba(255,255,255,0.08))]",
+  "fixed z-50 gap-4 bg-[var(--bg-elevated,#2D2F34)] p-6 shadow-2xl transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500 text-[var(--label-primary,#F2F4F1)] border-[var(--separator,rgba(242,244,241,0.09))]",
   {
     variants: {
       side: {
@@ -65,7 +65,7 @@ const SheetContent = React.forwardRef<
       {...props}
     >
       {children}
-      <SheetPrimitive.Close className="absolute right-4 top-4 rounded-sm p-1.5 opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring,#22D3EE)] text-[var(--label-secondary,#A9B4C7)] hover:text-[var(--label-primary,#F2F5FA)]">
+      <SheetPrimitive.Close className="absolute right-4 top-4 rounded-sm p-1.5 opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring,#FFC928)] text-[var(--label-secondary,#C6C9C4)] hover:text-[var(--label-primary,#F2F4F1)]">
         <X className="h-4 w-4" />
         <span className="sr-only">Close</span>
       </SheetPrimitive.Close>

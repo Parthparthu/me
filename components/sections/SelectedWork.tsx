@@ -13,9 +13,10 @@
 
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react';
 import { Tabs, type Tab } from '@/components/ui/vercel-tabs';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
+import Magnet from '@/components/Magnet';
 import {
   ExternalLink,
   ArrowRight,
@@ -32,59 +33,59 @@ import {
 import { Github } from '@/components/icons/SocialIcons';
 import { projects } from '@/data/projects';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
-import { ParallaxCard, ParallaxImage, ParallaxLayer } from '@/components/parallax';
+import { ParallaxCard, ParallaxImage } from '@/components/parallax';
 import { ProjectArchitectureDiagram } from '@/components/visuals/ProjectArchitectureDiagram';
 import { POINTER_REACTIVE_3D } from '@/lib/config';
 import { cn, getAssetPath } from '@/lib/utils';
 import type { Project } from '@/types/project';
 
-// Project visual color palettes using deep navy, cyan, emerald, amber (strictly non-purple)
+// Project visual color palettes using Deep Graphite, Sunshine Yellow, Cloud White, Emerald
 const PROJECT_ACCENTS: Record<string, { from: string; to: string; accent: string; pattern: string }> = {
   numora: {
-    from: '#060B18',
-    to: '#0E1626',
-    accent: '#22D3EE',
-    pattern: 'radial-gradient(circle at 70% 30%, rgba(34,211,238,0.2) 0%, transparent 60%)',
+    from: '#1C1D20',
+    to: '#242529',
+    accent: '#FFC928',
+    pattern: 'radial-gradient(circle at 70% 30%, rgba(255,201,40,0.2) 0%, transparent 60%)',
   },
   oweo: {
-    from: '#060B18',
-    to: '#0B2418',
+    from: '#1C1D20',
+    to: '#1A2420',
     accent: '#10b981',
     pattern: 'radial-gradient(circle at 70% 30%, rgba(16,185,129,0.2) 0%, transparent 60%)',
   },
   insidertracker: {
-    from: '#060B18',
-    to: '#1F140A',
-    accent: '#F59E0B',
-    pattern: 'radial-gradient(circle at 70% 30%, rgba(245,158,11,0.2) 0%, transparent 60%)',
+    from: '#1C1D20',
+    to: '#26231D',
+    accent: '#FFC928',
+    pattern: 'radial-gradient(circle at 70% 30%, rgba(255,201,40,0.2) 0%, transparent 60%)',
   },
   bilingsystem: {
-    from: '#060B18',
-    to: '#0E1626',
-    accent: '#22D3EE',
-    pattern: 'radial-gradient(circle at 70% 30%, rgba(34,211,238,0.2) 0%, transparent 60%)',
+    from: '#1C1D20',
+    to: '#242529',
+    accent: '#FFC928',
+    pattern: 'radial-gradient(circle at 70% 30%, rgba(255,201,40,0.18) 0%, transparent 60%)',
   },
   'codeclash-ai': {
-    from: '#060B18',
-    to: '#0E1626',
-    accent: '#67E8F9',
-    pattern: 'radial-gradient(circle at 70% 30%, rgba(103,232,249,0.2) 0%, transparent 60%)',
+    from: '#1C1D20',
+    to: '#242529',
+    accent: '#F2F4F1',
+    pattern: 'radial-gradient(circle at 70% 30%, rgba(242,244,241,0.18) 0%, transparent 60%)',
   },
   stockscreener: {
-    from: '#060B18',
-    to: '#0E1626',
-    accent: '#0369A1',
-    pattern: 'radial-gradient(circle at 70% 30%, rgba(3,105,161,0.2) 0%, transparent 60%)',
+    from: '#1C1D20',
+    to: '#242529',
+    accent: '#FFC928',
+    pattern: 'radial-gradient(circle at 70% 30%, rgba(255,201,40,0.16) 0%, transparent 60%)',
   },
 };
 
 const STATUS_STYLES: Record<string, string> = {
   Live: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
   Production: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
-  Prototype: 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/30',
-  'Product Concept': 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/30',
-  'Active Development': 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/30',
-  Completed: 'bg-slate-500/12 text-slate-700 dark:text-slate-300 border-slate-500/30',
+  Prototype: 'bg-amber-500/12 text-amber-800 dark:text-[#FFC928] border-amber-500/30',
+  'Product Concept': 'bg-amber-500/12 text-amber-800 dark:text-[#FFC928] border-amber-500/30',
+  'Active Development': 'bg-[var(--accent-subtle)] text-[var(--accent)] border-[var(--accent-border)]',
+  Completed: 'bg-neutral-500/12 text-neutral-700 dark:text-neutral-300 border-neutral-500/30',
 };
 
 const SPRING = { type: 'spring', stiffness: 280, damping: 28 } as const;
@@ -216,7 +217,7 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
                       'inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] text-[10px] font-mono font-semibold border',
                       project.visualType === 'screenshot'
                         ? 'bg-emerald-950/85 text-emerald-300 border-emerald-400/40'
-                        : 'bg-slate-950/85 text-sky-200 border-sky-400/35'
+                        : 'bg-[#1C1D20]/90 text-[#F2F4F1] border-[#F2F4F1]/25'
                     )}
                   >
                     {project.visualType === 'screenshot' ? (
@@ -233,7 +234,7 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
                   </span>
 
                   {project.tier === 'Flagship' ? (
-                    <span className="px-2 py-0.5 rounded-[6px] text-[10px] font-bold font-mono tracking-wider bg-slate-950/85 text-cyan-300 border border-cyan-400/35">
+                    <span className="px-2 py-0.5 rounded-[6px] text-[10px] font-bold font-mono tracking-wider bg-[#1C1D20]/90 text-[#FFC928] border border-[#FFC928]/40">
                       FLAGSHIP
                     </span>
                   ) : (
@@ -254,7 +255,7 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
               {!project.image && (
                 <div className="relative z-10 my-auto flex flex-col items-center justify-center text-center">
                   <div
-                    className="w-16 h-16 rounded-xl border border-white/15 flex items-center justify-center mb-3 transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_24px_rgba(56,189,248,0.25)]"
+                    className="w-16 h-16 rounded-xl border border-white/15 flex items-center justify-center mb-3 transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_24px_rgba(255,201,40,0.25)]"
                     style={{
                       background: `${style.accent}15`,
                     }}
@@ -374,7 +375,7 @@ function ProjectTiltCard({ project, index, onExpand }: TiltCardProps) {
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-md)] bg-[var(--accent)] text-[var(--bg-primary)] text-xs md:text-sm font-semibold hover:bg-[var(--accent-hover)] transition-[background-color,box-shadow,transform] duration-150 shadow-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-md)] bg-[var(--accent-vivid)] text-[#1C1D20] text-xs md:text-sm font-semibold hover:bg-[var(--accent-vivid-hover)] transition-[background-color,box-shadow,transform] duration-150 shadow-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                   >
                     <Eye size={15} aria-hidden="true" />
                     <span>Case Study</span>
@@ -515,7 +516,7 @@ function ExpandedProjectModal({
                 'absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] text-[10px] font-mono font-semibold border',
                 project.visualType === 'screenshot'
                   ? 'bg-emerald-950/85 text-emerald-300 border-emerald-400/40'
-                  : 'bg-slate-950/85 text-sky-200 border-sky-400/35'
+                  : 'bg-[#1C1D20]/90 text-[#F2F4F1] border-[#F2F4F1]/25'
               )}
             >
               {project.visualType === 'screenshot' ? 'Authentic Screenshot' : 'Conceptual Schematic'}
@@ -566,7 +567,7 @@ function ExpandedProjectModal({
           <Link
             href={`/projects/${project.slug}`}
             onClick={onClose}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-md)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] text-xs font-semibold transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-md)] bg-[var(--accent-vivid)] hover:bg-[var(--accent-vivid-hover)] text-[#1C1D20] text-xs font-semibold transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] shadow-sm"
           >
             <span>Read Full Case Study</span>
             <ArrowRight size={14} aria-hidden="true" />
@@ -610,6 +611,52 @@ const WORK_FILTER_TABS: Tab[] = [
   { id: 'systems', label: 'Systems & Data', count: projects.filter((p) => p.category.includes('Systems') || p.category.includes('Analytics') || p.technologies.includes('Python')).length },
 ];
 
+/**
+ * StickyProjectSlot: Direct flex-column child applying MotionSites-style sticky
+ * stacking + subtle scroll scale-down on md+ screens while staying normal flow on mobile.
+ */
+function StickyProjectSlot({
+  index,
+  total,
+  children,
+}: {
+  index: number;
+  total: number;
+  children: React.ReactNode;
+}) {
+  const slotRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: slotRef,
+    offset: ['start 22%', 'end 12%'],
+  });
+  const targetScale = Math.max(0.92, 1 - (total - 1 - index) * 0.024);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, shouldReduceMotion ? 1 : targetScale]);
+
+  return (
+    <motion.div
+      ref={slotRef}
+      layout
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={SPRING}
+      className="relative md:sticky md:top-[var(--stack-top)]"
+      style={{
+        '--stack-top': `${5.25 + index * 1.1}rem`,
+        zIndex: index + 1,
+      } as React.CSSProperties}
+    >
+      <motion.div
+        style={{ scale, transformOrigin: 'top center' }}
+        className="will-change-transform rounded-[28px] bg-[var(--bg-secondary)] shadow-[var(--shadow-lg)] overflow-hidden"
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export function SelectedWork() {
   const [activeFilter, setActiveFilter] = useState('all');
   const [expandedProject, setExpandedProject] = useState<Project | null>(null);
@@ -629,22 +676,6 @@ export function SelectedWork() {
       aria-label="Selected work"
     >
       <div id="work" className="absolute -top-24 pointer-events-none" aria-hidden="true" />
-      
-      {/* Floating detail accents lagging at 0.22x */}
-      <div className="hidden lg:block absolute left-8 top-1/4 pointer-events-none z-0" aria-hidden="true">
-        <ParallaxLayer rate={0.22} direction="down">
-          <div className="px-3 py-1.5 rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--bg-secondary)]/60 backdrop-blur-sm text-[10px] font-mono text-[var(--label-quaternary)]">
-            CATALOG // PRODUCTION
-          </div>
-        </ParallaxLayer>
-      </div>
-      <div className="hidden lg:block absolute right-8 top-2/3 pointer-events-none z-0" aria-hidden="true">
-        <ParallaxLayer rate={0.22} direction="up">
-          <div className="px-3 py-1.5 rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--bg-secondary)]/60 backdrop-blur-sm text-[10px] font-mono text-[var(--label-quaternary)]">
-            SYSTEMS // ARCHITECTURE
-          </div>
-        </ParallaxLayer>
-      </div>
 
       <div className="max-w-7xl mx-auto">
         {/* Header */}
@@ -690,37 +721,36 @@ export function SelectedWork() {
           />
         </div>
 
-        {/* Project Cards Grid with smooth layout transitions on filter change */}
-        <motion.div layout className="grid grid-cols-1 gap-6">
+        {/* Project Cards Deck with smooth layout transitions and sticky stack on desktop */}
+        <motion.div layout className="flex flex-col gap-6 md:gap-10">
           <AnimatePresence mode="popLayout">
             {displayedProjects.map((project, index) => (
-              <motion.div
+              <StickyProjectSlot
                 key={project.slug}
-                layout
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={SPRING}
+                index={index}
+                total={displayedProjects.length}
               >
                 <ProjectTiltCard
                   project={project}
                   index={index}
                   onExpand={setExpandedProject}
                 />
-              </motion.div>
+              </StickyProjectSlot>
             ))}
           </AnimatePresence>
         </motion.div>
 
         {/* View all button */}
         <div className="mt-14 flex justify-center">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[var(--separator)] text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--separator-strong)] hover:bg-[var(--bg-hover)] transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] shadow-sm"
-          >
-            <span>Browse all {projects.length} projects</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
+          <Magnet padding={60} magnetStrength={4} scale={1.02}>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[var(--separator)] text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--separator-strong)] hover:bg-[var(--bg-hover)] transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] shadow-sm"
+            >
+              <span>Browse all {projects.length} projects</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </Magnet>
         </div>
       </div>
 

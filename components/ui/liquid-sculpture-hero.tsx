@@ -329,8 +329,8 @@ void main(){
   vec2 suv = uv + disp/size;
   vec4 tx = texture(uImg, suv);
   vec3 col = tx.rgb;
-  vec2 e = smoothstep(vec2(0.0), vec2(0.004,0.01), suv) * smoothstep(vec2(1.0), vec2(0.996,0.99), suv);
-  float key = uAlphaMode > 0.5 ? tx.a : smoothstep(0.012, 0.05, length(col-uImgBg));
+  vec2 e = smoothstep(vec2(0.0), vec2(0.06, 0.08), suv) * smoothstep(vec2(1.0), vec2(0.94, 0.92), suv);
+  float key = uAlphaMode > 0.5 ? tx.a : smoothstep(0.03, 0.12, length(col-uImgBg));
   float k = key*e.x*e.y;
   float E = energyAt(rp, uMouse, uRadius, uPresence, fl.b);
   float show = (1.0 - max(E, uRest))*uIntroVis;
@@ -1062,6 +1062,8 @@ class LiquidEngine {
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
     gl.bindVertexArray(this.vao);
     gl.disable(gl.BLEND);
 
@@ -1211,9 +1213,9 @@ export interface SculptureHeroProps {
   hint?: string;
   hintTouch?: string;
 
-  /** Light-theme background. Default #F6F8FB (matches portfolio light page background) */
+  /** Light-theme background. Default #F2F4F1 (Soft Cloud White) */
   background?: string;
-  /** Dark-theme background. Default #060B18 (matches portfolio dark page background) */
+  /** Dark-theme background. Default #1C1D20 (Deep Graphite) */
   darkBackground?: string;
   /** Current active theme. Synchronizes with portfolio ThemeProvider. */
   theme?: "light" | "dark";
@@ -1272,8 +1274,8 @@ const DEFAULTS = {
   mobileSrc: getAssetPath("/images/sculpture/sculpture-mobile-light.webp"),
   mobileDarkSrc: getAssetPath("/images/sculpture/sculpture-mobile-dark.webp"),
   imageAlt: "Abstract sculpture of interwoven metallic filaments and particles",
-  imageBackground: "#EAE9E7",
-  darkImageBackground: "#111111",
+  imageBackground: "",
+  darkImageBackground: "",
   brand: "Forma®",
   navLinks: [
     { label: "Work", href: "#" },
@@ -1290,10 +1292,10 @@ const DEFAULTS = {
   secondaryCta: { label: "Selected work", href: "#" },
   hint: "Move across the form",
   hintTouch: "Touch the form",
-  background: "#F6F8FB",
-  darkBackground: "#060B18",
-  textColor: "#F2F5FA",
-  accentColor: "#22D3EE",
+  background: "#F2F4F1",
+  darkBackground: "#1C1D20",
+  textColor: "#F2F4F1",
+  accentColor: "#FFC928",
   headingFont: "var(--font-display, sans-serif)",
   accentFont: "var(--font-sans, sans-serif)",
   bodyFont: "var(--font-sans, sans-serif)",
@@ -1601,14 +1603,14 @@ export function SculptureHero(props: SculptureHeroProps) {
 
   const background = mode === "dark" ? darkBackground : lightBackground;
   const bgRgb = React.useMemo(
-    () => hexToRgb(background, mode === "dark" ? [0.024, 0.043, 0.094] : [0.965, 0.973, 0.984]),
+    () => hexToRgb(background, mode === "dark" ? [0.110, 0.114, 0.125] : [0.949, 0.957, 0.945]),
     [background, mode]
   );
 
   const darkBg =
     bgRgb[0] * 0.2126 + bgRgb[1] * 0.7152 + bgRgb[2] * 0.0722 < 0.45;
-  const fg = textColor || (darkBg ? "#F2F5FA" : "#0B1220");
-  const acc = accentColor || (darkBg ? "#22D3EE" : "#0369A1");
+  const fg = textColor || (darkBg ? "#F2F4F1" : "#1C1D20");
+  const acc = accentColor || (darkBg ? "#FFC928" : "#946600");
 
   const currentImgBg = mode === "dark" ? darkImageBackground : imageBackground;
   const imgBgRgb = React.useMemo(

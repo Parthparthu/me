@@ -38,7 +38,7 @@ function DynamicPointerLight() {
   return (
     <pointLight
       ref={lightRef}
-      color="#22D3EE"
+      color="#FFC928"
       intensity={1.4}
       distance={14}
       decay={2}
@@ -57,14 +57,14 @@ export function SceneLighting() {
 
   return (
     <>
-      {/* Base ambient illumination: luminous sky in light mode, deep ink navy in dark */}
-      <ambientLight intensity={isDark ? 0.65 : 1.1} color={isDark ? '#060B18' : '#E0F2FE'} />
+      {/* Base ambient illumination: soft cloud in light mode, deep graphite in dark */}
+      <ambientLight intensity={isDark ? 0.65 : 1.1} color={isDark ? '#1C1D20' : '#F2F4F1'} />
 
       {/* Primary Key light */}
       <directionalLight
         position={[6, 8, 6]}
         intensity={isDark ? 2.2 : 1.9}
-        color={isDark ? '#F2F5FA' : '#FFFFFF'}
+        color={isDark ? '#F2F4F1' : '#FFFFFF'}
         castShadow={quality === 'high'}
       />
 
@@ -72,14 +72,14 @@ export function SceneLighting() {
       <directionalLight
         position={[-6, -4, -3]}
         intensity={isDark ? 1.5 : 1.6}
-        color="#0369A1"
+        color={isDark ? '#FFC928' : '#946600'}
       />
 
       {/* Soft warm fill light */}
       <directionalLight
         position={[0, -6, 4]}
         intensity={isDark ? 0.6 : 0.8}
-        color={isDark ? '#22D3EE' : '#38BDF8'}
+        color={isDark ? '#FFE285' : '#FFC928'}
       />
 
       {/* Interactive cursor tracking light */}
@@ -92,25 +92,25 @@ export function SceneLighting() {
           <Lightformer
             form="rect"
             intensity={isDark ? 2.5 : 2.0}
-            color={isDark ? '#F2F5FA' : '#FFFFFF'}
+            color={isDark ? '#F2F4F1' : '#FFFFFF'}
             position={[0, 6, -2]}
             scale={[10, 5, 1]}
             target={[0, 0, 0]}
           />
-          {/* Accent cyan rim */}
+          {/* Accent Sunshine Yellow rim */}
           <Lightformer
             form="rect"
             intensity={isDark ? 2.0 : 2.4}
-            color="#22D3EE"
+            color="#FFC928"
             position={[-5, 2, -1]}
             scale={[6, 3, 1]}
             target={[0, 0, 0]}
           />
-          {/* Deep cyan-blue fill */}
+          {/* Warm graphite-gold fill */}
           <Lightformer
             form="circle"
             intensity={isDark ? 1.5 : 1.8}
-            color="#0369A1"
+            color="#946600"
             position={[5, -2, 2]}
             scale={[5, 5, 1]}
             target={[0, 0, 0]}
@@ -119,7 +119,7 @@ export function SceneLighting() {
           <Lightformer
             form="ring"
             intensity={isDark ? 0.8 : 1.2}
-            color="#67E8F9"
+            color="#FFE285"
             position={[0, -5, 0]}
             scale={[8, 8, 1]}
             target={[0, 0, 0]}

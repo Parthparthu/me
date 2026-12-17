@@ -223,7 +223,7 @@ export const AwardBadge = ({
       onClick={onClick}
       className={cn(
         "group relative block w-[200px] sm:w-[260px] h-auto cursor-pointer select-none",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#22D3EE)] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-[10px]",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#FFC928)] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-[10px]",
         className
       )}
       onMouseMove={onMouseMove}

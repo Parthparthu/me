@@ -54,13 +54,13 @@ export const PARALLAX_CONFIG = {
 
   // Background crossfade tints for section transitions
   backgroundCrossfades: [
-    { section: 'hero', ambient: 'rgba(34, 211, 238, 0.06)' },
-    { section: 'work', ambient: 'rgba(14, 165, 233, 0.05)' },
-    { section: 'about', ambient: 'rgba(56, 189, 248, 0.05)' },
-    { section: 'skills', ambient: 'rgba(34, 211, 238, 0.06)' },
-    { section: 'journey', ambient: 'rgba(14, 165, 233, 0.05)' },
-    { section: 'achievements', ambient: 'rgba(56, 189, 248, 0.05)' },
-    { section: 'contact', ambient: 'rgba(34, 211, 238, 0.07)' },
+    { section: 'hero', ambient: 'rgba(255, 201, 40, 0.06)' },
+    { section: 'work', ambient: 'rgba(255, 201, 40, 0.05)' },
+    { section: 'about', ambient: 'rgba(242, 244, 241, 0.04)' },
+    { section: 'skills', ambient: 'rgba(255, 201, 40, 0.06)' },
+    { section: 'journey', ambient: 'rgba(255, 201, 40, 0.05)' },
+    { section: 'achievements', ambient: 'rgba(242, 244, 241, 0.04)' },
+    { section: 'contact', ambient: 'rgba(255, 201, 40, 0.06)' },
   ],
 
   // Contact settling physics

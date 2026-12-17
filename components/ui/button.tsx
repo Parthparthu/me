@@ -5,22 +5,22 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-[var(--radius-sm,8px)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#22D3EE)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 touch-action-manipulation",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-[var(--radius-sm,8px)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#FFC928)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 touch-action-manipulation",
   {
     variants: {
       variant: {
         default:
-          "bg-[var(--accent,#22D3EE)] text-[var(--text-inverse,#060B18)] hover:bg-[var(--accent-hover,#67E8F9)] font-semibold shadow-sm",
+          "bg-[var(--accent-vivid,#FFC928)] text-[#1C1D20] hover:bg-[var(--accent-vivid-hover,#FFD65C)] font-semibold shadow-sm",
         destructive:
           "bg-[var(--destructive,#ef4444)] text-white hover:bg-red-600/90 shadow-sm",
         outline:
-          "border border-[var(--separator-strong,rgba(255,255,255,0.14))] bg-transparent text-[var(--label-primary,#F2F5FA)] hover:bg-[var(--bg-hover,rgba(255,255,255,0.05))]",
+          "border border-[var(--separator-strong,rgba(242,244,241,0.17))] bg-transparent text-[var(--label-primary,#F2F4F1)] hover:bg-[var(--bg-hover,rgba(242,244,241,0.06))]",
         secondary:
-          "bg-[var(--bg-elevated,#152033)] text-[var(--label-primary,#F2F5FA)] hover:bg-[var(--bg-hover,rgba(255,255,255,0.08))] border border-[var(--separator,rgba(255,255,255,0.08))]",
+          "bg-[var(--bg-elevated,#2D2F34)] text-[var(--label-primary,#F2F4F1)] hover:bg-[var(--bg-hover,rgba(242,244,241,0.06))] border border-[var(--separator,rgba(242,244,241,0.09))]",
         ghost:
-          "text-[var(--label-secondary,#A9B4C7)] hover:text-[var(--label-primary,#F2F5FA)] hover:bg-[var(--bg-hover,rgba(255,255,255,0.05))]",
+          "text-[var(--label-secondary,#C6C9C4)] hover:text-[var(--label-primary,#F2F4F1)] hover:bg-[var(--bg-hover,rgba(242,244,241,0.06))]",
         link:
-          "text-[var(--accent,#22D3EE)] underline-offset-4 hover:underline",
+          "text-[var(--accent,#FFC928)] underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2",

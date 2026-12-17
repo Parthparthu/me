@@ -184,7 +184,7 @@ export default function RootLayout({
         />
 
         {/* Theme color and color-scheme */}
-        <meta name="theme-color" content="#060B18" />
+        <meta name="theme-color" content="#1C1D20" />
         <meta name="color-scheme" content="dark light" />
 
         {/* Viewport: safe areas, never disable user zoom */}

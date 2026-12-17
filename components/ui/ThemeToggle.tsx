@@ -41,7 +41,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       <span
         className={cn(
           'relative z-10 w-8 h-8 rounded-md transition-colors duration-150 flex items-center justify-center shrink-0',
-          !isDark ? 'text-amber-700' : 'text-[var(--label-secondary)]'
+          !isDark ? 'text-[#946600]' : 'text-[var(--label-secondary)]'
         )}
       >
         <Sun size={15} strokeWidth={2.2} className="shrink-0" aria-hidden="true" />
@@ -51,7 +51,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       <span
         className={cn(
           'relative z-10 w-8 h-8 rounded-md transition-colors duration-150 flex items-center justify-center shrink-0',
-          isDark ? 'text-sky-400' : 'text-[var(--label-secondary)]'
+          isDark ? 'text-[#FFC928]' : 'text-[var(--label-secondary)]'
         )}
       >
         <Moon size={15} strokeWidth={2.2} className="shrink-0" aria-hidden="true" />

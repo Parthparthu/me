@@ -142,13 +142,13 @@ export function AnimatedNavFramer({
         role="navigation"
         aria-label="Floating Navigation Menu"
         className={cn(
-          "flex items-center overflow-hidden rounded-full border border-[var(--separator,rgba(255,255,255,0.12))] bg-[var(--bg-elevated,#0E1626)]/85 shadow-xl shadow-black/40 backdrop-blur-md h-12 transition-all duration-300",
-          !isExpanded && "cursor-pointer justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#22D3EE)]"
+          "flex items-center overflow-hidden rounded-full border border-[var(--separator,rgba(242,244,241,0.12))] bg-[var(--bg-elevated,#2D2F34)]/85 shadow-xl shadow-black/40 backdrop-blur-md h-12 transition-all duration-300",
+          !isExpanded && "cursor-pointer justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#FFC928)]"
         )}
       >
         <motion.div
           variants={logoVariants}
-          className="flex-shrink-0 flex items-center font-semibold pl-4 pr-2 text-[var(--accent,#22D3EE)]"
+          className="flex-shrink-0 flex items-center font-semibold pl-4 pr-2 text-[var(--accent,#FFC928)]"
         >
           <Compass className="h-5 w-5" />
         </motion.div>
@@ -164,7 +164,7 @@ export function AnimatedNavFramer({
               <Link
                 href={item.href}
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--label-secondary,#A9B4C7)] hover:text-[var(--label-primary,#F2F5FA)] hover:bg-[var(--bg-hover,rgba(255,255,255,0.05))] transition-colors px-3 py-1.5 rounded-full touch-action-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#22D3EE)]"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--label-secondary,#C6C9C4)] hover:text-[var(--label-primary,#F2F4F1)] hover:bg-[var(--bg-hover,rgba(242,244,241,0.06))] transition-colors px-3 py-1.5 rounded-full touch-action-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#FFC928)]"
               >
                 {item.icon && <item.icon className="h-3.5 w-3.5 opacity-70" />}
                 <span>{item.name}</span>
@@ -173,7 +173,7 @@ export function AnimatedNavFramer({
           ))}
         </motion.div>
 
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none text-[var(--accent,#22D3EE)]">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none text-[var(--accent,#FFC928)]">
           <motion.div
             variants={collapsedIconVariants}
             animate={isExpanded ? "expanded" : "collapsed"}

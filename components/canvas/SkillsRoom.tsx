@@ -9,14 +9,14 @@ import { useMouseParallax } from '@/hooks/useMouseParallax';
 import { POINTER_REACTIVE_3D } from '@/lib/config';
 import { skillCategories } from '@/data/skills';
 
-// Palette: Cyan, Blue, Emerald, Amber, Light Cyan, Slate (strictly non-purple)
+// Palette: Sunshine Yellow, Deep Ochre, Emerald, Cloud White, Slate
 const CATEGORY_COLORS = [
-  '#22D3EE', // Languages: cyan
-  '#0369A1', // Frameworks: blue
+  '#FFC928', // Languages: sunshine yellow
+  '#946600', // Frameworks: deep gold
   '#10b981', // Backend: emerald
-  '#F59E0B', // Storage: amber
-  '#67E8F9', // Academic: light cyan
-  '#64748b', // Tools: slate
+  '#F2F4F1', // Storage: cloud white
+  '#FFD65C', // Academic: warm yellow
+  '#60646D', // Tools: graphite slate
 ];
 
 import { useScrollStore } from '@/store/useScrollStore';
@@ -105,18 +105,18 @@ export function SkillsRoom() {
 
         {/* Central radiant cluster light */}
         <pointLight
-          color={isDark ? '#22D3EE' : '#0369A1'}
+          color={isDark ? '#FFC928' : '#946600'}
           intensity={isDark ? 1.2 : 1.5}
           distance={8}
           decay={2}
         />
       </group>
 
-      {/* Backdrop glow: luminous sky in light mode, deep ink navy in dark */}
+      {/* Backdrop glow: soft cloud in light mode, deep graphite in dark */}
       <mesh position={[0, 0, -3]}>
         <planeGeometry args={[10, 8]} />
         <meshBasicMaterial
-          color={isDark ? '#060B18' : '#F6F8FB'}
+          color={isDark ? '#1C1D20' : '#F2F4F1'}
           transparent
           opacity={isDark ? 0.25 : 0.45}
         />

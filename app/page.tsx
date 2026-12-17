@@ -19,24 +19,34 @@ export default function HomePage() {
       {/* Vertical continuous accent thread tracking scroll progress */}
       <SectionSpine />
 
-      {/* Core sections separated by flowing curved dividers */}
+      {/* Hero focal viewport */}
       <HeroSection />
       <CurvedDivider variant="wave" />
-      <SelectedWork />
-      <CurvedDivider variant="arc" />
-      <AboutSection />
-      <CurvedDivider variant="ribbon" />
-      <SkillsSection />
-      <CurvedDivider variant="wave" flip />
-      <JourneySection />
-      <CurvedDivider variant="arc" />
-      <AchievementsSection />
-      <CurvedDivider variant="ribbon" />
-      <CurrentlyBuilding />
-      <CurvedDivider variant="wave" />
-      <GitHubSection />
-      <CurvedDivider variant="arc" />
-      <ContactSection />
+
+      {/* Sheet 1: Flagship Project Showcase (sticky-stacking enabled via overflow-x: clip) */}
+      <div className="relative z-10 rounded-t-[28px] md:rounded-t-[44px] bg-[var(--bg-primary)]/92 border-t border-[var(--separator)] overflow-x-clip">
+        <SelectedWork />
+      </div>
+
+      {/* Sheet 2: Narrative Bio, Capabilities & Technical Stack */}
+      <div className="relative z-10 rounded-t-[28px] md:rounded-t-[44px] bg-[var(--bg-grouped)]/92 border-t border-[var(--separator)] overflow-x-clip">
+        <AboutSection />
+        <SkillsSection />
+      </div>
+
+      {/* Sheet 3: Engineering Timeline, Recognition & Active Builds */}
+      <div className="relative z-10 rounded-t-[28px] md:rounded-t-[44px] bg-[var(--bg-primary)]/92 border-t border-[var(--separator)] overflow-x-clip">
+        <JourneySection />
+        <AchievementsSection />
+        <CurrentlyBuilding />
+      </div>
+
+      {/* Sheet 4: Open Source Activity & Contact */}
+      <div className="relative z-10 rounded-t-[28px] md:rounded-t-[44px] bg-[var(--bg-grouped)]/92 border-t border-[var(--separator)] overflow-x-clip">
+        <GitHubSection />
+        <CurvedDivider variant="arc" />
+        <ContactSection />
+      </div>
 
       {/* Dev-only Parallax inspection HUD (?parallax-debug=true) */}
       <ParallaxDebugOverlay />

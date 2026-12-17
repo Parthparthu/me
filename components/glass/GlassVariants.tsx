@@ -137,8 +137,8 @@ export function GlassButton({
         'focus-visible:outline-[var(--focus-ring)]',
         'touch-action-manipulation',
         variant === 'primary' && [
-          'bg-[var(--accent)] border-[var(--accent)] text-white',
-          'hover:bg-[var(--accent-hover)] hover:border-[var(--accent-hover)]',
+          'bg-[var(--accent-vivid)] border-[var(--accent-vivid)] text-[#1C1D20]',
+          'hover:bg-[var(--accent-vivid-hover)] hover:border-[var(--accent-vivid-hover)]',
           'active:scale-[0.98]',
           'shadow-[var(--shadow-sm)]',
         ],

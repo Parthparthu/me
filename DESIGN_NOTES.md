@@ -182,3 +182,21 @@ export const ALLOW_EMOJI = false;       // no emoji icons
 4. Rewrite `Header` as floating scroll-shrinking nav with sliding indicator
 5. Update all sections, `ScrollProgress`, `Footer`
 6. Run build and verify
+
+---
+
+## 7. Active Palette System (Graphite / Cloud / Sunshine)
+
+Active across both Dark Mode and Light Mode (`app/globals.css`, `ThemeProvider.tsx`, 3D scenes, and `LiquidGlass`):
+
+| Swatch Name | Hex | Role |
+|---|---|---|
+| Deep Graphite | `#1C1D20` | Dark mode primary canvas; light mode primary ink and CTA foreground |
+| Soft Cloud White | `#F2F4F1` | Light mode primary canvas; dark mode primary ink |
+| Sunshine Yellow | `#FFC928` | Primary solid CTA fill (`--accent-vivid`), dark mode accent (`--accent`), and 3D highlight |
+| Deep Ochre Gold | `#946600` | Light mode WCAG AA text/link/focus-ring accent (`--accent`, 4.8:1+ contrast on `#F2F4F1`) |
+
+Notes:
+- Primary CTA fills use `#FFC928` paired with `#1C1D20` foreground ink in both modes (~11.2:1 contrast).
+- `#F2F4F1` and `#FFFFFF` alternate cleanly against `#E6E9E4` in Light Mode; `#1C1D20` and `#16171A` alternate in Dark Mode.
+

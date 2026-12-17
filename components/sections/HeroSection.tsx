@@ -7,7 +7,7 @@
 
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ChevronDown, ArrowRight, Code2, TrendingUp, Layers } from 'lucide-react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import { GlassButton } from '@/components/glass/GlassVariants';
 import { SculptureHero } from '@/components/ui/liquid-sculpture-hero';
 import { useTheme } from '@/components/ui/ThemeProvider';
@@ -15,15 +15,10 @@ import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { useScrollStore } from '@/store/useScrollStore';
 import { PARALLAX_CONFIG } from '@/lib/parallax-config';
 import { ScrollCue, EASE_EXPO, SPRING_SNAPPY } from '@/components/motion/MotionPrimitives';
+import { BlurText } from '@/components/motion/BlurText';
+import Magnet from '@/components/Magnet';
 import { HeroVisualStats } from '@/components/visuals/PictorialWidgets';
 import { cn, getRouteUrl } from '@/lib/utils';
-
-const TECH_BADGES = ['React', 'TypeScript', 'Python', 'Next.js', 'Three.js', 'FastAPI', 'SQLite'];
-const ENGINEERING_INTERESTS = [
-  { icon: Code2, label: 'Web & Offline-First PWAs' },
-  { icon: TrendingUp, label: 'Financial Data Pipelines' },
-  { icon: Layers, label: '3D Graphics & Systems' },
-];
 
 const heroStagger = {
   hidden: {},
@@ -41,26 +36,6 @@ const heroItem = {
     opacity: 1,
     y: 0,
     transition: { duration: 0.55, ease: EASE_EXPO },
-  },
-};
-
-const badgeStagger = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.04,
-      delayChildren: 0.25,
-    },
-  },
-};
-
-const badgeItem = {
-  hidden: { opacity: 0, y: 8, scale: 0.96 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: SPRING_SNAPPY,
   },
 };
 
@@ -105,7 +80,7 @@ export function HeroSection() {
     <section
       ref={containerRef}
       id="hero"
-      className="relative w-full min-h-[90dvh] flex flex-col items-center justify-center overflow-hidden pt-28 pb-16"
+      className="relative w-full min-h-[90dvh] flex flex-col items-center justify-center overflow-hidden pt-24 sm:pt-28 pb-28 sm:pb-16"
       aria-label="Hero introduction"
     >
       {/* Parallax Layer 1: Far Atmosphere Radial Glow (0.18x) */}
@@ -121,7 +96,7 @@ export function HeroSection() {
         <div
           className="w-[580px] h-[580px] rounded-full blur-[110px] opacity-40 dark:opacity-30 pointer-events-none"
           style={{
-            background: 'radial-gradient(circle, rgba(34, 211, 238, 0.24) 0%, rgba(3, 105, 161, 0.10) 60%, transparent 80%)',
+            background: 'radial-gradient(circle, rgba(255, 201, 40, 0.16) 0%, rgba(28, 29, 32, 0.08) 60%, transparent 80%)',
           }}
         />
       </motion.div>
@@ -175,8 +150,10 @@ export function HeroSection() {
           visualOnly
           eventTargetRef={containerRef}
           theme={theme}
-          background={theme === 'dark' ? '#060B18' : '#F6F8FB'}
-          darkBackground="#060B18"
+          background={theme === 'dark' ? '#1C1D20' : '#F2F4F1'}
+          darkBackground="#1C1D20"
+          textColor={theme === 'dark' ? '#F2F4F1' : '#1C1D20'}
+          accentColor={theme === 'dark' ? '#FFC928' : '#946600'}
           sculptureScale={0.92}
           mobileSculptureScale={0.82}
           ambient={true}
@@ -198,15 +175,15 @@ export function HeroSection() {
         }}
         className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl mx-auto w-full pointer-events-none"
       >
-        {/* Subtle radial readability scrim keeping sculpture visible around edges */}
+        {/* Subtle radial readability scrim tapering cleanly to transparent before edges */}
         <div
           aria-hidden="true"
-          className="absolute -inset-x-6 -inset-y-8 rounded-3xl pointer-events-none -z-10"
+          className="absolute -inset-x-24 -inset-y-12 pointer-events-none -z-10"
           style={{
             background:
               theme === 'dark'
-                ? 'radial-gradient(ellipse 74% 68% at 50% 48%, rgba(6, 11, 24, 0.78) 0%, rgba(6, 11, 24, 0.42) 55%, transparent 100%)'
-                : 'radial-gradient(ellipse 76% 70% at 50% 48%, rgba(246, 248, 251, 0.94) 0%, rgba(246, 248, 251, 0.72) 58%, transparent 100%)',
+                ? 'radial-gradient(ellipse 52% 48% at 50% 48%, rgba(28, 29, 32, 0.78) 0%, rgba(28, 29, 32, 0.36) 48%, transparent 78%)'
+                : 'radial-gradient(ellipse 54% 50% at 50% 48%, rgba(242, 244, 241, 0.90) 0%, rgba(242, 244, 241, 0.56) 50%, transparent 78%)',
           }}
         />
         <motion.div
@@ -237,21 +214,26 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Name */}
-          <motion.h1
-            variants={heroItem}
+          {/* Name: high-contrast editorial scale with React Bits BlurText */}
+          <BlurText
+            as="h1"
+            text="Pradyumna"
+            animateBy="letters"
+            direction="bottom"
+            trigger="load"
+            delay={0.08}
+            stepDelay={0.032}
+            duration={0.5}
             className={cn(
               'font-display font-bold',
-              'text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-none'
+              'text-[clamp(3.25rem,9vw,7.25rem)] leading-[0.95]'
             )}
             style={{
               color: 'var(--label-primary)',
-              letterSpacing: '-0.04em',
+              letterSpacing: '-0.045em',
               textWrap: 'balance',
             }}
-          >
-            Pradyumna
-          </motion.h1>
+          />
 
           {/* Role & Institution */}
           <motion.p
@@ -262,35 +244,24 @@ export function HeroSection() {
             B.Tech CSE (AI/ML) at GL Bajaj ITM &middot; Software &amp; Web Developer
           </motion.p>
 
-          {/* Visual Engineering Interests Strip (replaces prose block) */}
-          <motion.div
+          {/* Single concise engineering positioning line */}
+          <motion.p
             variants={heroItem}
-            className="flex flex-wrap items-center justify-center gap-2 pointer-events-auto"
-            aria-label="Primary engineering interests"
+            className="max-w-xl text-sm sm:text-base text-[var(--label-secondary)] leading-relaxed"
+            style={{ textWrap: 'pretty' }}
           >
-            {ENGINEERING_INTERESTS.map((interest) => {
-              const Icon = interest.icon;
-              return (
-                <div
-                  key={interest.label}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px] bg-[var(--bg-secondary)]/90 border border-[var(--separator)] text-xs font-medium text-[var(--label-secondary)] shadow-[var(--shadow-sm)]"
-                >
-                  <Icon size={14} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
-                  <span>{interest.label}</span>
-                </div>
-              );
-            })}
-          </motion.div>
+            Engineering offline-first PWAs, financial data pipelines, and performant 3D web systems.
+          </motion.p>
 
-          {/* Pictorial summary stats */}
+          {/* Single quiet summary stats strip */}
           <HeroVisualStats />
 
-          {/* CTAs */}
+          {/* CTAs: Magnet-enhanced primary action */}
           <motion.div
             variants={heroItem}
-            className="flex flex-col sm:flex-row gap-3 items-center justify-center mt-2 pointer-events-auto"
+            className="flex flex-col sm:flex-row gap-3 items-center justify-center mt-1 pointer-events-auto"
           >
-            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={SPRING_SNAPPY}>
+            <Magnet padding={70} magnetStrength={4} scale={1.02}>
               <GlassButton
                 variant="primary"
                 className="group"
@@ -313,7 +284,7 @@ export function HeroSection() {
                   aria-hidden="true"
                 />
               </GlassButton>
-            </motion.div>
+            </Magnet>
 
             <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={SPRING_SNAPPY}>
               <GlassButton
@@ -334,33 +305,12 @@ export function HeroSection() {
               </GlassButton>
             </motion.div>
           </motion.div>
-
-          {/* Tech badges: 8px radius */}
-          <motion.div
-            variants={badgeStagger}
-            className="hidden md:flex flex-wrap justify-center gap-2 mt-2 pointer-events-auto"
-            aria-label="Core technologies"
-          >
-            {TECH_BADGES.map((badge) => (
-              <motion.div
-                key={badge}
-                variants={badgeItem}
-                whileHover={{ y: -2 }}
-                transition={SPRING_SNAPPY}
-                className="px-2.5 py-1 rounded-[8px] bg-[var(--bg-secondary)]/90 border border-[var(--separator)] shadow-[var(--shadow-sm)]"
-              >
-                <span className="text-xs font-mono text-[var(--label-secondary)]">
-                  {badge}
-                </span>
-              </motion.div>
-            ))}
-          </motion.div>
         </motion.div>
       </motion.div>
 
-      {/* Scroll cue: fades out smoothly as user scrolls */}
+      {/* Scroll cue: fades out smoothly as user scrolls (hidden on mobile where bottom dock sits) */}
       <ScrollCue
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 z-10"
+        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 z-10"
       >
         <span
           className="text-[10px] tracking-widest uppercase font-mono"

@@ -861,7 +861,7 @@ export function SkillsDistributionVisual({
   onSelect: (id: string) => void;
 }) {
   const total = categories.reduce((acc, c) => acc + c.count, 0) || 1;
-  const palette = ['#22D3EE', '#0EA5E9', '#10B981', '#F59E0B', '#38BDF8', '#64748B'];
+  const palette = ['#FFC928', '#1C1D20', '#10B981', '#D99B00', '#60646D', '#946600'];
 
   return (
     <div className="mb-8 p-5 rounded-[24px] bg-[var(--bg-secondary)] border border-[var(--separator)] shadow-[var(--shadow-sm)]">

@@ -154,7 +154,7 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
 
           {/* Active Indicator Underline */}
           <div
-            className="pointer-events-none absolute bottom-[-4px] h-[2px] bg-[var(--accent,#22D3EE)] rounded-full transition-all duration-300 ease-out shadow-[0_0_8px_var(--accent,#22D3EE)]"
+            className="pointer-events-none absolute bottom-[-4px] h-[2px] bg-[var(--accent,#FFC928)] rounded-full transition-all duration-300 ease-out shadow-[0_0_8px_var(--accent,#FFC928)]"
             style={activeStyle}
             aria-hidden="true"
           />
@@ -179,10 +179,10 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
                   className={cn(
                     "relative px-3.5 py-2 min-h-[44px] min-w-[44px] cursor-pointer rounded-[var(--radius-sm,8px)] transition-colors duration-200",
                     "text-xs sm:text-sm font-medium tracking-tight whitespace-nowrap flex items-center gap-1.5",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#22D3EE)] touch-action-manipulation",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring,#FFC928)] touch-action-manipulation",
                     isActive
-                      ? "text-[var(--label-primary,#F2F5FA)] font-semibold"
-                      : "text-[var(--label-secondary,#A9B4C7)] hover:text-[var(--label-primary,#F2F5FA)]"
+                      ? "text-[var(--label-primary,#F2F4F1)] font-semibold"
+                      : "text-[var(--label-secondary,#C6C9C4)] hover:text-[var(--label-primary,#F2F4F1)]"
                   )}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
@@ -195,8 +195,8 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
                       className={cn(
                         "text-[10px] font-mono px-1.5 py-0.5 rounded-[6px]",
                         isActive
-                          ? "bg-[var(--accent,#22D3EE)]/20 text-[var(--accent,#22D3EE)]"
-                          : "bg-[var(--separator,rgba(255,255,255,0.08))] text-[var(--label-tertiary,#8090AB)]"
+                          ? "bg-[var(--accent-subtle,rgba(255,201,40,0.16))] text-[var(--accent,#FFC928)]"
+                          : "bg-[var(--separator,rgba(242,244,241,0.09))] text-[var(--label-tertiary,#9B9E9A)]"
                       )}
                     >
                       {tab.count}
