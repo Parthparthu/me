@@ -110,14 +110,18 @@ async function main() {
   await send('Page.enable');
 
   try {
-    // Dismiss preloader immediately if present
+    // Force dark theme and dismiss preloader immediately if present
     await send('Runtime.evaluate', {
       expression: `(() => {
+        localStorage.setItem('portfolio-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.style.colorScheme = 'dark';
         sessionStorage.setItem('pradyumna_portfolio_preloader_seen', 'true');
         const skip = document.querySelector('button[aria-label="Skip intro"]');
         if (skip) skip.click();
       })()`,
     });
+    await send('Page.reload', { ignoreCache: true });
 
     await new Promise((r) => setTimeout(r, 1200));
 

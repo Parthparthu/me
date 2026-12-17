@@ -2,424 +2,352 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/hero-light.svg">
-    <img src="docs/assets/readme/hero-dark.svg" alt="Pradyumna Portfolio: Interactive WebGL &amp; Front-End Architecture" width="100%">
+    <img src="docs/assets/readme/hero-dark.svg" alt="Pradyumna Portfolio: Interactive WebGL2 Liquid Sculpture, 3D Scenes, and Front-End Architecture" width="100%">
   </picture>
 
+  <br><br>
+
   <p align="center">
-    <strong>Personal software engineering portfolio featuring GPU-accelerated liquid particle simulations, Apple-inspired translucent surfaces, mathematically exact 3D perspective transforms, and accessible WAI-ARIA interfaces.</strong>
+    <strong>Personal software-engineering portfolio featuring a ~100k-particle WebGL2 GPGPU liquid sculpture, single-canvas React Three Fiber 3D rooms, React Bits interactive motion primitives, sticky-stacking project case studies, and an independent Dark / Light theme engine.</strong>
   </p>
 
   <p align="center">
-    <a href="https://parthparthu.github.io/me/"><img src="https://img.shields.io/badge/Live_Site-parthparthu.github.io%2Fme-0284c7?style=flat-square" alt="Live Demo"></a>
-    <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-15.0.3-0f172a?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js"></a>
-    <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.0.0-0284c7?style=flat-square&logo=react&logoColor=white" alt="React"></a>
-    <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.7.2-0369a1?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"></a>
-    <a href="https://threejs.org/"><img src="https://img.shields.io/badge/Three.js-0.186.1-059669?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js"></a>
-    <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-3.4.15-0284c7?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"></a>
-    <a href="https://github.com/darkroomengineering/lenis"><img src="https://img.shields.io/badge/Lenis-1.1.18-d97706?style=flat-square" alt="Lenis Scroll"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155?style=flat-square" alt="MIT License"></a>
+    <a href="https://parthparthu.github.io/me/"><img src="https://img.shields.io/badge/Live_Site-parthparthu.github.io%2Fme-FFC928?style=for-the-badge&labelColor=1C1D20&logo=vercel&logoColor=FFC928" alt="Live Demo"></a>
+    <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16.5.1-22D3EE?style=for-the-badge&labelColor=1C1D20&logo=nextdotjs&logoColor=22D3EE" alt="Next.js 16.5.1"></a>
+    <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.3.1-10B981?style=for-the-badge&labelColor=1C1D20&logo=react&logoColor=10B981" alt="React 19.3.1"></a>
+    <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.7.2-38BDF8?style=for-the-badge&labelColor=1C1D20&logo=typescript&logoColor=38BDF8" alt="TypeScript 5.7.2"></a>
+    <a href="https://threejs.org/"><img src="https://img.shields.io/badge/Three.js-0.187.0-F97316?style=for-the-badge&labelColor=1C1D20&logo=threedotjs&logoColor=F97316" alt="Three.js 0.187.0"></a>
+    <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-4.3.5-FFC928?style=for-the-badge&labelColor=1C1D20&logo=tailwindcss&logoColor=FFC928" alt="Tailwind CSS 4.3.5"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F2F4F1?style=for-the-badge&labelColor=1C1D20" alt="MIT License"></a>
   </p>
 
   <p align="center">
-    <a href="https://parthparthu.github.io/me/">Live Demo</a> &bull;
-    <a href="https://parthparthu.github.io/me/">Component Showcase</a> &bull;
+    <a href="https://parthparthu.github.io/me/"><strong>Live Demo</strong></a> &bull;
+    <a href="https://parthparthu.github.io/me/demos/"><strong>Component Demos</strong></a> &bull;
     <a href="#live-experience">Live Experience</a> &bull;
+    <a href="#how-it-works">How It Works</a> &bull;
     <a href="#features">Features</a> &bull;
-    <a href="#system-architecture">System Architecture</a> &bull;
     <a href="#technology-stack">Tech Stack</a> &bull;
     <a href="#getting-started">Getting Started</a>
   </p>
 </div>
 
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
 ## Table of Contents
 
 - [Overview](#overview)
 - [Live Experience](#live-experience)
+- [How It Works](#how-it-works)
 - [Features](#features)
-- [System Architecture](#system-architecture)
-  - [App Router and Execution Shell](#app-router-and-execution-shell)
-  - [GPGPU Particle Simulation Engine](#gpgpu-particle-simulation-engine)
-  - [Euler 3D Perspective Matrix and Holographic Foil](#euler-3d-perspective-matrix-and-holographic-foil)
-  - [Translucent Surfaces and Lighting Refraction](#translucent-surfaces-and-lighting-refraction)
-  - [Independent Dual Theming Engine](#independent-dual-theming-engine)
+- [Design System and Color Architecture](#design-system-and-color-architecture)
 - [Verified Honours and Credentials](#verified-honours-and-credentials)
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Development Server](#development-server)
-  - [Production Build and Static Export](#production-build-and-static-export)
-  - [Verification and Automated Tests](#verification-and-automated-tests)
 - [Deployment](#deployment)
-- [Accessibility and Engineering Rigor](#accessibility-and-engineering-rigor)
+- [Accessibility and Performance](#accessibility-and-performance)
 - [Roadmap](#roadmap)
 - [Contributing and Security](#contributing-and-security)
-- [License](#license)
-- [Contact](#contact)
+- [License and Contact](#license-and-contact)
 
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
 ## Overview
 
-This repository contains the complete production source code for the personal engineering portfolio of **Pradyumna Singh**, a First-Year Computer Science and Engineering student (Specialization: AI and Machine Learning) at GL Bajaj Institute of Technology and Management, Greater Noida. Pradyumna is also a Bronze Medalist at the 2023 World Memory Championship.
+This repository houses the complete source code for the portfolio of **Pradyumna Singh**, a first-year B.Tech Computer Science and Engineering (AI/ML) student at GL Bajaj Institute of Technology & Management, Greater Noida, and a **Bronze Medalist (Top Amateur)** at the 2023 IAM World Memory Championship.
 
-The website demonstrates production-grade creative engineering, graphics computation, and robust frontend systems architecture:
+Rather than a static template, this project brings together real-time GPU graphics, accessible interaction design, and static-export engineering:
 
-- **GPGPU Liquid Particle Simulation**: Approximately 100,000 GPU-simulated particles rendered via WebGL2 shaders with continuous procedural noise fields, dynamic cursor wake dissipation, and complement cross-fades.
-- **Physical Perspective and Holographic Sheen**: Custom column-major Euler 3D matrix projection and VSYNC-synchronized `requestAnimationFrame` tracking for interactive award badges, featuring iridescent diffraction grating reflection overlays.
-- **Apple-Inspired Translucent Surfaces**: Layered specular borders, dynamic pointer-reactive refraction, and ambient drop shadows crafted with CSS custom properties.
-- **Virtual-Time Clamped Scrolling**: Clamped virtual-time Lenis requestAnimationFrame loop capping time steps to 33.33ms to eliminate frame skips or clock drift jumps during scrolling.
-- **Zero-FOUC Dual Theming**: An inline blocking theme script resolves user system preference before first paint, delivering independent color palettes for dark and light modes with zero flash of unstyled content.
-- **WAI-ARIA APG Compliance**: Full keyboard support (`Cmd+K` combobox with active descendant focus, escape key dismissals, visible `:focus-visible` rings, and native system wheel physics).
+- **WebGL2 GPGPU Liquid Sculpture Hero**: ~100,000 GPU-simulated particles sampled from custom sculpture imagery with curl-noise drift, corner auto-keying, pointer wake currents, and a zero-WebGL fallback (`components/ui/liquid-sculpture-hero.tsx`).
+- **Single-Canvas React Three Fiber Scene**: Persistent background WebGL scene housing scroll-culled `WorkRoom`, `SkillsRoom`, `ContactRoom`, and `ParticleDust` with `detect-gpu` adaptive quality (`components/canvas/SceneCanvas.tsx`).
+- **React Bits + MotionSites Craft**: Interactive `Magnet` spring buttons (`components/Magnet.tsx`), staggered `BlurText` headlines (`components/motion/BlurText.tsx`), scroll-scrubbed `ScrollRevealParagraph` narrative (`components/motion/ScrollRevealParagraph.tsx`), rounded sheet transitions (`app/page.tsx`), and a sticky-stacking featured project deck (`components/sections/SelectedWork.tsx`).
+- **Deep Graphite, Cloud White & Sunshine Yellow Dual Themes**: Zero-FOUC blocking `<head>` theme resolver driving independent Dark (`#1C1D20`) and Light (`#F2F4F1`) token scales paired with `#FFC928` high-contrast CTAs (`app/globals.css`).
+- **21 Statically Exported Pages**: Built with Next.js 16.5.1 (`output: 'export'`), Turbopack, and automated GitHub Pages CI/CD (`.github/workflows/deploy.yml`).
 
 > [!NOTE]
-> The portfolio is pre-rendered as an optimized static export (`output: 'export'`) and continuously deployed to GitHub Pages via automated GitHub Actions CI/CD workflows. Every project metric, achievement, and case study corresponds to genuine competition records and public repositories.
+> Every project case study, repository stat (`scripts/fetch-github-activity.mjs`), and competition credential in this codebase reflects real source repositories and verified documents in `public/certificates/`.
 
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
 ## Live Experience
 
-The animated preview below was captured directly from the running production static export via headless Chromium CDP automation at `1280x820` resolution. It demonstrates the liquid sculpture in motion as the cursor passes over its volume, liquefying the particle material into wake currents before elastically settling back into resting equilibrium.
+### Interactive WebGL2 Liquid Sculpture in Motion
+
+Captured directly from the production static build (`out/`) via headless Chromium CDP automation. As the cursor sweeps across the hero, the WebGL2 flow shader liquefies the sculpture into trailing particle wake currents before elastic spring forces settle it back into shape.
 
 <div align="center">
-  <img src="docs/assets/readme/liquid-sculpture-demo.gif" alt="Continuous looping capture of the Liquid Sculpture hero simulation with cursor interaction" width="100%" style="border-radius: 10px; border: 1px solid rgba(34, 211, 238, 0.25);">
-  <p align="center"><em>Real-time WebGL2 GPGPU particle simulation with cursor wake currents (~100,000 particles)</em></p>
+  <img src="docs/assets/readme/liquid-sculpture-demo.gif" alt="Looping capture of the WebGL2 Liquid Sculpture hero reacting to cursor movement in Dark Mode" width="100%">
+  <p align="center"><em>Real-time WebGL2 GPGPU particle simulation (~100,000 particles) over the Deep Graphite (#1C1D20) and Sunshine Yellow (#FFC928) hero</em></p>
 </div>
 
-### Desktop Interface (Dark and Light Modes)
+### Dual-Theme Showcase & Sticky Project Deck
 
-The portfolio provides two distinct visual experiences: an Obsidian dark foundation (`#060B18`) accented by electric cyan and ultraviolet luminescence, and a high-contrast Slate light foundation (`#F8FAFC`) with crisp borders and soft glass shadows.
-
-| Obsidian Dark Mode (Default) | Clean Slate Light Mode |
+| Deep Graphite Dark Mode (`#1C1D20`) | Soft Cloud White Light Mode (`#F2F4F1`) |
 |:---:|:---:|
-| <img src="docs/assets/readme/screenshot-hero-dark.png" alt="Desktop Dark Hero Section with Liquid Sculpture" width="100%"> | <img src="docs/assets/readme/screenshot-hero-light.png" alt="Desktop Light Hero Section with Liquid Sculpture" width="100%"> |
-| *Hero section with WebGL2 liquid sculpture and cyan illumination* | *High-contrast light mode with crisp borders and subtle glass diffusion* |
+| <img src="docs/assets/readme/screenshot-hero-dark.png" alt="Desktop Dark Mode Hero with Liquid Sculpture and Sunshine Yellow CTA" width="100%"> | <img src="docs/assets/readme/screenshot-hero-light.png" alt="Desktop Light Mode Hero with Soft Cloud White canvas and Deep Graphite typography" width="100%"> |
+| *Deep Graphite (`#1C1D20`) canvas, `#F2F4F1` display type, and `#FFC928` primary CTA* | *Soft Cloud White (`#F2F4F1`) canvas, `#1C1D20` ink, and `#946600` WCAG AA text accents* |
 
-### Dedicated Component Showcase Route (`/demos`)
+<div align="center">
+  <img src="docs/assets/readme/screenshot-projects-dark.png" alt="Sticky-Stacking Featured Projects section showing Numora with interactive pipeline diagram" width="100%">
+  <p align="center"><em>Sticky-stacking featured work cards with Problem/Solution breakdowns, interactive architecture pipelines, and case-study modals</em></p>
+</div>
 
-In addition to the primary portfolio homepage, the repository includes an interactive component showcase at `/demos` built with filterable tabs, highlighting individual UI implementations in isolation:
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
-- **Liquid Sculpture Hero**: Full-viewport WebGL2 particle simulation with customizable particle density, wake energy, and return speed controls.
-- **GSAP Horizontal Timeline**: Pinned ScrollTrigger storyline with animated SVG connection stems.
-- **Shiny CTA Button**: Radial cursor-following specular border reflection with physics damping.
-- **Floating Navigation Menu**: Framer Motion layout projection with active indicator transitions.
-- **3D Award Badges**: Euler matrix tilt and holographic diffraction grating foil reflections.
-- **Vercel Filter Tabs**: Sliding indicator tab bar with keyboard navigation.
+## How It Works
 
-Explore the live showcase on the deployed site: [parthparthu.github.io/me](https://parthparthu.github.io/me/) (route: `/demos`).
+<div align="center">
+  <img src="docs/assets/readme/architecture.svg" alt="System Architecture Diagram showing Root Shell, WebGL2 & R3F Graphics, Motion Primitives, and Static Deployment Pipeline" width="100%">
+</div>
 
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+### Step-by-Step Execution Flow
+
+1. **Zero-FOUC Theme & Layout Boot (`app/layout.tsx`, `components/ui/ThemeProvider.tsx`)**
+   - Before React hydrates, an inline `<head>` script reads `localStorage` (`portfolio-theme` / `portfolio-scene-store`) or falls back to `window.matchMedia('(prefers-color-scheme: light)')`, setting `data-theme="dark" | "light"` and `colorScheme` on `<html>` immediately so there is zero flash on load.
+   - `ThemeProvider` wraps the app in Framer Motion's `<MotionConfig reducedMotion="user">`, syncs `<meta name="theme-color">` (`#1C1D20` / `#F2F4F1`), swaps the theme-matched SVG favicon, and listens for OS theme changes.
+
+2. **Single Persistent 3D Canvas (`components/canvas/SceneCanvas.tsx`)**
+   - `SceneCanvasContainer` mounts one fixed, pointer-transparent React Three Fiber `<Canvas>` behind the DOM (`z-0`).
+   - `useGPUTier()` classifies device capabilities via `detect-gpu`, capping `dpr` at `1.5`, disabling post-processing on mobile/medium tiers, and pausing rendering (`frameloop="never"`) whenever the browser tab is hidden (`visibilitychange`).
+   - `WorkRoom`, `SkillsRoom`, and `ContactRoom` toggle `group.visible` dynamically from scroll progress (`useScrollStore`) so offscreen 3D rooms cost zero draw calls.
+
+3. **WebGL2 GPGPU Liquid Sculpture (`components/ui/liquid-sculpture-hero.tsx`)**
+   - **Auto-Keying & Sampling**: Reads the corner pixels of `sculpture-dark.webp` / `sculpture-light.webp` (or mobile variants) to strip background tones and sample ~100,000 particle home anchors into float textures.
+   - **3-Pass Shader Loop**: Each frame advances `FLOW_FS` (pointer velocity + decay wake map) -> `SIM_FS` (curl-noise ambient field + cursor repulsion + spring return) -> `IMAGE_FS` & `PART_FS` (feathered image crossfade + instanced capsule particles).
+   - **Graceful Fallback**: If WebGL2 is unavailable or `prefers-reduced-motion` is enabled, it renders the static sculpture image with zero motion artifacts.
+
+4. **Scroll Engine, Sheet Rhythm & Motion Primitives (`SmoothScrollProvider.tsx`, `app/page.tsx`)**
+   - `SmoothScrollProvider` runs Lenis with real timestamps (never artificial delta clamping) on desktop and falls back to native scroll on touch devices. Section offsets are cached once and updated on resize to avoid scroll-tick layout reflows.
+   - `app/page.tsx` structures lower sections into four alternating surface sheets (`rounded-t-[28px] md:rounded-t-[44px]`) over `overflow-x: clip`, allowing `StickyProjectSlot` cards in `SelectedWork.tsx` to stick and scale down cleanly on `md+` screens.
+   - `BlurText`, `Magnet`, and `ScrollRevealParagraph` animate exclusively via compositor transforms and opacity (`translate3d`, `opacity`, `scale`).
+
+5. **Build-Time Data & Static Export (`scripts/fetch-github-activity.mjs`, `next.config.ts`)**
+   - Running `npm run build` first triggers `prebuild`, fetching live repository metadata for `Parthparthu` into `data/github-activity.json` so the Open Source section renders immediately offline (and revalidates client-side if online).
+   - `next build` (`output: 'export'`) emits 21 static HTML routes into `out/` ready for GitHub Pages.
+
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
 ## Features
 
-Every capability in this repository is substantiated by working source code, strict TypeScript types, and automated verification scripts.
-
-| Feature Area | Component Source | Technical Implementation |
+| Feature | Source File | What It Does & Why It Matters |
 |:---|:---|:---|
-| **Interactive Liquid Sculpture** | [`liquid-sculpture-hero.tsx`](components/ui/liquid-sculpture-hero.tsx) | GPU-accelerated GPGPU particle simulation sampling ~100k positions. Custom GLSL shaders calculate ambient Perlin noise displacement, cursor wake dissipation, and complement cross-fades. |
-| **Apple Liquid Glass Surfaces** | [`LiquidGlass.tsx`](components/glass/LiquidGlass.tsx) | Multi-layered translucent panels with hairline specular borders, layered drop shadows, and pointer-reactive light refraction based on pointer angle of incidence. |
-| **3D Euler Perspective Badges** | [`award-badge.tsx`](components/ui/award-badge.tsx) | Column-major Euler 3D matrix projection (`perspective(700px) matrix3d(...)`) with VSYNC-synchronized `requestAnimationFrame` tracking and 10 prismatic diffraction grating overlay slices. |
-| **Zero-FOUC Dual Theming** | [`layout.tsx`](app/layout.tsx) &amp; [`ThemeProvider.tsx`](components/ui/ThemeProvider.tsx) | Blocking inline script executes in `<head>` prior to first paint. Independent CSS custom property design tokens ensure zero flash of unstyled content. |
-| **Virtual-Time Clamped Scrolling** | [`SmoothScrollProvider.tsx`](components/common/SmoothScrollProvider.tsx) | Lenis 1.1.18 virtual-time scroll engine. RequestAnimationFrame loop clamps maximum time step to 33.33ms, preventing frame skips or clock drift jumps during scroll events. |
-| **Accessible Command Palette** | [`CommandPalette.tsx`](components/ui/CommandPalette.tsx) | WAI-ARIA APG compliant combobox modal triggered via `Cmd+K` / `Ctrl+K`. Features fuzzy search over routes, case studies, external destinations, and theme toggles. |
-| **GSAP Horizontal Storyline** | [`timeline.tsx`](components/ui/timeline.tsx) | GSAP 3.15 ScrollTrigger pinned horizontal milestone slider. SVG connection paths animate progressively as the user scrolls horizontally through milestones. |
-| **Project Catalog &amp; Case Studies** | [`ProjectsPageClient.tsx`](app/projects/ProjectsPageClient.tsx) | Filterable project directory with dynamic category tabs, technical architecture briefs, source code links, and dedicated slug routes (`/projects/[slug]`). |
-| **Substantiated Evidence Modals** | [`AchievementsSection.tsx`](components/sections/AchievementsSection.tsx) | Interactive credential modals showcasing original competition photographs and verified certificates with keyboard focus trapping and `Escape` dismissal. |
-| **Validated Contact System** | [`ContactSection.tsx`](components/sections/ContactSection.tsx) | React Hook Form with Zod schema validation. Includes honeypot bot prevention, inline field error focus, and automatic fallback to client `mailto:`. |
+| **WebGL2 Liquid Sculpture** | [`liquid-sculpture-hero.tsx`](components/ui/liquid-sculpture-hero.tsx) | Dual-buffer GPGPU simulation (~100k particles) with curl-noise drift, corner auto-keying, perimeter feathering, and automatic static WebP fallback. |
+| **Sticky-Stacking Work Deck** | [`SelectedWork.tsx`](components/sections/SelectedWork.tsx) | Desktop sticky card stack (`useScroll` + `useTransform` scale progression) with filter tabs, `ProjectArchitectureDiagram`, and accessible inspection modals. |
+| **React Bits Motion Primitives** | [`Magnet.tsx`](components/Magnet.tsx) & [`BlurText.tsx`](components/motion/BlurText.tsx) | Zero-dependency rAF spring magnetic hover physics + staggered soft-focus display typography with `prefers-reduced-motion` support. |
+| **Scroll-Scrubbed Bio Narrative** | [`ScrollRevealParagraph.tsx`](components/motion/ScrollRevealParagraph.tsx) | Word-level scroll-linked opacity reveal (`0.24` to `1.0`) in [`AboutSection.tsx`](components/sections/AboutSection.tsx) that preserves screen-reader continuity via `aria-label`. |
+| **3D Euler Award Badges** | [`award-badge.tsx`](components/ui/award-badge.tsx) | Column-major 4x4 Euler perspective matrix (`matrix3d(...)`) synchronized via rAF with 10 layered holographic diffraction overlay slices. |
+| **Single-Canvas R3F Backdrop** | [`SceneCanvas.tsx`](components/canvas/SceneCanvas.tsx) | Persistent Three.js scene with HDR `Lightformer` studio reflections, dynamic pointer light, `meshPhysicalMaterial` panels, and progress-based culling. |
+| **Zero-FOUC Dual Theming** | [`ThemeProvider.tsx`](components/ui/ThemeProvider.tsx) | Blocking inline boot script + Zustand persistence synchronizing DOM `data-theme`, `<meta name="theme-color">`, SVG favicons, and 3D lighting. |
+| **WAI-ARIA Command Palette** | [`CommandPalette.tsx`](components/ui/CommandPalette.tsx) | Keyboard-first `Cmd+K` / `Ctrl+K` quick launcher for section jumps, routes, projects, and theme switching with arrow-key navigation. |
+| **Dedicated `/demos` Sandbox** | [`app/demos/page.tsx`](app/demos/page.tsx) | Isolated interactive showcase for the Liquid Sculpture Hero, GSAP Horizontal Timeline, Shiny CTA Button, Floating Nav, 3D Award Badges, and Vercel Tabs. |
+| **Static-Safe Contact System** | [`ContactSection.tsx`](components/sections/ContactSection.tsx) | Client-side validation with honeypot spam guard, inline error focus management, Formspree/Web3Forms support, and `mailto:` fallback. |
 
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
-## System Architecture
+## Design System and Color Architecture
 
-The following diagram illustrates the verified component hierarchy, simulation pipeline, surface rendering, and build workflow of the portfolio:
+Built around a three-swatch editorial palette documented in [`DESIGN_NOTES.md`](DESIGN_NOTES.md) and enforced in [`app/globals.css`](app/globals.css):
 
-<div align="center">
-  <img src="docs/assets/readme/architecture.svg" alt="System Architecture and Component Execution Pipeline" width="100%">
-</div>
+| Swatch | Hex | Dark Mode Role | Light Mode Role |
+|:---|:---|:---|:---|
+| **Deep Graphite** | `#1C1D20` | Primary canvas (`--bg-primary`), paired with `#16171A` grouped & `#242529` card surfaces | Primary display & body ink (`--label-primary`) and CTA button text (`#1C1D20` on `#FFC928`) |
+| **Soft Cloud White** | `#F2F4F1` | Primary display & body ink (`--label-primary`) with `#C6C9C4` secondary step | Primary canvas (`--bg-primary`), paired with `#E6E9E4` grouped & `#FFFFFF` card surfaces |
+| **Sunshine Yellow** | `#FFC928` | Primary solid CTA fill (`--accent-vivid`), links, active borders, and 3D rim lighting | Primary solid CTA fill (`--accent-vivid`), active nav highlights, and 3D cluster accents |
+| **Deep Ochre Gold** | `#946600` | Warm secondary highlight | WCAG AA text, icon, and `:focus-visible` ring accent (`4.8:1+` on `#F2F4F1`) |
 
-### App Router and Execution Shell
-
-The application is structured around Next.js 15 App Router:
-
-1. **`app/layout.tsx`**: Injects an inline blocking script that checks `localStorage` and `window.matchMedia('(prefers-color-scheme: dark)')` prior to rendering. It applies `.dark` or `.light` class to `<html>` to guarantee zero flash of unstyled content.
-2. **`components/common/SmoothScrollProvider.tsx`**: Instantiates the Lenis smooth scroll engine. It decouples window scrolling from frame rate stutter by maintaining a virtual scroll accumulator with lerp damping (`lerp: 0.1`).
-3. **`components/layout/Header.tsx`**: Provides accessible sticky header navigation with blur backdrop, keyboard trigger for the command palette (`Cmd+K`), and animated theme toggle button.
-
-### GPGPU Particle Simulation Engine
-
-The hero liquid sculpture ([`liquid-sculpture-hero.tsx`](components/ui/liquid-sculpture-hero.tsx)) operates via a dual-buffer GPGPU simulation running on WebGL2:
-
-- **Particle Sampling**: High-density coordinate grids (~100,000 points) are sampled directly from source imagery.
-- **Ambient Noise Field**: GLSL fragment shaders compute multi-octave 2D value noise to produce organic undulating drift across the resting sculpture.
-- **Cursor Wake Current**: Pointer velocity generates localized energy impulses (`energyAt(rectPx, mouse, radius, presence, wakeEnergy)`). Particles displace outward along the wake vector and elastically return to resting anchor positions over time.
-- **Hardware Fallback**: On environments lacking WebGL2 acceleration, the engine displays the crisp source image fallback.
-
-### Euler 3D Perspective Matrix and Holographic Foil
-
-The award badges ([`award-badge.tsx`](components/ui/award-badge.tsx)) use a mathematical Euler 3D projection model:
-
-- **Coordinate Normalization**: Cursor coordinates are normalized relative to the badge center:
-  $$\text{normX} = \frac{\text{clientX} - (\text{left} + \text{width}/2)}{\text{width}/2}, \quad \text{normY} = \frac{\text{clientY} - (\text{top} + \text{height}/2)}{\text{height}/2}$$
-- **Exact Column-Major 3D Matrix**: Pitch ($\text{rx} = -\text{normY} \cdot 0.175$) and yaw ($\text{ry} = \text{normX} \cdot 0.245$) angles generate a column-major 4x4 matrix applied via CSS `perspective(700px) matrix3d(...)`. At rest or on mouse leave, the matrix returns to identity (`1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1`).
-- **VSYNC Synchronization**: Updates are batched via `requestAnimationFrame`, preventing React render lag or frame drops.
-- **Diffraction Grating Sheen**: 10 SVG polygon slices with `mixBlendMode: overlay` and Gaussian blur rotate dynamically based on cursor angle of incidence ($\text{angle} = \text{normX} \cdot 32^\circ + \text{normY} \cdot 12^\circ$), reproducing the optical reflection of authentic metallic foil.
-
-### Translucent Surfaces and Lighting Refraction
-
-UI cards across the application utilize [`LiquidGlass.tsx`](components/glass/LiquidGlass.tsx):
-
-- **Hairline Specular Borders**: Gradient border strokes simulate direct specular light glinting on glass edges.
-- **Dynamic Light Refraction**: Pointer movements compute an angle of reflection that shifts radial highlight coordinates in real-time.
-- **Layered Shadows**: Ambient room occlusion shadows combined with tight direct drop shadows create authentic elevation tiers.
-
-### Independent Dual Theming Engine
-
-Theme colors are defined through CSS custom properties in [`app/globals.css`](app/globals.css):
-
-- **Obsidian Dark**: `--bg-primary: #060B18`, `--bg-secondary: #0A1020`, `--text-primary: #F8FAFC`, `--accent: #22D3EE`.
-- **Clean Slate Light**: `--bg-primary: #F8FAFC`, `--bg-secondary: #F1F5F9`, `--text-primary: #0F172A`, `--accent: #0284C7`.
-- **System Synchronization**: Theme switches propagate through `useTheme` context, dynamically re-skinning Three.js scene clear colors, SVG stroke palettes, and UI glass cards.
-
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
 ## Verified Honours and Credentials
 
-All awards and certifications presented on the portfolio are corroborated by official documentation and high-resolution photographs available in [`public/certificates/`](public/certificates/):
+All credentials displayed in [`AchievementsSection.tsx`](components/sections/AchievementsSection.tsx) and [`data/achievements.ts`](data/achievements.ts) link to verifiable files inside [`public/certificates/`](public/certificates/):
 
-| Honour / Credential | Organization &amp; Year | Verification Details | Evidence Modal |
-|:---|:---|:---|:---:|
-| **Bronze Medal &amp; Top Amateur** | International Association of Memory (IAM), 2023 | Awarded at the 2023 IAM World Memory Championship held at Cidco Exhibition Centre, Navi Mumbai, India (Nov 25-26, 2023). Arbiters: Charifa Souissi, Corinna Draschl, Amrut Jadhav. | [`wmc-2023-bronze-medal.jpg`](public/certificates/wmc-2023-bronze-medal.jpg) |
-| **Certified App Developer** | WhiteHat Jr, 2020 | Certificate of Appreciation for exceptional performance in Core Programming, Design Thinking, and Advanced Application Development. | [`certified-app-developer-2020.pdf`](public/certificates/certified-app-developer-2020.pdf) |
-| **Certified Game Developer** | WhiteHat Jr, 2020 | Professional game development curriculum certification in 2D physics, coordinate geometry, and event-driven game logic. | [`certified-game-developer-2020.pdf`](public/certificates/certified-game-developer-2020.pdf) |
-| **Generative AI Mastermind** | Outskill, 2024 | Certificate of Completion for advanced generative AI and LLM workflows, awarded by Founder Vaibhav Sisinty. | [`generative-ai-outskill.pdf`](public/certificates/generative-ai-outskill.pdf) |
+| Honour / Credential | Organization & Year | Verification Summary | Source Asset |
+|:---|:---|:---|:---|
+| **Bronze Medal & Top Amateur** | International Association of Memory (IAM), 2023 | 2023 IAM World Memory Championship at CIDCO Exhibition Centre, Navi Mumbai (Nov 25-26, 2023). Arbiters: Charifa Souissi, Corinna Draschl, Amrut Jadhav. | [`wmc-2023-bronze-medal.jpg`](public/certificates/wmc-2023-bronze-medal.jpg) |
+| **Certified App Developer** | WhiteHat Jr, 2020 | Core Programming, Design Thinking, and Mobile Application Development curriculum credential. | [`certified-app-developer-2020.pdf`](public/certificates/certified-app-developer-2020.pdf) |
+| **Certified Game Developer** | WhiteHat Jr, 2020 | 2D physics, coordinate geometry, and event-driven game logic credential. | [`certified-game-developer-2020.pdf`](public/certificates/certified-game-developer-2020.pdf) |
+| **Generative AI Mastermind** | Outskill, 2024 | Generative AI and LLM engineering workflows completion certificate. | [`generative-ai-outskill.pdf`](public/certificates/generative-ai-outskill.pdf) |
 
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
 ## Technology Stack
 
-The project relies on a modern, strictly typed dependency tree verified from [`package.json`](package.json):
+Verified directly against [`package.json`](package.json):
 
-### Framework and Core Architecture
+### Framework & Language
 
-| Technology | Version | Purpose | Documentation |
+| Technology | Version | Role | Link |
 |:---|:---|:---|:---|
-| **Next.js** | `15.0.3` | App Router, static SSG page pre-rendering, code splitting | [nextjs.org](https://nextjs.org/) |
-| **React** | `19.0.0` | Component composition, Concurrent React, hooks architecture | [react.dev](https://react.dev/) |
-| **React DOM** | `19.0.0` | Client-side DOM mounting and hydration | [react.dev](https://react.dev/) |
-| **TypeScript** | `5.7.2` | Static typing, interface definitions, compiler typecheck | [typescriptlang.org](https://www.typescriptlang.org/) |
+| **Next.js** | `^16.5.1` | App Router, Turbopack dev server, static HTML export (`out/`) | [nextjs.org](https://nextjs.org/) |
+| **React / React DOM** | `^19.3.1` | Concurrent UI composition & client hydration | [react.dev](https://react.dev/) |
+| **TypeScript** | `^5.7.2` | Strict compile-time types (`tsc --noEmit`) | [typescriptlang.org](https://www.typescriptlang.org/) |
 
-### 3D Graphics and Simulation
+### 3D Graphics, WebGL & Motion
 
-| Technology | Version | Purpose | Documentation |
+| Technology | Version | Role | Link |
 |:---|:---|:---|:---|
-| **WebGL2** | Native | GPGPU liquid particle physics and GLSL noise shaders | [khronos.org](https://www.khronos.org/webgl/) |
-| **Three.js** | `0.186.1` | Scene graph management, 3D math, and ambient lighting | [threejs.org](https://threejs.org/) |
-| **@react-three/fiber** | `9.8.1` | Declarative Three.js scene composition in React | [docs.pmnd.rs/react-three-fiber](https://docs.pmnd.rs/react-three-fiber) |
-| **@react-three/drei** | `10.7.9` | R3F helpers, cameras, and procedural geometry primitives | [docs.pmnd.rs/drei](https://docs.pmnd.rs/drei) |
-| **detect-gpu** | `5.0.70` | Client GPU tier classification for adaptive performance | [github.com/pmndrs/detect-gpu](https://github.com/pmndrs/detect-gpu) |
+| **Three.js** | `^0.187.0` | WebGL scene graph, lighting, materials, particle math | [threejs.org](https://threejs.org/) |
+| **@react-three/fiber** | `^9.8.2` | Declarative React renderer for Three.js | [docs.pmnd.rs/react-three-fiber](https://docs.pmnd.rs/react-three-fiber) |
+| **@react-three/drei** | `^10.7.9` | `Environment`, `Lightformer`, `RoundedBox`, `AdaptiveDpr` | [docs.pmnd.rs/drei](https://docs.pmnd.rs/drei) |
+| **@react-three/postprocessing** | `^3.2.2` | High-tier desktop post-processing (`postprocessing ^6.39.6`) | [github.com/pmndrs/react-postprocessing](https://github.com/pmndrs/react-postprocessing) |
+| **detect-gpu** | `^5.0.70` | Hardware GPU benchmarking for quality tiering | [github.com/pmndrs/detect-gpu](https://github.com/pmndrs/detect-gpu) |
+| **Framer Motion** | `^15.0.2` | Sticky scroll transforms, `BlurText`, layout transitions | [motion.dev](https://motion.dev/) |
+| **GSAP & @gsap/react** | `^3.15.1` / `^2.1.2` | `ScrollTrigger` horizontal timeline in `/demos` and Journey | [gsap.com](https://gsap.com/) |
+| **Lenis** | `^1.3.30` | Real-timestamp smooth scroll engine for desktop | [lenis.darkroom.engineering](https://lenis.darkroom.engineering/) |
 
-### Animation and Motion
+### Styling, Validation & State
 
-| Technology | Version | Purpose | Documentation |
+| Technology | Version | Role | Link |
 |:---|:---|:---|:---|
-| **Framer Motion** | `11.11.0` | UI component transitions, layout projection, scroll transforms | [motion.dev](https://motion.dev/) |
-| **Lenis** | `1.1.18` | Virtual-time clamped smooth scrolling engine | [lenis.darkroom.engineering](https://lenis.darkroom.engineering/) |
-| **GSAP** | `3.15.0` | ScrollTrigger timeline, pinned horizontal slider | [greensock.com/gsap](https://greensock.com/gsap/) |
-| **@gsap/react** | `2.1.2` | React integration hooks for safe GSAP lifecycle cleanup | [greensock.com/react](https://greensock.com/react/) |
+| **Tailwind CSS** | `^4.3.5` | CSS-first `@theme` tokens via `@tailwindcss/postcss` | [tailwindcss.com](https://tailwindcss.com/) |
+| **Radix UI Dialog** | `^1.3.4` | Accessible modal & focus-managed dialog primitives | [radix-ui.com](https://www.radix-ui.com/) |
+| **Lucide React** | `^1.89.0` | Consistent vector iconography | [lucide.dev](https://lucide.dev/) |
+| **React Hook Form + Zod** | `^7.93.0` / `^4.6.7` | Uncontrolled form handling and schema validation | [react-hook-form.com](https://react-hook-form.com/) |
+| **Zustand** | `^5.1.0` | Lightweight scroll, theme, and GPU state stores | [zustand-demo.pmnd.rs](https://zustand-demo.pmnd.rs/) |
 
-### Styling, Components, and Forms
-
-| Technology | Version | Purpose | Documentation |
-|:---|:---|:---|:---|
-| **Tailwind CSS** | `3.4.15` | Utility-first styling with custom design tokens | [tailwindcss.com](https://tailwindcss.com/) |
-| **Radix UI Dialog** | `1.3.1` | Accessible modal dialog primitives with focus trapping | [radix-ui.com](https://www.radix-ui.com/) |
-| **Lucide React** | `0.454.0` | Accessible iconography system | [lucide.dev](https://lucide.dev/) |
-| **React Hook Form** | `7.53.2` | High-performance uncontrolled form state management | [react-hook-form.com](https://react-hook-form.com/) |
-| **Zod** | `3.23.8` | Schema declaration and form input data validation | [zod.dev](https://zod.dev/) |
-| **Zustand** | `5.0.15` | Lightweight client state store for scroll and UI status | [zustand-demo.pmnd.rs](https://zustand-demo.pmnd.rs/) |
-
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
 ## Project Structure
 
-```
-me/
-├── app/                              # Next.js 15 App Router
-│   ├── layout.tsx                    # Root layout with 0-FOUC theme resolver
-│   ├── page.tsx                      # Main homepage composed of core sections
-│   ├── globals.css                   # Design tokens, CSS custom properties, utility rules
-│   ├── demos/page.tsx                # Dedicated interactive UI component showcase
-│   └── projects/                     # Project index and dynamic case study routes
-│       ├── page.tsx                  # Filterable project catalog page
-│       └── [slug]/page.tsx           # Individual project case study dynamic page
-├── components/                       # Modular UI and architectural components
-│   ├── canvas/                       # Three.js 3D persistent canvas and scene container
-│   ├── common/                       # SmoothScrollProvider (Lenis RAF loop)
-│   ├── glass/                        # LiquidGlass translucent surfaces and GlassButtons
-│   ├── layout/                       # Header, navigation drawer, theme toggle, footer
-│   ├── sections/                     # Section components (Hero, Projects, Achievements, Contact)
-│   └── ui/                           # Primitive UI components
-│       ├── award-badge.tsx           # Euler 3D perspective badge with holographic foil
-│       ├── CommandPalette.tsx        # WAI-ARIA APG combobox modal (Cmd+K)
-│       ├── liquid-sculpture-hero.tsx # WebGL2 GPGPU particle simulation centerpiece
-│       ├── timeline.tsx              # GSAP ScrollTrigger horizontal milestone slider
-│       └── vercel-tabs.tsx           # Vercel-style sliding indicator filter tabs
-├── data/                             # Verified static data models
-│   ├── achievements.ts               # Competition medals, arbiters, and certificate records
-│   ├── projects.ts                   # Projects, technical case studies, and live URLs
-│   └── skills.ts                     # Engineering competencies and technical toolchains
-├── docs/                             # Documentation and verification assets
-│   └── assets/readme/                # Dedicated README visual assets and diagrams
-├── hooks/                            # Custom React hooks (useSmoothScroll, useMediaQuery)
-├── lib/                              # Utility helpers, cn class merge, parallax configs
-├── public/                           # Static public assets, certificates, and WebP models
-│   ├── certificates/                 # Original medal photographs and verification PDFs
-│   └── images/sculpture/             # WebP sculpture reference imagery
-├── scripts/                          # Automated CDP testing, capture, and verification suites
-└── next.config.ts                    # Static export configuration and basePath settings
+```text
+Portfolio/
+├── app/                              # Next.js 16 App Router (21 static routes)
+│   ├── layout.tsx                    # Zero-FOUC theme script, fonts, JSON-LD, Canvas shell
+│   ├── page.tsx                      # Homepage composed into alternating tonal sheets
+│   ├── globals.css                   # Dark (#1C1D20) & Light (#F2F4F1) + #FFC928 tokens
+│   ├── demos/page.tsx                # Interactive component playground (/demos)
+│   ├── resume/page.tsx               # Printable/structured resume route (/resume)
+│   └── projects/                     # Project catalog & dynamic /projects/[slug] pages
+├── components/
+│   ├── Magnet.tsx                    # React Bits rAF spring magnetic wrapper
+│   ├── canvas/                       # Persistent R3F canvas, lighting, rooms, ParticleDust
+│   ├── common/                       # SmoothScrollProvider (Lenis) & ClientOverlays
+│   ├── glass/                        # Layered elevation surface wrappers & GlassButton
+│   ├── layout/                       # Floating Header, mobile bottom dock, Footer
+│   ├── motion/                       # BlurText, ScrollRevealParagraph, MotionPrimitives
+│   ├── parallax/                     # SectionCrossfade, SectionSpine, ParallaxCard
+│   ├── sections/                     # Hero, SelectedWork, About, Skills, Journey, Contact
+│   ├── ui/                           # liquid-sculpture-hero, award-badge, CommandPalette
+│   └── visuals/                      # PictorialWidgets & ProjectArchitectureDiagram
+├── data/                             # Typed portfolio data & prebuild GitHub snapshot
+├── docs/assets/readme/               # README banners, architecture SVG, GIF & screenshots
+├── public/                           # Certificates, project media, sculpture WebP assets
+├── scripts/                          # Standards audit, GitHub fetch, CDP verification tools
+├── .github/workflows/deploy.yml      # GitHub Actions CI/CD build & Pages deployment
+└── next.config.ts                    # Static export (`output: 'export'`) & basePath config
 ```
 
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
 ## Getting Started
 
 ### Prerequisites
 
-- **Node.js**: `20.x` or higher (verified on Node `22.x` and `24.x`).
-- **Package Manager**: `npm` (v10+).
-- **Modern Browser**: Chrome, Edge, Firefox, or Safari with WebGL2 support.
+- **Node.js**: `20.x` or `22.x`+ (CI uses Node `22`)
+- **npm**: `10.x`+
+- **Browser**: Modern Chrome, Edge, Firefox, or Safari with WebGL2 support
 
-### Installation
-
-Clone the repository and install dependencies:
+### Installation & Local Development
 
 ```bash
+# 1. Clone the repository
 git clone https://github.com/Parthparthu/me.git
 cd me
+
+# 2. Install dependencies
 npm install
-```
 
-### Development Server
+# 3. Optional: configure environment variables
+cp .env.example .env.local
 
-Start the Next.js local development server with Turbopack:
-
-```bash
+# 4. Start the local Next.js development server
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Production Build and Static Export
+### Environment Variables (`.env.example`)
 
-The project pre-renders all 22 routes into a standalone static HTML export in the `out/` directory:
+| Variable | Default / Example | Purpose |
+|:---|:---|:---|
+| `NEXT_PUBLIC_SITE_URL` | `https://parthparthu.github.io/me` | Canonical URL for Open Graph, JSON-LD, and `sitemap.xml` |
+| `NEXT_PUBLIC_BASE_PATH` | `""` (local) / `/me` (CI) | Subpath prefix for GitHub Pages project hosting |
+| `NEXT_PUBLIC_FORMSPREE_ID` | `""` | Optional Formspree endpoint ID for static contact submissions |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | `""` | Optional Web3Forms access key (fallback to `mailto:` if unset) |
+| `CONTACT_EMAIL` | `pradyumna05@outlook.in` | Direct email fallback target |
+
+### Production Build & Verification
 
 ```bash
+# Run strict TypeScript check
+npm run typecheck
+
+# Run ESLint checks
+npm run lint
+
+# Run codebase standards audit (colors, typography, accessibility tokens)
+node scripts/verify-standards.cjs
+
+# Run README link, anchor, SVG, and asset integrity check
+node scripts/verify-readme.cjs
+
+# Fetch build-time GitHub activity and generate static HTML export in ./out
 npm run build
 ```
 
-This execution runs `scripts/fetch-github-activity.mjs` during `prebuild` to cache real GitHub commit metrics, followed by `next build` static page generation.
-
-### Verification and Automated Tests
-
-The repository contains automated test suites that run via headless Chrome CDP to verify 3D transforms, accessibility interactions, and rendering integrity:
-
-```bash
-# Run TypeScript compilation check
-npm run typecheck
-
-# Run Next.js and ESLint code quality checks
-npm run lint
-
-# Verify Award Badge 3D Euler matrix tilt and modal interactions
-node scripts/verify-award-badge.mjs
-
-# Verify Achievements section photo modals and document links
-node scripts/smoke-test-achievements.mjs
-```
-
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
 ## Deployment
 
-The portfolio is deployed to GitHub Pages: [parthparthu.github.io/me](https://parthparthu.github.io/me/)
+Production builds are automatically published to [parthparthu.github.io/me](https://parthparthu.github.io/me/) via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
 
-### Automated Continuous Deployment Pipeline
+1. **Trigger**: Pushes to `main` (or manual `workflow_dispatch`) launch the pipeline.
+2. **Build & Check**: Installs with `npm ci` on Node 22, runs `npm run typecheck`, executes `npm run build` with `NEXT_PUBLIC_BASE_PATH=/me`, and writes `./out/.nojekyll`.
+3. **Publish**: Uploads `./out` with `actions/upload-pages-artifact@v3` and deploys via `actions/deploy-pages@v4`.
 
-Production deployment is fully automated via GitHub Actions in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
+Asset paths and internal routes use `getAssetPath()` and `getRouteUrl()` in [`lib/utils.ts`](lib/utils.ts) so local development (`/`) and subpath production (`/me/`) resolve cleanly.
 
-1. **Trigger**: Pushes to the `main` branch automatically dispatch the deployment workflow.
-2. **Build Stage**: Node.js environment is configured, dependencies installed, and `npm run build` generates the static `out/` export.
-3. **Artifact Upload**: The generated static directory is bundled and uploaded via `actions/upload-pages-artifact@v3`.
-4. **Pages Release**: The artifact is deployed directly to GitHub Pages via `actions/deploy-pages@v4`.
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
-### Base Path Configuration
+## Accessibility and Performance
 
-In [`next.config.ts`](next.config.ts), the base path is conditionally set to `/me` when building for GitHub Pages production:
+- **Keyboard & ARIA Discipline**: Focus-trapped dialogs with `Escape` closure, `Cmd+K` / `Ctrl+K` command palette combobox, `min-h-[44px]` mobile touch targets, skip-to-content link, and visible `:focus-visible` outlines.
+- **Reduced Motion Compliance**: `prefers-reduced-motion` suppresses GPGPU particle drift, disables 3D Euler tilt and sticky card scaling, and snaps transitions immediately.
+- **Measured GPU & Scroll Optimization**: Documented in [`PERFORMANCE_REPORT.md`](PERFORMANCE_REPORT.md) (October 2026 audit): eliminated 62 redundant per-frame FBO render targets down to 6–26 (`meshPhysicalMaterial`), cached section offsets to cut scroll layout reflows by ~98%, removed SVG glass displacement filters, and removed Lenis delta clamping.
+- **Automated Standards Gate**: [`scripts/verify-standards.cjs`](scripts/verify-standards.cjs) enforces zero banned color tokens, zero emojis, zero em dashes, and zero capsule/pill regressions across source files.
 
-```typescript
-const isProd = process.env.NODE_ENV === 'production';
-const basePath = isProd ? '/me' : '';
-```
-
-All asset references and routing links use the `getAssetPath()` utility in [`lib/utils.ts`](lib/utils.ts) to guarantee portability between local root development (`http://localhost:3000/`) and GitHub Pages hosting: [parthparthu.github.io/me](https://parthparthu.github.io/me/)
-
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
-
-## Accessibility and Engineering Rigor
-
-The application adheres strictly to the WAI-ARIA Authoring Practices Guide (APG) and web engineering best practices:
-
-- **Keyboard Trapping and Navigation**: Modal dialogs trap focus upon opening, return focus to the originating trigger upon closure, and dismiss immediately on `Escape`. The command palette (`Cmd+K`) functions as an accessible combobox with keyboard arrow selection.
-- **Visible Focus Replacement**: Zero `outline: none` occurrences without visible high-contrast focus rings (`:focus-visible`). Focus rings use `--focus-ring: #22D3EE` with offset contrast rings.
-- **Motion Accessibility (`prefers-reduced-motion`)**: When a user enables reduced motion in their operating system, the liquid sculpture particle simulation disables displacement, the award badge 3D perspective matrix is suppressed, and parallax scroll rates collapse to zero.
-- **Mobile Touch Targets**: All interactive elements (buttons, links, badges, form controls) enforce a minimum hit target of 44 &times; 44 pixels.
-- **Typography and Contrast**: Text elements exceed WCAG AA contrast standards across both dark and light modes, avoiding dark gradient banding and color-only status indicators.
-
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
 ## Roadmap
 
-Development milestones are tracked honestly according to repository commits and real development goals:
+- [x] **WebGL2 GPGPU Liquid Sculpture Hero**: ~100k-particle centerpiece with corner auto-keying and static fallback.
+- [x] **Graphite / Cloud / Sunshine Dual Theme**: `#1C1D20`, `#F2F4F1`, and `#FFC928` palette across DOM, sculpture, and 3D rooms.
+- [x] **React Bits + MotionSites Architecture**: `Magnet`, `BlurText`, `ScrollRevealParagraph`, alternating sheets, and sticky-stacking projects.
+- [x] **21-Route Static Export & GitHub Pages CI/CD**: Automated prebuild GitHub snapshot + static export pipeline.
+- [ ] **Interactive Case Study Telemetry**: Add live benchmark visualizations inside `/projects/[slug]` pages.
+- [ ] **CI Multi-Browser Visual Matrix**: Run headless responsive & dual-theme screenshot verification in GitHub Actions.
 
-- [x] **Liquid Sculpture Centerpiece**: Implement WebGL2 GPGPU particle simulation in place of the old 3D crystal.
-- [x] **Euler 3D Matrix Badges**: Mathematical 4x4 matrix tilt and holographic foil reflection for competitive honours.
-- [x] **Dedicated `/demos` Route**: Isolated interactive showcase for UI components, GSAP timeline, and buttons.
-- [x] **Static SSG Export**: 22 statically exported pages with zero-FOUC dual theming on GitHub Pages.
-- [ ] **Interactive Case Study Benchmarks**: Add live interactive performance telemetry graphs inside individual project pages.
-- [ ] **Automated Playwright CI Matrix**: Integrate end-to-end multi-browser test coverage into the GitHub Actions pipeline.
-
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="12">
 
 ## Contributing and Security
 
-Contributions, bug reports, and suggestions are welcome:
+Contributions and bug reports are welcome:
 
-1. Fork the repository.
-2. Create a feature branch (`git checkout -b feature/improvement`).
-3. Commit your changes with clear messages (`git commit -m "feat: improve liquid particle damping"`).
-4. Run validation checks (`npm run typecheck && npm run lint`).
-5. Push to the branch and open a Pull Request.
+1. Fork the repository and create a branch (`git checkout -b feat/your-improvement`).
+2. Keep changes aligned with [`AGENTS.md`](AGENTS.md) and [`DESIGN_NOTES.md`](DESIGN_NOTES.md).
+3. Run `npm run typecheck && npm run lint && node scripts/verify-standards.cjs && npm run build` before opening a Pull Request.
+4. For security or credential issues, please contact Pradyumna directly rather than filing a public issue with sensitive details.
 
-To report security vulnerabilities or configuration defects, please open a private GitHub issue or contact Pradyumna directly.
+## License and Contact
 
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
+Licensed under the **MIT License** (see [`LICENSE`](LICENSE)).
 
-## License
-
-This project is licensed under the MIT License -- see the [LICENSE](LICENSE) file for details.
-
-<img src="docs/assets/readme/divider.svg" alt="" width="100%" height="8">
-
-## Contact
-
-- **Name**: Pradyumna Singh
-- **Website**: [parthparthu.github.io/me](https://parthparthu.github.io/me/)
+- **Portfolio**: [parthparthu.github.io/me](https://parthparthu.github.io/me/)
 - **GitHub**: [@Parthparthu](https://github.com/Parthparthu)
 - **LinkedIn**: [linkedin.com/in/pradyumna05](https://www.linkedin.com/in/pradyumna05)
+- **Email**: [pradyumna05@outlook.in](mailto:pradyumna05@outlook.in)
 
 <p align="center">
-  <a href="#table-of-contents">Back to top &uarr;</a>
+  <a href="#table-of-contents"><strong>Back to top &uarr;</strong></a>
 </p>
