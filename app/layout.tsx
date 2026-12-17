@@ -1,34 +1,36 @@
 import type { Metadata } from 'next';
-import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Kanit } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { SmoothScrollProvider } from '@/components/common/SmoothScrollProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ClientOverlays } from '@/components/common/ClientOverlays';
-import { SceneCanvasContainer } from '@/components/canvas/SceneCanvasContainer';
 
-const inter = Inter({
+const geistSans = Geist({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-geist-sans',
   display: 'swap',
 });
-const spaceGrotesk = Space_Grotesk({
+
+const kanitDisplay = Kanit({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  weight: ['400', '500', '600', '700', '800', '900'],
+  variable: '--font-kanit',
   display: 'swap',
 });
-const jetbrainsMono = JetBrains_Mono({
+
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
+  variable: '--font-geist-mono',
   display: 'swap',
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://parthparthu.github.io/me';
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH
-  ? (process.env.NEXT_PUBLIC_BASE_PATH.endsWith('/')
-      ? process.env.NEXT_PUBLIC_BASE_PATH.slice(0, -1)
-      : process.env.NEXT_PUBLIC_BASE_PATH)
+  ? process.env.NEXT_PUBLIC_BASE_PATH.endsWith('/')
+    ? process.env.NEXT_PUBLIC_BASE_PATH.slice(0, -1)
+    : process.env.NEXT_PUBLIC_BASE_PATH
   : '';
 
 export const metadata: Metadata = {
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
     template: '%s | Pradyumna',
   },
   description:
-    'First-year B.Tech CSE (AI/ML) student at GL Bajaj ITM building practical web applications, data tools, and systems. World Memory Championship Bronze Medalist (2023).',
+    'First-year B.Tech CSE (AI/ML) student at GL Bajaj ITM building offline-first PWAs, financial data pipelines, and interactive web systems. World Memory Championship Bronze Medalist (2023).',
   applicationName: 'Pradyumna Portfolio',
   generator: 'Next.js',
   keywords: [
@@ -51,7 +53,6 @@ export const metadata: Metadata = {
     'TypeScript',
     'AI',
     'ML',
-    'Three.js',
     'FastAPI',
     'Python',
     'World Memory Championship',
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: 'Pradyumna | Software & Web Developer',
     description:
-      'First-year B.Tech CSE (AI/ML) student at GL Bajaj ITM building practical web applications, data tools, and systems. World Memory Championship Bronze Medalist (2023).',
+      'First-year B.Tech CSE (AI/ML) student at GL Bajaj ITM building offline-first PWAs, financial data pipelines, and interactive web systems.',
     siteName: 'Pradyumna Portfolio',
     images: [
       {
@@ -103,13 +104,6 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
   },
   formatDetection: {
     email: false,
@@ -132,10 +126,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${geistSans.variable} ${kanitDisplay.variable} ${geistMono.variable}`}
     >
       <head>
-        {/* JSON-LD Structured Data Graph */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -160,16 +153,6 @@ export default function RootLayout({
                     name: 'GL Bajaj Institute of Technology & Management',
                   },
                   award: 'World Memory Championship 2023 Bronze Medal (Amateur Category)',
-                  knowsAbout: [
-                    'React',
-                    'TypeScript',
-                    'Python',
-                    'Next.js',
-                    'Three.js',
-                    'FastAPI',
-                    'Progressive Web Apps',
-                    'Machine Learning',
-                  ],
                 },
                 {
                   '@type': 'WebSite',
@@ -182,45 +165,30 @@ export default function RootLayout({
             }),
           }}
         />
-
-        {/* Theme color and color-scheme */}
-        <meta name="theme-color" content="#1C1D20" />
+        <meta name="theme-color" content="#08090B" />
         <meta name="color-scheme" content="dark light" />
-
-        {/* Viewport: safe areas, never disable user zoom */}
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover"
         />
-        {/* Anti-FOUC theme initialization script */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('portfolio-theme');if(!t){var s=localStorage.getItem('portfolio-scene-store');if(s){t=JSON.parse(s)?.state?.theme;}}if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){}})()`,
+            __html: `(function(){try{var t=localStorage.getItem('portfolio-theme');if(!t){var s=localStorage.getItem('portfolio-scene-store');if(s){t=JSON.parse(s)?.state?.theme;}}if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){}})()`,
           }}
         />
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
-          {/* 3D canvas: persistent, ambient, behind everything */}
-          <SceneCanvasContainer />
-
+          <div className="studio-grain" aria-hidden="true" />
           <SmoothScrollProvider>
-            {/* Skip to main content for keyboard/screen reader users */}
             <a href="#main-content" className="skip-link">
               Skip to content
             </a>
-
-            {/* Glass dock navigation */}
             <Header />
-
-            {/* Main content */}
-            <main id="main-content" className="flex-1 relative">
+            <main id="main-content" className="flex-1 relative w-full max-w-full overflow-x-clip">
               {children}
             </main>
-
             <Footer />
-
-            {/* Command palette, back-to-top, scroll progress */}
             <ClientOverlays />
           </SmoothScrollProvider>
         </ThemeProvider>

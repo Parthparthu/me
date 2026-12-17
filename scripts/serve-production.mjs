@@ -44,6 +44,23 @@ const server = http.createServer((req, res) => {
     filePath += '.html';
   } else if (!fs.existsSync(filePath) && fs.existsSync(path.join(filePath, 'index.html'))) {
     filePath = path.join(filePath, 'index.html');
+  } else if (!fs.existsSync(filePath) && reqPath.includes('__next.') && reqPath.endsWith('.txt')) {
+    const dir = path.dirname(filePath);
+    const base = path.basename(filePath);
+    if (base.endsWith('.__PAGE__.txt')) {
+      const segs = base.slice(0, -'.__PAGE__.txt'.length);
+      const twoLevel = segs.replace(/^(__next\.[^.]+)\.(.+)$/, '$1' + path.sep + '$2');
+      const candidates = [
+        path.join(dir, segs, '__PAGE__.txt'),
+        path.join(dir, twoLevel, '__PAGE__.txt'),
+      ];
+      for (const candidate of candidates) {
+        if (fs.existsSync(candidate)) {
+          filePath = candidate;
+          break;
+        }
+      }
+    }
   }
 
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {

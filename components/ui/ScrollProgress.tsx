@@ -2,11 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-/**
- * ScrollProgress: Thin progress bar at the very top of the viewport.
- * Uses the --gradient-brand token (sky-accent gradient).
- * Uses compositor-friendly scaleX without React re-renders.
- */
 export function ScrollProgress() {
   const barRef = useRef<HTMLDivElement>(null);
 
@@ -36,12 +31,8 @@ export function ScrollProgress() {
   return (
     <div
       ref={barRef}
-      className="fixed top-0 left-0 right-0 h-[2px] z-[var(--z-header)] pointer-events-none origin-left transition-opacity duration-200"
-      style={{
-        transform: 'scaleX(0)',
-        opacity: 0,
-        background: 'var(--gradient-brand)',
-      }}
+      className="fixed top-0 left-0 right-0 h-[2px] z-[var(--z-header)] pointer-events-none origin-left transition-opacity duration-200 bg-[var(--accent-vivid)]"
+      style={{ transform: 'scaleX(0)', opacity: 0 }}
       role="progressbar"
       aria-label="Page scroll progress"
     />

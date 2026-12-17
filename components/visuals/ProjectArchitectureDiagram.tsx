@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { ArrowRight, ArrowLeftRight, Layers, Cpu, Database, Monitor } from 'lucide-react';
+import { ArrowRight, ArrowsLeftRight, Stack, Cpu, Database, Monitor } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 
 interface ArchitectureNode {
@@ -84,7 +84,7 @@ const ROLE_ICON = {
   Interface: Monitor,
   'Logic & API': Cpu,
   'Data & Sync': Database,
-  Platform: Layers,
+  Platform: Stack,
 } as const;
 
 export function ProjectArchitectureDiagram({
@@ -116,18 +116,16 @@ export function ProjectArchitectureDiagram({
       role="region"
       aria-label="Interactive system architecture diagram"
     >
-      {/* Diagram header */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--label-tertiary)] font-semibold">
-          <Layers size={12} style={{ color: accent }} aria-hidden="true" />
+        <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[var(--label-tertiary)] font-semibold">
+          <Stack size={13} style={{ color: accent }} aria-hidden="true" />
           <span>System Pipeline</span>
         </div>
-        <span className="text-[10px] font-mono text-[var(--label-quaternary)]">
-          Select node to inspect layer ({nodes.length} stages)
+        <span className="text-[11px] font-mono text-[var(--label-quaternary)] tabular-nums">
+          {nodes.length} stages
         </span>
       </div>
 
-      {/* Connected node chain */}
       <div className="flex flex-wrap items-center gap-1.5">
         {nodes.map((node, i) => {
           const isSelected = i === selectedIndex;
@@ -142,7 +140,7 @@ export function ProjectArchitectureDiagram({
                 className={cn(
                   'group relative inline-flex items-center gap-2 rounded-[10px] border text-left transition-colors min-h-[44px] min-w-[44px]',
                   compact ? 'px-2.5 py-2 text-[11px]' : 'px-3 py-2 text-xs',
-                  'font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]',
+                  'font-mono focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]',
                   isSelected
                     ? 'bg-[var(--bg-secondary)] text-[var(--label-primary)] font-semibold shadow-sm'
                     : 'bg-[var(--bg-secondary)]/70 border-[var(--separator)] text-[var(--label-secondary)] hover:text-[var(--label-primary)] hover:border-[var(--separator-strong)]'
@@ -157,17 +155,17 @@ export function ProjectArchitectureDiagram({
                 }
               >
                 <Icon
-                  size={compact ? 12 : 14}
+                  size={compact ? 13 : 15}
                   style={{ color: isSelected ? accent : 'var(--label-tertiary)' }}
                   aria-hidden="true"
                 />
-                <span className={compact ? 'truncate max-w-[155px]' : ''}>{node.label}</span>
+                <span className={compact ? 'truncate max-w-[160px]' : ''}>{node.label}</span>
               </button>
 
               {i < nodes.length - 1 && (
                 <span className="text-[var(--label-quaternary)] shrink-0 px-0.5" aria-hidden="true">
                   {node.connectorAfter === 'two-way' ? (
-                    <ArrowLeftRight size={13} style={{ color: accent }} />
+                    <ArrowsLeftRight size={13} style={{ color: accent }} />
                   ) : (
                     <ArrowRight size={13} />
                   )}
@@ -178,21 +176,20 @@ export function ProjectArchitectureDiagram({
         })}
       </div>
 
-      {/* Progressive disclosure node inspector */}
-      <div className="mt-3 pt-2.5 border-t border-[var(--separator)] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div className="mt-3 pt-2.5 border-t border-[var(--separator)] flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 min-w-0">
           <span
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] font-mono font-semibold bg-[var(--bg-secondary)] border border-[var(--separator)]"
+            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md font-mono font-semibold bg-[var(--bg-secondary)] border border-[var(--separator)]"
             style={{ color: accent }}
           >
-            <ActiveIcon size={11} aria-hidden="true" />
+            <ActiveIcon size={12} aria-hidden="true" />
             <span>{activeNode.role}</span>
           </span>
           <span className="text-[var(--label-primary)] font-medium truncate">
             {activeNode.label}
           </span>
         </div>
-        <span className="font-mono text-[10px] text-[var(--label-tertiary)] tabular-nums">
+        <span className="font-mono text-[11px] text-[var(--label-tertiary)] tabular-nums">
           Stage {selectedIndex + 1} of {nodes.length}
         </span>
       </div>

@@ -38,30 +38,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     // Rehydrate persisted Zustand state after hydration to avoid SSR mismatch
     useSceneStore.persist.rehydrate();
 
-    // Check localStorage on mount
+    // Check localStorage on mount; default to dark theme when unset
     const stored = localStorage.getItem('portfolio-theme') as Theme | null;
     if (stored === 'dark' || stored === 'light') {
       isManualRef.current = true;
       setIsManualOverride(true);
       setZustandTheme(stored);
     } else {
-      const systemIsLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-      setZustandTheme(systemIsLight ? 'light' : 'dark');
+      setZustandTheme('dark');
     }
     setMounted(true);
 
-    // Listen to system preference changes
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
-    const handleSystemChange = (e: MediaQueryListEvent) => {
-      // If user has not explicitly set a manual preference in this session, follow system
-      if (!isManualRef.current) {
-        const newTheme: Theme = e.matches ? 'light' : 'dark';
-        setZustandTheme(newTheme);
-      }
-    };
-
-    mediaQuery.addEventListener('change', handleSystemChange);
-    return () => mediaQuery.removeEventListener('change', handleSystemChange);
+    return undefined;
   }, [setZustandTheme]);
 
   // Synchronize DOM attributes, color-scheme, meta theme-color, and favicon
@@ -73,7 +61,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.style.colorScheme = zustandTheme;
 
     // Update meta theme-color
-    const themeColor = zustandTheme === 'dark' ? '#1C1D20' : '#F2F4F1';
+    const themeColor = zustandTheme === 'dark' ? '#08090B' : '#F5F3EF';
     const metaThemeColors = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
     if (metaThemeColors.length > 0) {
       metaThemeColors.forEach((m) => m.setAttribute('content', themeColor));

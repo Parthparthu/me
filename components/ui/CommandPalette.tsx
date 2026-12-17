@@ -1,20 +1,20 @@
 'use client';
 
-import { useEffect, useState, useCallback, useMemo } from 'react';
+import { useEffect, useState, useCallback, useMemo, type ComponentType } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Search, 
-  Terminal, 
-  Sun, 
-  Moon, 
-  FolderKanban, 
-  User, 
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  MagnifyingGlass,
+  TerminalWindow,
+  Sun,
+  Moon,
+  Folders,
+  User,
   House,
-  Mail, 
-  FileText, 
-  type LucideIcon
-} from 'lucide-react';
+  EnvelopeSimple,
+  FileText,
+  Sparkle,
+} from '@phosphor-icons/react';
 import { Github, Linkedin, Instagram } from '@/components/icons/SocialIcons';
 import { projects } from '@/data/projects';
 import { useTheme } from '@/components/ui/ThemeProvider';
@@ -26,7 +26,7 @@ interface CommandItem {
   id: string;
   title: string;
   category: 'Navigation' | 'Projects' | 'Theme' | 'Links';
-  icon: LucideIcon;
+  icon: ComponentType<{ size?: number; className?: string }>;
   action: () => void;
 }
 
@@ -39,7 +39,6 @@ export function CommandPalette() {
   const { scrollTo } = useSmoothScroll();
   const { theme, toggleTheme } = useTheme();
 
-  // Lock body scroll when open
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -49,7 +48,6 @@ export function CommandPalette() {
     };
   }, [isOpen]);
 
-  // Keyboard shortcut listener (Cmd+K / Ctrl+K)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -71,136 +69,53 @@ export function CommandPalette() {
   }, []);
 
   const commands = useMemo<CommandItem[]>(() => {
+    const scrollSection = (room: 'hero' | 'about' | 'journey' | 'contact', id: string) => {
+      close();
+      if (pathname === '/') {
+        useScrollStore.getState().lockActiveRoom(room, 2400);
+        window.history.pushState(null, '', getRouteUrl(id === 'hero' ? '/' : `/#${id}`));
+        scrollTo(id === 'hero' ? 0 : id, {
+          offset: id === 'hero' ? 0 : -84,
+          duration: 1.0,
+          onComplete: () => useScrollStore.getState().unlockActiveRoom(),
+        });
+      } else {
+        router.push(id === 'hero' ? '/' : `/#${id}`);
+      }
+    };
+
     const baseCommands: CommandItem[] = [
-      {
-        id: 'home',
-        title: 'Home',
-        category: 'Navigation',
-        icon: House,
-        action: () => {
-          close();
-          if (pathname === '/') {
-            useScrollStore.getState().lockActiveRoom('hero', 3000);
-            window.history.pushState(null, '', getRouteUrl('/'));
-            scrollTo(0, {
-              duration: 1.25,
-              onComplete: () => useScrollStore.getState().unlockActiveRoom(),
-            });
-          } else {
-            router.push('/');
-          }
-        },
-      },
-      {
-        id: 'projects',
-        title: 'All Projects',
-        category: 'Navigation',
-        icon: FolderKanban,
-        action: () => { router.push('/projects'); close(); },
-      },
-      {
-        id: 'about',
-        title: 'About Me',
-        category: 'Navigation',
-        icon: User,
-        action: () => {
-          close();
-          if (pathname === '/') {
-            useScrollStore.getState().lockActiveRoom('about', 3000);
-            window.history.pushState(null, '', getRouteUrl('/#about'));
-            scrollTo('about', {
-              offset: -60,
-              duration: 1.25,
-              onComplete: () => useScrollStore.getState().unlockActiveRoom(),
-            });
-          } else {
-            router.push('/#about');
-          }
-        },
-      },
-      {
-        id: 'journey',
-        title: 'My Journey',
-        category: 'Navigation',
-        icon: Terminal,
-        action: () => {
-          close();
-          if (pathname === '/') {
-            useScrollStore.getState().lockActiveRoom('journey', 3000);
-            window.history.pushState(null, '', getRouteUrl('/#journey'));
-            scrollTo('journey', {
-              offset: -60,
-              duration: 1.25,
-              onComplete: () => useScrollStore.getState().unlockActiveRoom(),
-            });
-          } else {
-            router.push('/#journey');
-          }
-        },
-      },
-      {
-        id: 'contact',
-        title: 'Contact',
-        category: 'Navigation',
-        icon: Mail,
-        action: () => {
-          close();
-          if (pathname === '/') {
-            useScrollStore.getState().lockActiveRoom('contact', 3000);
-            window.history.pushState(null, '', getRouteUrl('/#contact'));
-            scrollTo('contact', {
-              offset: -60,
-              duration: 1.25,
-              onComplete: () => useScrollStore.getState().unlockActiveRoom(),
-            });
-          } else {
-            router.push('/#contact');
-          }
-        },
-      },
-      {
-        id: 'resume',
-        title: 'View Resume',
-        category: 'Navigation',
-        icon: FileText,
-        action: () => { router.push('/resume'); close(); },
-      },
+      { id: 'home', title: 'Home', category: 'Navigation', icon: House, action: () => scrollSection('hero', 'hero') },
+      { id: 'projects', title: 'All Projects Catalog', category: 'Navigation', icon: Folders, action: () => { router.push('/projects'); close(); } },
+      { id: 'about', title: 'About & Engineering Focus', category: 'Navigation', icon: User, action: () => scrollSection('about', 'about') },
+      { id: 'journey', title: 'Engineering Journey', category: 'Navigation', icon: TerminalWindow, action: () => scrollSection('journey', 'journey') },
+      { id: 'contact', title: 'Get in Touch', category: 'Navigation', icon: EnvelopeSimple, action: () => scrollSection('contact', 'contact') },
+      { id: 'resume', title: 'Resume / CV', category: 'Navigation', icon: FileText, action: () => { router.push('/resume'); close(); } },
+      { id: 'demos', title: 'Interactive Component Demos', category: 'Navigation', icon: Sparkle, action: () => { router.push('/demos'); close(); } },
       {
         id: 'theme',
-        title: `Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`,
+        title: `Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Theme`,
         category: 'Theme',
         icon: theme === 'dark' ? Sun : Moon,
-        action: () => { toggleTheme(); close(); },
+        action: () => {
+          toggleTheme();
+          close();
+        },
       },
-      {
-        id: 'github',
-        title: 'GitHub Profile (@Parthparthu)',
-        category: 'Links',
-        icon: Github,
-        action: () => { window.open('https://github.com/Parthparthu', '_blank'); close(); },
-      },
-      {
-        id: 'linkedin',
-        title: 'LinkedIn Profile (pradyumna05)',
-        category: 'Links',
-        icon: Linkedin,
-        action: () => { window.open('https://www.linkedin.com/in/pradyumna05', '_blank'); close(); },
-      },
-      {
-        id: 'instagram',
-        title: 'Instagram Profile (@pradyumna_in_)',
-        category: 'Links',
-        icon: Instagram,
-        action: () => { window.open('https://www.instagram.com/pradyumna_in_/', '_blank'); close(); },
-      },
+      { id: 'github', title: 'GitHub (@Parthparthu)', category: 'Links', icon: Github, action: () => { window.open('https://github.com/Parthparthu', '_blank'); close(); } },
+      { id: 'linkedin', title: 'LinkedIn (pradyumna05)', category: 'Links', icon: Linkedin, action: () => { window.open('https://www.linkedin.com/in/pradyumna05', '_blank'); close(); } },
+      { id: 'instagram', title: 'Instagram (@pradyumna_in_)', category: 'Links', icon: Instagram, action: () => { window.open('https://www.instagram.com/pradyumna_in_/', '_blank'); close(); } },
     ];
 
     const projectCommands: CommandItem[] = projects.map((p) => ({
       id: `project-${p.slug}`,
-      title: `${p.name}: ${p.tagline}`,
+      title: `${p.name} · ${p.tagline}`,
       category: 'Projects',
-      icon: FolderKanban,
-      action: () => { router.push(`/projects/${p.slug}`); close(); },
+      icon: Folders,
+      action: () => {
+        router.push(`/projects/${p.slug}`);
+        close();
+      },
     }));
 
     return [...baseCommands, ...projectCommands];
@@ -218,7 +133,6 @@ export function CommandPalette() {
     setSelectedIndex(0);
   }, [query]);
 
-  // Handle arrow keys
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -226,11 +140,9 @@ export function CommandPalette() {
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setSelectedIndex((prev) => (prev - 1 + filteredCommands.length) % Math.max(1, filteredCommands.length));
-    } else if (e.key === 'Enter') {
+    } else if (e.key === 'Enter' && filteredCommands[selectedIndex]) {
       e.preventDefault();
-      if (filteredCommands[selectedIndex]) {
-        filteredCommands[selectedIndex].action();
-      }
+      filteredCommands[selectedIndex].action();
     }
   };
 
@@ -248,72 +160,75 @@ export function CommandPalette() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={close}
-            className="fixed inset-0 bg-black/60 backdrop-blur-md"
+            className="fixed inset-0 bg-black/65 backdrop-blur-md"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -20 }}
+            initial={{ opacity: 0, scale: 0.96, y: -12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, scale: 0.96, y: -12 }}
+            transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
             style={{ overscrollBehavior: 'contain' }}
-            className="relative w-full max-w-xl rounded-xl bg-[var(--bg-surface)] border border-[var(--border-specular)] shadow-2xl overflow-hidden z-10"
+            className="relative z-10 w-full max-w-xl rounded-[24px] p-1.5 bg-[var(--bezel-outer)] ring-1 ring-[var(--separator-strong)] shadow-[var(--shadow-lg)]"
           >
-            {/* Search Input */}
-            <div className="flex items-center px-4 py-3.5 border-b border-[var(--border-subtle)] gap-3">
-              <Search className="w-5 h-5 text-[var(--accent-primary)] shrink-0" />
-              <input
-                type="text"
-                autoFocus
-                placeholder="Type a command or search projects…"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={handleKeyDown}
-                className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none"
-              />
-              <kbd className="px-2 py-0.5 text-xs font-mono bg-[var(--bg-surface-raised)] border border-[var(--border-subtle)] rounded text-[var(--text-muted)]">
-                ESC
-              </kbd>
-            </div>
+            <div className="rounded-[18px] bg-[var(--bg-secondary)] border border-[var(--separator)] overflow-hidden">
+              <div className="flex items-center px-4 py-3.5 border-b border-[var(--separator)] gap-3">
+                <MagnifyingGlass size={18} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
+                <input
+                  type="text"
+                  autoFocus
+                  placeholder="Jump to a section, project, or action…"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  className="w-full bg-transparent text-sm text-[var(--label-primary)] placeholder:text-[var(--label-tertiary)] focus:outline-none"
+                />
+                <kbd className="px-2 py-0.5 text-[11px] font-mono bg-[var(--bg-grouped)] border border-[var(--separator)] rounded text-[var(--label-tertiary)]">
+                  ESC
+                </kbd>
+              </div>
 
-            {/* List */}
-            <div className="max-h-80 overflow-y-auto p-2 space-y-1">
-              {filteredCommands.length === 0 ? (
-                <div className="py-8 text-center text-sm text-[var(--text-muted)]">
-                  No commands matching &ldquo;{query}&rdquo;
-                </div>
-              ) : (
-                filteredCommands.map((command, idx) => {
-                  const Icon = command.icon;
-                  const isSelected = idx === selectedIndex;
-                  return (
-                    <button
-                      key={command.id}
-                      onClick={command.action}
-                      onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left text-sm transition-colors ${
-                        isSelected
-                          ? 'bg-[var(--accent-primary-subtle)] text-[var(--accent-primary)]'
-                          : 'text-[var(--text-primary)] hover:bg-[var(--bg-surface-raised)]'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[var(--accent-primary)]' : 'text-[var(--text-muted)]'}`} />
-                        <span className="truncate font-medium">{command.title}</span>
-                      </div>
-                      <span className="text-[10px] uppercase tracking-wider font-semibold text-[var(--text-muted)] px-1.5 py-0.5 rounded bg-[var(--bg-surface-2)]">
-                        {command.category}
-                      </span>
-                    </button>
-                  );
-                })
-              )}
-            </div>
+              <div className="max-h-80 overflow-y-auto p-2 space-y-0.5">
+                {filteredCommands.length === 0 ? (
+                  <div className="py-8 text-center text-sm text-[var(--label-tertiary)]">
+                    No results for &ldquo;{query}&rdquo;
+                  </div>
+                ) : (
+                  filteredCommands.map((command, idx) => {
+                    const Icon = command.icon;
+                    const isSelected = idx === selectedIndex;
+                    return (
+                      <button
+                        key={command.id}
+                        type="button"
+                        onClick={command.action}
+                        onMouseEnter={() => setSelectedIndex(idx)}
+                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-[12px] text-left text-sm transition-colors min-h-[44px] ${
+                          isSelected
+                            ? 'bg-[var(--accent-subtle)] text-[var(--accent)]'
+                            : 'text-[var(--label-primary)] hover:bg-[var(--bg-hover)]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <Icon
+                            size={16}
+                            className={`shrink-0 ${isSelected ? 'text-[var(--accent)]' : 'text-[var(--label-tertiary)]'}`}
+                          />
+                          <span className="truncate font-medium">{command.title}</span>
+                        </div>
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--label-tertiary)] px-2 py-0.5 rounded bg-[var(--bg-grouped)] shrink-0 ml-2">
+                          {command.category}
+                        </span>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
 
-            {/* Footer */}
-            <div className="flex items-center justify-between px-4 py-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface-2)] text-xs text-[var(--text-muted)]">
-              <span>Navigate with <kbd>↑</kbd> <kbd>↓</kbd></span>
-              <span>Open with <kbd>↵</kbd></span>
+              <div className="flex items-center justify-between px-4 py-2.5 border-t border-[var(--separator)] bg-[var(--bg-grouped)] text-[11px] font-mono text-[var(--label-tertiary)]">
+                <span>Navigate: ↑ ↓</span>
+                <span>Select: ↵</span>
+              </div>
             </div>
           </motion.div>
         </div>

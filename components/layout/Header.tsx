@@ -1,94 +1,33 @@
-/**
- * Header: Apple-inspired floating navigation bar.
- *
- * Desktop:
- *   - Inset from viewport edges (mx-4 mt-4), continuous rounded corners (radius-lg)
- *   - At page top: taller, roomier, larger logo and links
- *   - On scroll: smoothly shrinks (height, padding, font size, logo) with hysteresis
- *   - Active section: sliding rounded-rectangle indicator that glides between items
- *   - Scroll progress bar inside the nav capsule
- *   - Optional backdrop-blur when NAV_BLUR = true
- *   - Keyboard fully accessible; screen-reader landmark
- *
- * Mobile:
- *   - Same floating bar, compact layout with menu button
- *   - Menu opens as a bottom sheet (rounded top corners)
- *   - Focus trap, Escape closes, scroll lock without layout jump
- *   - Large touch targets (44px minimum)
- */
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Command, House, Folder, User, BookOpen, Mail, FileText, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Command, ArrowUpRight } from '@phosphor-icons/react';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useScrollStore, type RoomId } from '@/store/useScrollStore';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
-import { NAV_BLUR } from '@/lib/config';
 import { cn, getRouteUrl } from '@/lib/utils';
 
-/* ---- Constants ---- */
 const NAV_LINKS = [
-  { name: 'Home',    href: '/',           icon: House,    section: 'hero'    },
-  { name: 'Work',    href: '/#selected-work', icon: Folder,   section: 'work'    },
-  { name: 'About',   href: '/#about',     icon: User,     section: 'about'   },
-  { name: 'Journey', href: '/#journey',   icon: BookOpen, section: 'journey' },
-  { name: 'Resume',  href: '/resume',     icon: FileText, section: ''        },
-  { name: 'Contact', href: '/#contact',   icon: Mail,     section: 'contact' },
-  { name: 'Demos',   href: '/demos',      icon: Sparkles, section: ''        },
+  { name: 'Work', href: '/#selected-work', section: 'work' },
+  { name: 'About', href: '/#about', section: 'about' },
+  { name: 'Journey', href: '/#journey', section: 'journey' },
+  { name: 'Resume', href: '/resume', section: '' },
+  { name: 'Contact', href: '/#contact', section: 'contact' },
 ];
 
-/* Hysteresis thresholds in px */
-const SHRINK_THRESHOLD  = 60;
-const RESTORE_THRESHOLD = 20;
-
-/* ---- Sub-components ---- */
-
-interface NavItemProps {
-  link: (typeof NAV_LINKS)[0];
-  isActive: boolean;
-  isScrolled: boolean;
-  onNavigate: (e: React.MouseEvent, link: (typeof NAV_LINKS)[0]) => void;
-}
-
-function NavItem({ link, isActive, isScrolled, onNavigate }: NavItemProps) {
-  return (
-    <div className="relative">
-      {/* Active indicator (background pill) */}
-      {isActive && (
-        <motion.span
-          layoutId="nav-active-bg"
-          className="absolute inset-0 rounded-[var(--radius-xs)] bg-[var(--accent-subtle)]"
-          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-          aria-hidden="true"
-        />
-      )}
-      <Link
-        href={link.href}
-        scroll={false}
-        onClick={(e) => onNavigate(e, link)}
-        aria-current={isActive ? 'page' : undefined}
-        className={cn(
-          'relative z-10 flex items-center gap-1.5 rounded-[var(--radius-xs)]',
-          'font-medium transition-colors duration-[var(--dur-fast)]',
-          'focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]',
-          'touch-action-manipulation',
-          'before:absolute before:-inset-y-2 before:inset-x-0 before:content-[\'\']',
-          isScrolled ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs',
-          isActive
-            ? 'text-[var(--accent)]'
-            : 'text-[var(--label-secondary)] hover:text-[var(--label-primary)]'
-        )}
-      >
-        <span>{link.name}</span>
-      </Link>
-    </div>
-  );
-}
-
-/* ---- Main Component ---- */
+const OVERLAY_LINKS = [
+  { name: 'Home', href: '/', section: 'hero' },
+  { name: 'Selected Work', href: '/#selected-work', section: 'work' },
+  { name: 'All Projects', href: '/projects', section: '' },
+  { name: 'About & Focus', href: '/#about', section: 'about' },
+  { name: 'Journey', href: '/#journey', section: 'journey' },
+  { name: 'Resume', href: '/resume', section: '' },
+  { name: 'Interactive Demos', href: '/demos', section: '' },
+  { name: 'Get in Touch', href: '/#contact', section: 'contact' },
+];
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -99,101 +38,81 @@ export function Header() {
 
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
 
-  /* Scroll detection with hysteresis */
   useEffect(() => {
-    let ticking = false;
-
     const handleScroll = () => {
       const y = window.scrollY;
-
-      if (!isScrolled && y > SHRINK_THRESHOLD) {
-        setIsScrolled(true);
-      } else if (isScrolled && y < RESTORE_THRESHOLD) {
-        setIsScrolled(false);
-      }
-
-      /* Scroll progress directly on DOM node without React re-render */
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          if (progressRef.current) {
-            const scrollH = document.documentElement.scrollHeight - window.innerHeight;
-            const p = scrollH > 0 ? Math.min(Math.max(window.scrollY / scrollH, 0), 1) : 0;
-            progressRef.current.style.transform = `scaleX(${p})`;
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
+      setIsScrolled((prev) => {
+        if (!prev && y > 48) return true;
+        if (prev && y < 18) return false;
+        return prev;
+      });
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [isScrolled]);
+  }, []);
 
-  /* Command palette trigger */
   const openCommandPalette = useCallback(() => {
     window.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true })
     );
   }, []);
 
-  /* Active section detection */
-  const getIsActive = useCallback((link: (typeof NAV_LINKS)[0]) => {
-    if (pathname !== '/') {
-      return link.href === pathname;
-    }
-    if (link.section && activeRoom === link.section) return true;
-    if (!link.section && pathname === link.href) return true;
-    return false;
-  }, [activeRoom, pathname]);
-
-  /* Nav link click handler */
-  const handleNavClick = useCallback((e: React.MouseEvent, link: (typeof NAV_LINKS)[0]) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-
-    const isExternal = link.href === '/resume';
-    if (isExternal) return;
-
-    const isHome =
-      pathname === '/' ||
-      (typeof window !== 'undefined' &&
-        (window.location.pathname === '/' || window.location.pathname === ''));
-
-    if (isHome) {
-      e.preventDefault();
-      if (link.section) {
-        useScrollStore.getState().lockActiveRoom(link.section as RoomId, 3000);
+  const getIsActive = useCallback(
+    (link: { href: string; section: string }) => {
+      if (pathname !== '/') {
+        return link.href === pathname || (link.href === '/#selected-work' && pathname.startsWith('/projects'));
       }
-      if (link.section === 'hero' || link.href === '/') {
-        scrollTo(0, {
-          duration: 1.25,
-          onComplete: () => {
-            useScrollStore.getState().unlockActiveRoom();
-            window.history.pushState(null, '', getRouteUrl('/'));
-          },
-        });
-      } else {
-        const targetId = link.href.startsWith('/#')
-          ? link.href.replace('/#', '')
-          : link.section || link.href.replace('/', '');
-        scrollTo(targetId, {
-          offset: -80,
-          duration: 1.25,
-          onComplete: () => {
-            useScrollStore.getState().unlockActiveRoom();
-            window.history.pushState(null, '', getRouteUrl(`/#${targetId}`));
-          },
-        });
-      }
-    }
-  }, [pathname, scrollTo]);
+      if (link.section && activeRoom === link.section) return true;
+      return false;
+    },
+    [activeRoom, pathname]
+  );
 
-  /* Mobile menu focus trap and Escape */
+  const handleNavClick = useCallback(
+    (e: React.MouseEvent, link: { href: string; section: string }) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+      const isRoute = !link.href.startsWith('/#') && link.href !== '/';
+      if (isRoute) return;
+
+      const isHome =
+        pathname === '/' ||
+        (typeof window !== 'undefined' &&
+          (window.location.pathname === '/' || window.location.pathname === ''));
+
+      if (isHome) {
+        e.preventDefault();
+        if (link.section) {
+          useScrollStore.getState().lockActiveRoom(link.section as RoomId, 2400);
+        }
+        if (link.section === 'hero' || link.href === '/') {
+          scrollTo(0, {
+            duration: 1.0,
+            onComplete: () => {
+              useScrollStore.getState().unlockActiveRoom();
+              window.history.pushState(null, '', getRouteUrl('/'));
+            },
+          });
+        } else {
+          const targetId = link.href.replace('/#', '');
+          scrollTo(targetId, {
+            offset: -84,
+            duration: 1.0,
+            onComplete: () => {
+              useScrollStore.getState().unlockActiveRoom();
+              window.history.pushState(null, '', getRouteUrl(`/#${targetId}`));
+            },
+          });
+        }
+      }
+    },
+    [pathname, scrollTo]
+  );
+
   useEffect(() => {
     if (!mobileMenuOpen) return;
-
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -201,169 +120,46 @@ export function Header() {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
         menuTriggerRef.current?.focus();
-        return;
-      }
-      if (e.key === 'Tab' && dialogRef.current) {
-        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    const timer = setTimeout(() => {
-      dialogRef.current?.querySelector<HTMLElement>('button, [href]')?.focus();
-    }, 50);
-
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
-      clearTimeout(timer);
     };
   }, [mobileMenuOpen]);
 
-  /* Nav backdrop style */
-  const navStyle: React.CSSProperties = NAV_BLUR
-    ? { backdropFilter: 'blur(16px) saturate(160%)', WebkitBackdropFilter: 'blur(16px) saturate(160%)' }
-    : {};
-
   return (
     <>
-      {/* ---- Desktop floating nav (top center) ---- */}
-      <div
-        className="fixed z-[var(--z-header)] hidden md:block"
-        style={{
-          top: isScrolled ? 8 : 16,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          transition: 'top var(--dur-base) var(--ease-standard)',
-        }}
-      >
-        <motion.div
-          animate={{
-            paddingLeft:  isScrolled ? 10 : 14,
-            paddingRight: isScrolled ? 10 : 14,
-            paddingTop:   isScrolled ?  5 : 8,
-            paddingBottom: isScrolled ? 5 : 8,
-          }}
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          style={{
-            borderRadius: 'var(--radius-lg)',
-            backgroundColor: 'var(--bg-secondary)',
-            border: '1px solid var(--separator)',
-            boxShadow: 'var(--shadow-nav)',
-            overflow: 'hidden',
-            ...navStyle,
-          }}
-        >
-          <nav
-            aria-label="Main navigation"
-            className="flex items-center gap-0.5"
-          >
-            {/* Logo */}
-            <Link
-              href="/"
-              scroll={false}
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                if (pathname === '/') {
-                  e.preventDefault();
-                  useScrollStore.getState().lockActiveRoom('hero', 3000);
-                  window.history.pushState(null, '', getRouteUrl('/'));
-                  scrollTo(0, {
-                    duration: 1.25,
-                    onComplete: () => useScrollStore.getState().unlockActiveRoom(),
-                  });
-                }
-              }}
-              aria-label="Pradyumna: home"
-              className={cn(
-                'relative inline-flex items-center font-display font-bold text-[var(--label-primary)] hover:text-[var(--accent)] transition-colors',
-                'rounded-[var(--radius-xs)] px-2 py-1 mr-1 min-h-[44px] min-w-[36px]',
-                'before:absolute before:-inset-1 before:content-[\'\']',
-                'focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]',
-                isScrolled ? 'text-sm' : 'text-base'
-              )}
-            >
-              P<span className="text-[var(--accent)]">.</span>
-            </Link>
-
-            <div className="w-px h-4 bg-[var(--separator)] mx-1" aria-hidden="true" />
-
-            {NAV_LINKS.map((link) => (
-              <NavItem
-                key={link.name}
-                link={link}
-                isActive={getIsActive(link)}
-                isScrolled={isScrolled}
-                onNavigate={handleNavClick}
-              />
-            ))}
-
-            <div className="w-px h-4 bg-[var(--separator)] mx-1" aria-hidden="true" />
-
-            {/* Command palette trigger */}
-            <button
-              onClick={openCommandPalette}
-              className={cn(
-                'relative flex items-center justify-center gap-1 rounded-[var(--radius-xs)]',
-                'font-mono text-[var(--label-quaternary)] hover:text-[var(--label-primary)]',
-                'hover:bg-[var(--bg-hover)] transition-colors',
-                'focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]',
-                'min-h-[44px] min-w-[36px] px-2',
-                'before:absolute before:-inset-1 before:content-[\'\']',
-                isScrolled ? 'text-[10px]' : 'text-[11px]'
-              )}
-              aria-label="Open command palette (Ctrl+K or Cmd+K)"
-            >
-              <Command size={11} aria-hidden="true" />
-              <span>K</span>
-            </button>
-
-            <ThemeToggle />
-
-            {/* Scroll progress bar inside nav */}
-            <div
-              className="absolute bottom-0 left-0 right-0 h-[2px] rounded-b-[var(--radius-lg)] overflow-hidden"
-              aria-hidden="true"
-            >
-              <div
-                ref={progressRef}
-                className="h-full scroll-progress-bar origin-left will-change-transform"
-                style={{ transform: 'scaleX(0)' }}
-              />
-            </div>
-          </nav>
-        </motion.div>
-      </div>
-
-      {/* ---- Mobile bottom nav ---- */}
-      <div
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[var(--z-header)] md:hidden w-auto max-w-[calc(100vw-24px)]"
-      >
+      {/* Desktop & Mobile Floating Fluid Island Header */}
+      <header className="fixed top-4 inset-x-0 z-[var(--z-header)] px-4 pointer-events-none">
         <div
-          style={{
-            borderRadius: 'var(--radius-lg)',
-            backgroundColor: 'var(--bg-secondary)',
-            border: '1px solid var(--separator)',
-            boxShadow: 'var(--shadow-nav)',
-            padding: '6px 8px',
-            ...navStyle,
-          }}
+          className={cn(
+            'pointer-events-auto mx-auto flex items-center justify-between gap-3 rounded-full',
+            'nav-surface-glass backdrop-blur-xl border border-[var(--separator-strong)]',
+            'transition-[max-width,padding,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+            isScrolled
+              ? 'max-w-[740px] px-3 py-1.5 bg-[var(--bg-secondary)]/88 shadow-[var(--shadow-nav)]'
+              : 'max-w-[880px] px-4 py-2 bg-[var(--bg-secondary)]/78 shadow-[var(--shadow-sm)]'
+          )}
         >
-          <nav aria-label="Mobile navigation" className="flex items-center gap-0.5">
-            {NAV_LINKS.slice(0, 4).map((link) => {
-              const Icon = link.icon;
+          {/* Brand Mark */}
+          <Link
+            href="/"
+            scroll={false}
+            onClick={(e) => handleNavClick(e, { href: '/', section: 'hero' })}
+            aria-label="Pradyumna Home"
+            translate="no"
+            className="inline-flex items-center gap-2 pl-2 pr-3 min-h-[40px] rounded-full font-display font-bold text-base tracking-tight text-[var(--label-primary)] hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0"
+          >
+            <span className="w-2 h-2 rounded-full bg-[var(--accent-vivid)]" aria-hidden="true" />
+            <span>Pradyumna</span>
+          </Link>
+
+          {/* Desktop Single-Line Navigation */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+            {NAV_LINKS.map((link) => {
               const active = getIsActive(link);
               return (
                 <Link
@@ -371,142 +167,135 @@ export function Header() {
                   href={link.href}
                   scroll={false}
                   onClick={(e) => handleNavClick(e, link)}
-                  aria-label={link.name}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex flex-col items-center gap-0.5 px-3 py-2 rounded-[var(--radius-xs)]',
-                    'text-[10px] font-medium transition-colors',
-                    'min-h-[44px] min-w-[44px] justify-center',
-                    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]',
+                    'relative px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors min-h-[38px] inline-flex items-center',
                     active
-                      ? 'text-[var(--accent)] bg-[var(--accent-subtle)]'
+                      ? 'text-[var(--label-primary)]'
                       : 'text-[var(--label-secondary)] hover:text-[var(--label-primary)]'
                   )}
                 >
-                  <Icon size={17} aria-hidden="true" />
-                  <span className="leading-tight">{link.name}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="island-active-pill"
+                      className="absolute inset-0 rounded-full bg-[var(--bg-active)] border border-[var(--separator)]"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{link.name}</span>
                 </Link>
               );
             })}
+          </nav>
 
+          {/* Right Controls */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label="Open command palette (Cmd+K or Ctrl+K)"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 h-10 rounded-full border border-[var(--separator)] bg-[var(--bg-grouped)]/80 hover:border-[var(--separator-strong)] text-xs font-mono text-[var(--label-secondary)] hover:text-[var(--label-primary)] transition-colors whitespace-nowrap"
+            >
+              <Command size={13} weight="regular" aria-hidden="true" />
+              <span>K</span>
+            </button>
+
+            <ThemeToggle />
+
+            {/* Mobile Hamburger Morph Button */}
             <button
               ref={menuTriggerRef}
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open full menu"
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="flex flex-col items-center gap-0.5 px-3 py-2 rounded-[var(--radius-xs)] min-h-[44px] min-w-[44px] justify-center text-[10px] font-medium text-[var(--label-secondary)] hover:text-[var(--label-primary)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]"
+              className="md:hidden relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--separator)] bg-[var(--bg-grouped)] text-[var(--label-primary)]"
             >
-              <Menu size={17} aria-hidden="true" />
-              <span className="leading-tight">More</span>
+              <span className="relative w-4 h-3 flex flex-col justify-between items-center" aria-hidden="true">
+                <span
+                  className={cn(
+                    'block w-4 h-[1.5px] bg-current rounded-full transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] origin-center',
+                    mobileMenuOpen ? 'translate-y-[5px] rotate-45' : ''
+                  )}
+                />
+                <span
+                  className={cn(
+                    'block w-4 h-[1.5px] bg-current rounded-full transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] origin-center',
+                    mobileMenuOpen ? '-translate-y-[5.5px] -rotate-45' : ''
+                  )}
+                />
+              </span>
             </button>
-          </nav>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {/* ---- Mobile full menu sheet ---- */}
+      {/* Full-Screen Staggered Navigation Overlay (Mobile) */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <>
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => {
-                setMobileMenuOpen(false);
-                menuTriggerRef.current?.focus();
-              }}
-              className="fixed inset-0 z-[var(--z-modal-backdrop)] bg-black/60 md:hidden"
-              aria-hidden="true"
-            />
-
-            {/* Sheet */}
-            <motion.div
-              ref={dialogRef}
-              initial={{ y: '100%', opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: '100%', opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 36 }}
-              className="fixed inset-x-3 bottom-3 z-[var(--z-modal)] md:hidden"
-              style={{
-                borderRadius: 'var(--radius-xl)',
-                backgroundColor: 'var(--bg-secondary)',
-                border: '1px solid var(--separator-strong)',
-                boxShadow: 'var(--shadow-lg)',
-                overscrollBehavior: 'contain',
-              }}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Navigation menu"
-            >
-              {/* Grabber */}
-              <div className="flex justify-center pt-3 pb-1" aria-hidden="true">
-                <div className="w-8 h-1 rounded-full bg-[var(--separator-strong)]" />
-              </div>
-
-              <div className="px-4 pb-5">
-                <div className="flex items-center justify-between mb-3">
-                  <p className="text-[11px] text-[var(--label-quaternary)] tracking-wider uppercase font-mono">
-                    Navigation
-                  </p>
-                  <button
-                    onClick={() => {
+          <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+            className="fixed inset-0 z-[calc(var(--z-header)-1)] md:hidden bg-[var(--bg-primary)]/95 nav-surface-glass backdrop-blur-2xl flex flex-col justify-between pt-24 pb-10 px-6 overflow-y-auto"
+            style={{ overscrollBehavior: 'contain' }}
+          >
+            <nav aria-label="Full navigation" className="flex flex-col gap-1">
+              {OVERLAY_LINKS.map((link, index) => (
+                <motion.div
+                  key={link.name}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 12 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.05 + index * 0.04,
+                    ease: [0.32, 0.72, 0, 1],
+                  }}
+                >
+                  <Link
+                    href={link.href}
+                    scroll={false}
+                    onClick={(e) => {
                       setMobileMenuOpen(false);
-                      menuTriggerRef.current?.focus();
+                      handleNavClick(e, link);
                     }}
-                    className="p-2 rounded-[var(--radius-xs)] text-[var(--label-tertiary)] hover:text-[var(--label-primary)] hover:bg-[var(--bg-hover)] min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]"
-                    aria-label="Close menu"
+                    className="group flex items-center justify-between py-3.5 border-b border-[var(--separator)] text-2xl font-display font-semibold tracking-tight text-[var(--label-primary)] hover:text-[var(--accent)] transition-colors min-h-[52px]"
                   >
-                    <X size={20} aria-hidden="true" />
-                  </button>
-                </div>
+                    <span>{link.name}</span>
+                    <ArrowUpRight
+                      size={20}
+                      className="text-[var(--label-quaternary)] group-hover:text-[var(--accent)] transition-colors"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </motion.div>
+              ))}
+            </nav>
 
-                <nav className="flex flex-col gap-0.5">
-                  {NAV_LINKS.map((link) => {
-                    const Icon = link.icon;
-                    const active = getIsActive(link);
-                    return (
-                      <Link
-                        key={link.name}
-                        href={link.href}
-                        scroll={false}
-                        onClick={(e) => {
-                          setMobileMenuOpen(false);
-                          handleNavClick(e, link);
-                        }}
-                        className={cn(
-                          'flex items-center gap-3 px-4 py-3 rounded-[var(--radius-sm)] text-sm font-medium',
-                          'transition-colors min-h-[48px]',
-                          'focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]',
-                          active
-                            ? 'text-[var(--accent)] bg-[var(--accent-subtle)]'
-                            : 'text-[var(--label-secondary)] hover:text-[var(--label-primary)] hover:bg-[var(--bg-hover)]'
-                        )}
-                      >
-                        <Icon size={18} aria-hidden="true" />
-                        <span>{link.name}</span>
-                      </Link>
-                    );
-                  })}
-                </nav>
-
-                <div className="mt-4 pt-4 border-t border-[var(--separator)] flex items-center gap-3">
-                  <button
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      openCommandPalette();
-                    }}
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-[var(--radius-sm)] text-xs font-medium text-[var(--label-primary)] bg-[var(--bg-grouped)] hover:bg-[var(--bg-hover)] border border-[var(--separator)] min-h-[44px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]"
-                  >
-                    <Command size={14} aria-hidden="true" />
-                    <span>Command Palette</span>
-                  </button>
-                  <ThemeToggle />
-                </div>
-              </div>
-            </motion.div>
-          </>
+            <div className="pt-8 flex items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openCommandPalette();
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[var(--separator-strong)] bg-[var(--bg-secondary)] text-xs font-mono text-[var(--label-primary)] min-h-[44px]"
+              >
+                <Command size={14} aria-hidden="true" />
+                <span>Command Palette</span>
+              </button>
+              <span className="text-xs font-mono text-[var(--label-tertiary)]">
+                Greater Noida, India
+              </span>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

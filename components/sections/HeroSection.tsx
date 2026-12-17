@@ -1,335 +1,210 @@
-/**
- * HeroSection: Clear, direct introduction with Apple-style restrained surfaces.
- * States plainly who I am, what I do, and what I am looking for.
- * Integrates the interactive Liquid Sculpture in visual-only mode in place of the old 3D crystal.
- */
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ChevronDown, ArrowRight } from 'lucide-react';
-import { GlassButton } from '@/components/glass/GlassVariants';
-import { SculptureHero } from '@/components/ui/liquid-sculpture-hero';
+import Image from 'next/image';
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'motion/react';
+import { ArrowDownRight } from '@phosphor-icons/react';
+import SplitText from '@/components/SplitText';
+import ShinyText from '@/components/ShinyText';
+import GlareHover from '@/components/GlareHover';
+import Magnet from '@/components/Magnet';
+import { DoubleBezel } from '@/components/ui/DoubleBezel';
+import { ActionPill } from '@/components/ui/ActionPill';
 import { useTheme } from '@/components/ui/ThemeProvider';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { useScrollStore } from '@/store/useScrollStore';
-import { PARALLAX_CONFIG } from '@/lib/parallax-config';
-import { ScrollCue, EASE_EXPO, SPRING_SNAPPY } from '@/components/motion/MotionPrimitives';
-import { BlurText } from '@/components/motion/BlurText';
-import Magnet from '@/components/Magnet';
-import { HeroVisualStats } from '@/components/visuals/PictorialWidgets';
-import { cn, getRouteUrl } from '@/lib/utils';
+import { getAssetPath, getRouteUrl } from '@/lib/utils';
 
-const heroStagger = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.065,
-      delayChildren: 0.04,
-    },
-  },
-};
-
-const heroItem = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: EASE_EXPO },
-  },
-};
+const EASE_STUDIO = [0.32, 0.72, 0, 1] as const;
 
 export function HeroSection() {
-  const containerRef = useRef<HTMLElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const frameRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
   const { theme } = useTheme();
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end start'],
-  });
-
-  // Layer 1: Atmosphere / far radial glow (0.18x scroll rate)
-  const bgRate = shouldReduceMotion ? 0 : PARALLAX_CONFIG.hero.layer1FarBg.rate;
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, 160 * bgRate]);
-  const bgOpacity = useTransform(scrollYProgress, [0, 0.8], [0.85, 0.15]);
-
-  // Layer 2: Midground geometric contours & coordinate nodes (0.35x scroll rate)
-  const midRate = shouldReduceMotion ? 0 : PARALLAX_CONFIG.hero.layer2MidField.rate;
-  const midY = useTransform(scrollYProgress, [0, 1], [0, 180 * midRate]);
-  const midOpacity = useTransform(scrollYProgress, [0, 0.7], [0.65, 0.1]);
-
-  // Layer 3: Liquid Sculpture Visual (0.38x scroll rate, replaces the old 3D crystal)
-  const sculptureRate = shouldReduceMotion ? 0 : 0.38;
-  const sculptureY = useTransform(scrollYProgress, [0, 1], [0, 160 * sculptureRate]);
-  const sculptureOpacity = useTransform(scrollYProgress, [0, 0.5, 0.8], [1, 0.7, 0]);
-
-  // Layer 4: Foreground typography, badges & actions (0.88x scroll rate with exit scale)
-  const fgRate = shouldReduceMotion ? 0 : PARALLAX_CONFIG.hero.layer4Foreground.rate;
-  const fgY = useTransform(scrollYProgress, [0, 1], [0, 90 * fgRate]);
-  const fgOpacity = useTransform(scrollYProgress, [0, 0.75, 1], [1, 0.85, 0]);
-  const fgScale = useTransform(
-    scrollYProgress,
-    [0, 0.85, 1],
-    [1, 1, shouldReduceMotion ? 1 : (PARALLAX_CONFIG.hero.layer4Foreground.exitScaleMin || 0.96)]
-  );
-
   const { scrollTo } = useSmoothScroll();
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 20 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 20 });
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-6, 6]);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduceMotion || e.pointerType === 'touch' || !frameRef.current) return;
+    const rect = frameRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handlePointerLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  const jumpTo = (id: string, room: 'work' | 'contact') => {
+    useScrollStore.getState().lockActiveRoom(room, 2400);
+    scrollTo(id, {
+      offset: -84,
+      duration: 1.0,
+      onComplete: () => {
+        useScrollStore.getState().unlockActiveRoom();
+        window.history.pushState(null, '', getRouteUrl(`/#${id}`));
+      },
+    });
+  };
 
   return (
     <section
-      ref={containerRef}
       id="hero"
-      className="relative w-full min-h-[90dvh] flex flex-col items-center justify-center overflow-hidden pt-24 sm:pt-28 pb-28 sm:pb-16"
-      aria-label="Hero introduction"
+      aria-label="Introduction"
+      className="relative min-h-[100dvh] flex items-center pt-24 pb-12 sm:pb-16 px-4 sm:px-8"
     >
-      {/* Parallax Layer 1: Far Atmosphere Radial Glow (0.18x) */}
-      <motion.div
-        style={{
-          y: bgY,
-          opacity: bgOpacity,
-          willChange: shouldReduceMotion ? 'auto' : 'transform',
-        }}
-        className="absolute inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden"
-        aria-hidden="true"
-      >
-        <div
-          className="w-[580px] h-[580px] rounded-full blur-[110px] opacity-40 dark:opacity-30 pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, rgba(255, 201, 40, 0.16) 0%, rgba(28, 29, 32, 0.08) 60%, transparent 80%)',
-          }}
-        />
-      </motion.div>
-
-      {/* Parallax Layer 2: Mid Field Geometric Contours & Coordinates (0.35x) */}
-      <motion.div
-        style={{
-          y: midY,
-          opacity: midOpacity,
-          willChange: shouldReduceMotion ? 'auto' : 'transform',
-        }}
-        className="absolute inset-0 pointer-events-none z-0 flex items-center justify-between px-6 sm:px-12 max-w-6xl mx-auto"
-        aria-hidden="true"
-      >
-        <div className="hidden lg:flex flex-col gap-1.5 font-mono text-[10px] text-[var(--label-quaternary)] tracking-widest opacity-60">
-          <span>SYSTEM: ONLINE</span>
-          <span>DISCIPLINE: MEMORY &amp; CODING</span>
-        </div>
-        {/* Subtle curved geometric contour accent */}
-        <svg
-          viewBox="0 0 600 600"
-          className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] opacity-20 pointer-events-none"
-          aria-hidden="true"
-        >
-          <path
-            d="M80,300 C80,140 200,80 300,80 C440,80 520,180 520,300 C520,440 400,520 300,520 C160,520 80,420 80,300 Z"
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="1"
-            strokeDasharray="6 8"
-          />
-          <ellipse cx="300" cy="300" rx="260" ry="170" transform="rotate(-18 300 300)" fill="none" stroke="var(--separator-strong)" strokeWidth="1" />
-        </svg>
-        <div className="hidden lg:flex flex-col gap-1.5 font-mono text-[10px] text-[var(--label-quaternary)] tracking-widest opacity-60 text-right">
-          <span>VIEWPORT: RESPONSIVE</span>
-          <span>SPECIALIZATION: CSE (AI/ML)</span>
-        </div>
-      </motion.div>
-
-      {/* Parallax Layer 3: Interactive Liquid Sculpture Visual (Replacing old 3D crystal) */}
-      <motion.div
-        style={{
-          y: sculptureY,
-          opacity: sculptureOpacity,
-          willChange: shouldReduceMotion ? 'auto' : 'transform',
-        }}
-        className="absolute inset-0 z-0 flex items-center justify-center overflow-hidden pointer-events-none"
-        aria-hidden="true"
-      >
-        <SculptureHero
-          visualOnly
-          eventTargetRef={containerRef}
-          theme={theme}
-          background={theme === 'dark' ? '#1C1D20' : '#F2F4F1'}
-          darkBackground="#1C1D20"
-          textColor={theme === 'dark' ? '#F2F4F1' : '#1C1D20'}
-          accentColor={theme === 'dark' ? '#FFC928' : '#946600'}
-          sculptureScale={0.92}
-          mobileSculptureScale={0.82}
-          ambient={true}
-          ambientIntensity={0.5}
-          speed={0.8}
-          liquid={1.1}
-          turbulence={0.9}
-          className="w-full h-full"
-        />
-      </motion.div>
-
-      {/* Parallax Layer 4: Foreground Typography & Actions (0.88x with exit scale) */}
-      <motion.div
-        style={{
-          y: fgY,
-          opacity: fgOpacity,
-          scale: fgScale,
-          willChange: shouldReduceMotion ? 'auto' : 'transform',
-        }}
-        className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl mx-auto w-full pointer-events-none"
-      >
-        {/* Subtle radial readability scrim tapering cleanly to transparent before edges */}
-        <div
-          aria-hidden="true"
-          className="absolute -inset-x-24 -inset-y-12 pointer-events-none -z-10"
-          style={{
-            background:
-              theme === 'dark'
-                ? 'radial-gradient(ellipse 52% 48% at 50% 48%, rgba(28, 29, 32, 0.78) 0%, rgba(28, 29, 32, 0.36) 48%, transparent 78%)'
-                : 'radial-gradient(ellipse 54% 50% at 50% 48%, rgba(242, 244, 241, 0.90) 0%, rgba(242, 244, 241, 0.56) 50%, transparent 78%)',
-          }}
-        />
-        <motion.div
-          variants={heroStagger}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col items-center gap-6"
-        >
-          {/* Status badge: 10px radius crisp surface */}
-          <motion.div variants={heroItem} className="pointer-events-auto">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-[10px] bg-[var(--bg-secondary)] border border-[var(--success-border)] shadow-[var(--shadow-sm)]">
-              <span className="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
-                <span
-                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                  style={{ backgroundColor: 'var(--success)' }}
-                />
-                <span
-                  className="relative inline-flex rounded-full h-2 w-2"
-                  style={{ backgroundColor: 'var(--success)' }}
-                />
-              </span>
-              <span
-                className="text-xs font-medium leading-none"
-                style={{ color: 'var(--success)' }}
-              >
-                Open to SWE Internships &middot; Greater Noida, Noida, Delhi NCR &amp; Remote
-              </span>
-            </div>
+      <div className="max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left: Asymmetric Editorial Typography Stack (4 elements max) */}
+        <div className="lg:col-span-7 flex flex-col items-start gap-6">
+          {/* 1. Eyebrow #1 of 3 with React Bits ShinyText */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: EASE_STUDIO }}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--bg-secondary)] border border-[var(--separator-strong)] shadow-[var(--shadow-sm)]"
+          >
+            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--success)] opacity-70" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--success)]" />
+            </span>
+            <ShinyText
+              text="Open to SWE Internships · NCR & Remote"
+              speed={3.2}
+              delay={1.5}
+              color={theme === 'dark' ? '#CBC8C1' : '#34363C'}
+              shineColor="#FFC900"
+              className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] whitespace-nowrap"
+            />
           </motion.div>
 
-          {/* Name: high-contrast editorial scale with React Bits BlurText */}
-          <BlurText
-            as="h1"
-            text="Pradyumna"
-            animateBy="letters"
-            direction="bottom"
-            trigger="load"
-            delay={0.08}
-            stepDelay={0.032}
-            duration={0.5}
-            className={cn(
-              'font-display font-bold',
-              'text-[clamp(3.25rem,9vw,7.25rem)] leading-[0.95]'
-            )}
-            style={{
-              color: 'var(--label-primary)',
-              letterSpacing: '-0.045em',
-              textWrap: 'balance',
-            }}
-          />
-
-          {/* Role & Institution */}
-          <motion.p
-            variants={heroItem}
-            className="text-sm sm:text-base md:text-lg font-medium font-mono"
-            style={{ color: 'var(--accent)' }}
-          >
-            B.Tech CSE (AI/ML) at GL Bajaj ITM &middot; Software &amp; Web Developer
-          </motion.p>
-
-          {/* Single concise engineering positioning line */}
-          <motion.p
-            variants={heroItem}
-            className="max-w-xl text-sm sm:text-base text-[var(--label-secondary)] leading-relaxed"
-            style={{ textWrap: 'pretty' }}
-          >
-            Engineering offline-first PWAs, financial data pipelines, and performant 3D web systems.
-          </motion.p>
-
-          {/* Single quiet summary stats strip */}
-          <HeroVisualStats />
-
-          {/* CTAs: Magnet-enhanced primary action */}
-          <motion.div
-            variants={heroItem}
-            className="flex flex-col sm:flex-row gap-3 items-center justify-center mt-1 pointer-events-auto"
-          >
-            <Magnet padding={70} magnetStrength={4} scale={1.02}>
-              <GlassButton
-                variant="primary"
-                className="group"
-                onClick={() => {
-                  useScrollStore.getState().lockActiveRoom('work', 3000);
-                  scrollTo('selected-work', {
-                    offset: -80,
-                    duration: 1.25,
-                    onComplete: () => {
-                      useScrollStore.getState().unlockActiveRoom();
-                      window.history.pushState(null, '', getRouteUrl('/#selected-work'));
-                    },
-                  });
-                }}
+          {/* 2. Monumental Two-Line Display Headline with Gradient & Inline Punctuation */}
+          <h1 className="font-display font-black uppercase text-[clamp(2.65rem,5.4vw,5.25rem)] leading-[0.98] tracking-[-0.03em] max-w-4xl">
+            <SplitText
+              text="Pradyumna"
+              tag="span"
+              trigger="load"
+              effect="rise"
+              delay={35}
+              duration={0.85}
+              textAlign="left"
+              className="block hero-heading"
+            />
+            <span className="block mt-1.5">
+              <span className="hero-heading">builds</span>
+              <span
+                className="hidden sm:inline-block relative align-middle mx-3 w-20 md:w-24 h-10 md:h-12 rounded-full overflow-hidden border border-[var(--accent-border)] shadow-[var(--shadow-sm)] -translate-y-1 bg-[#08090B]"
+                aria-hidden="true"
               >
-                <span>View Projects</span>
-                <ArrowRight
-                  size={15}
-                  className="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
+                <Image
+                  src={getAssetPath('/images/studio-detail.jpg')}
+                  alt=""
+                  fill
+                  sizes="96px"
+                  className="object-cover scale-110"
+                  priority
                 />
-              </GlassButton>
+              </span>{' '}
+              <span className="text-[var(--accent)]">resilient</span>{' '}
+              <span className="hero-heading">systems.</span>
+            </span>
+          </h1>
+
+          {/* 3. Concise Subtext (<= 20 words) */}
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.14, ease: EASE_STUDIO }}
+            className="text-base sm:text-lg text-[var(--label-secondary)] leading-relaxed max-w-[54ch]"
+          >
+            B.Tech CSE (AI/ML) student at GL Bajaj ITM engineering offline-first PWAs, financial data parsers, and interactive 3D software.
+          </motion.p>
+
+          {/* 4. Primary & Secondary CTAs */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.22, ease: EASE_STUDIO }}
+            className="flex flex-wrap items-center gap-3 pt-1"
+          >
+            <Magnet padding={60} magnetStrength={3.5} scale={1.01}>
+              <ActionPill
+                variant="primary"
+                onClick={() => jumpTo('selected-work', 'work')}
+                icon={<ArrowDownRight size={15} weight="bold" />}
+              >
+                View Projects
+              </ActionPill>
             </Magnet>
 
-            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={SPRING_SNAPPY}>
-              <GlassButton
-                variant="secondary"
-                onClick={() => {
-                  useScrollStore.getState().lockActiveRoom('contact', 3000);
-                  scrollTo('contact', {
-                    offset: -80,
-                    duration: 1.25,
-                    onComplete: () => {
-                      useScrollStore.getState().unlockActiveRoom();
-                      window.history.pushState(null, '', getRouteUrl('/#contact'));
-                    },
-                  });
-                }}
-              >
-                Get in Touch
-              </GlassButton>
-            </motion.div>
+            <ActionPill
+              variant="secondary"
+              showArrow={false}
+              onClick={() => jumpTo('contact', 'contact')}
+            >
+              Get in Touch
+            </ActionPill>
           </motion.div>
-        </motion.div>
-      </motion.div>
+        </div>
 
-      {/* Scroll cue: fades out smoothly as user scrolls (hidden on mobile where bottom dock sits) */}
-      <ScrollCue
-        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 z-10"
-      >
-        <span
-          className="text-[10px] tracking-widest uppercase font-mono"
-          style={{ color: 'var(--label-quaternary)' }}
-        >
-          Scroll
-        </span>
+        {/* Right: Machined Double-Bezel Hero Artifact with React Bits GlareHover */}
         <motion.div
-          animate={shouldReduceMotion ? undefined : { y: [0, 4, 0] }}
-          transition={
-            shouldReduceMotion
+          ref={frameRef}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          initial={reduceMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.75, delay: 0.1, ease: EASE_STUDIO }}
+          style={
+            reduceMotion
               ? undefined
-              : { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }
+              : {
+                  rotateX,
+                  rotateY,
+                  transformPerspective: 1100,
+                }
           }
-          style={{ color: 'var(--label-quaternary)' }}
+          className="lg:col-span-5 w-full max-w-[520px] lg:max-w-none mx-auto will-change-transform"
         >
-          <ChevronDown size={14} />
+          <DoubleBezel outerRadius="xl" innerClassName="overflow-hidden p-3 sm:p-4 flex flex-col gap-3">
+            <GlareHover
+              width="100%"
+              height="auto"
+              borderRadius="16px"
+              glareColor="#FFC900"
+              glareOpacity={0.22}
+              glareSize={35}
+              mode="hover"
+              className="border border-[var(--separator)] bg-[#08090B]"
+            >
+              <div className="relative aspect-[4/4] sm:aspect-[5/4] lg:aspect-square w-full overflow-hidden bg-[#08090B]">
+                <Image
+                  src={getAssetPath('/images/hero-monolith.jpg')}
+                  alt="Midnight Black machined obsidian and Golden Yellow concentric architectural centerpiece"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
+            </GlareHover>
+
+            <div className="flex items-center justify-between gap-4 px-1 pt-0.5 text-xs font-mono">
+              <div className="flex items-center gap-2 text-[var(--label-secondary)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-vivid)]" aria-hidden="true" />
+                <span>WMC 2023 Bronze Medalist</span>
+              </div>
+              <span className="text-[var(--label-tertiary)] tabular-nums">GL Bajaj &middot; 2030</span>
+            </div>
+          </DoubleBezel>
         </motion.div>
-      </ScrollCue>
+      </div>
     </section>
   );
 }

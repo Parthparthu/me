@@ -1,316 +1,151 @@
-/**
- * JourneySection: Chronological visual timeline tracing coding origins,
- * competitive memory honors, systems engineering, and B.Tech CSE (AI/ML).
- */
 'use client';
 
-import { useRef, useState } from 'react';
-import { Timeline } from '@/components/ui/timeline';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Calendar, ChevronDown, ChevronRight, GitCommitHorizontal, LayoutList } from 'lucide-react';
-import { milestones, type Milestone } from '@/data/journey';
-import { LiquidGlass } from '@/components/glass/LiquidGlass';
-import { MilestoneVisual } from '@/components/visuals/PictorialWidgets';
+import { useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { ArrowRight, CheckCircle } from '@phosphor-icons/react';
+import { milestones } from '@/data/journey';
+import { DoubleBezel } from '@/components/ui/DoubleBezel';
 import { cn } from '@/lib/utils';
 
-const BADGE_TINTS: Record<string, 'cyan' | 'amber' | 'emerald' | 'neutral'> = {
-  emerald: 'emerald',
-  accent: 'cyan',
-  amber: 'amber',
-  default: 'neutral',
-};
-
-const SPRING = { type: 'spring', stiffness: 280, damping: 28 } as const;
+const EASE_STUDIO = [0.32, 0.72, 0, 1] as const;
 
 export function JourneySection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [viewMode, setViewMode] = useState<'vertical' | 'horizontal'>('vertical');
-  const [expandedId, setExpandedId] = useState<string | null>(milestones[2]?.id || null);
+  const [selectedId, setSelectedId] = useState<string>(milestones[2]?.id ?? milestones[0].id);
+  const reduceMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start center', 'end center'],
-  });
-
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 28,
-    restDelta: 0.001,
-  });
-
-  const jumpToChapter = (id: string) => {
-    setExpandedId(id);
-    if (viewMode === 'vertical') {
-      document.getElementById(`milestone-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
+  const activeMilestone = milestones.find((m) => m.id === selectedId) ?? milestones[0];
 
   return (
     <section
       id="journey"
-      className="py-24 px-4 md:px-8 max-w-6xl mx-auto w-full relative scroll-mt-24"
-      aria-label="Engineering Journey"
+      aria-label="Engineering chronology"
+      className="py-24 sm:py-32 px-4 sm:px-8 border-t border-[var(--separator)] bg-[var(--bg-grouped)]"
     >
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={SPRING}
-        className="mb-10"
-      >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span className="section-label">
-              <span aria-hidden="true">#</span>
-              Journey
-            </span>
-            <h2 className="section-title text-[var(--text-primary)] mt-1">
-              Chronological Visual Timeline
-            </h2>
-            <p className="section-subtitle mt-2">
-              Five chapters from 2019 logic foundations and WMC 2023 Bronze to modern web systems and B.Tech CSE (AI/ML).
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setViewMode(viewMode === 'vertical' ? 'horizontal' : 'vertical')}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-sm)] text-xs font-mono font-medium text-[var(--accent)] bg-[var(--accent-subtle)] border border-[var(--accent-border)] hover:bg-[var(--accent)]/20 transition-colors min-h-[44px] self-start md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-          >
-            {viewMode === 'vertical' ? (
-              <>
-                <GitCommitHorizontal size={14} aria-hidden="true" />
-                <span>Horizontal Track View</span>
-              </>
-            ) : (
-              <>
-                <LayoutList size={14} aria-hidden="true" />
-                <span>Vertical Timeline View</span>
-              </>
-            )}
-          </button>
+      <div className="max-w-[1400px] mx-auto w-full">
+        {/* Stacked Header with Eyebrow #2 of 3 */}
+        <div className="max-w-2xl space-y-3 mb-12">
+          <span className="inline-block text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--accent)]">
+            Chronology
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-[-0.03em] text-[var(--label-primary)]">
+            From Early Logic to Systems Engineering
+          </h2>
+          <p className="text-base text-[var(--label-secondary)] leading-relaxed">
+            Five chapters connecting 2019 algorithmic fundamentals and competitive memory athletics to full-stack engineering.
+          </p>
         </div>
 
-        {/* 5-Second Visual Chapter Overview Scrubber */}
-        <div
-          className="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-2.5 p-3 rounded-[18px] bg-[var(--bg-secondary)] border border-[var(--separator)] shadow-[var(--shadow-sm)]"
-          role="navigation"
-          aria-label="Journey chapters quick jump"
-        >
-          {milestones.map((m, idx) => {
-            const isSelected = expandedId === m.id;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => jumpToChapter(m.id)}
-                className={cn(
-                  'p-2.5 rounded-[12px] border text-left transition-colors min-h-[54px] flex flex-col justify-between',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]',
-                  isSelected
-                    ? 'bg-[var(--accent-subtle)] border-[var(--accent-border)]'
-                    : 'bg-[var(--bg-grouped)] border-[var(--separator)] hover:border-[var(--separator-strong)]'
-                )}
-              >
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11px] font-mono font-bold text-[var(--accent)] tabular-nums">
-                    {m.year}
-                  </span>
-                  <span className="text-[10px] font-mono text-[var(--label-quaternary)]">
-                    0{idx + 1}
-                  </span>
-                </div>
-                <div className="text-xs font-semibold text-[var(--label-primary)] truncate mt-1">
-                  {m.badge?.label || m.title}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </motion.div>
-
-      <AnimatePresence mode="wait">
-        {viewMode === 'horizontal' ? (
-          <motion.div
-            key="horizontal"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full"
+        {/* Master-Detail Interactive Chapter Ledger */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left: Interactive Chapter Selector */}
+          <div
+            role="tablist"
+            aria-label="Timeline chapters"
+            className="lg:col-span-5 flex flex-col divide-y divide-[var(--separator)] border-y border-[var(--separator)]"
           >
-            <Timeline />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="vertical"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            ref={containerRef}
-            className="relative"
-          >
-            {/* Timeline spine */}
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-[var(--border-subtle)] -translate-x-1/2">
-              <motion.div
-                className="absolute top-0 w-full bg-[var(--accent-primary)] origin-top"
-                style={{ scaleY, height: '100%' }}
-              />
-            </div>
-
-            <div className="space-y-10 md:space-y-14">
-              {milestones.map((milestone: Milestone, index: number) => {
-                const isEven = index % 2 === 0;
-                const variantKey = milestone.badge?.variant || 'default';
-                const tint = BADGE_TINTS[variantKey] || 'neutral';
-                const isExpanded = expandedId === milestone.id;
-
-                return (
-                  <div
-                    key={milestone.id}
-                    id={`milestone-${milestone.id}`}
-                    className={cn(
-                      'relative flex flex-col md:flex-row items-start pl-12 md:pl-0 scroll-mt-28',
-                      isEven ? 'md:flex-row' : 'md:flex-row-reverse'
-                    )}
-                  >
-                    {/* Timeline node */}
-                    <motion.div
-                      initial={{ scale: 0.4, opacity: 0 }}
-                      whileInView={{ scale: 1, opacity: 1 }}
-                      viewport={{ once: true, margin: '-80px' }}
-                      transition={SPRING}
-                      className="absolute left-4 md:left-1/2 w-3 h-3 rounded-full -translate-x-1/2 mt-3.5 z-10 border border-[var(--border-strong)] bg-[var(--accent-primary)] shadow-[0_0_8px_var(--accent-subtle)]"
-                      aria-hidden="true"
-                    />
-
-                    {/* Year Label (Desktop) */}
-                    <div
-                      className={cn(
-                        'hidden md:flex w-1/2 items-center pt-2',
-                        isEven ? 'pr-12 justify-end text-right' : 'pl-12 justify-start text-left'
-                      )}
-                    >
-                      <motion.div
-                        initial={{ opacity: 0, x: isEven ? 16 : -16 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: '-80px' }}
-                        transition={SPRING}
-                        className="flex items-center gap-2"
-                      >
-                        <Calendar size={15} className="text-[var(--text-muted)]" aria-hidden="true" />
-                        <span className="text-lg font-bold font-mono tracking-tight text-[var(--text-primary)] tabular-nums">
-                          {milestone.year}
+            {milestones.map((item) => {
+              const isSelected = item.id === activeMilestone.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedId(item.id)}
+                  className={cn(
+                    'group relative w-full text-left py-4 px-4 transition-colors min-h-[64px]',
+                    'flex items-center justify-between gap-4',
+                    isSelected ? 'bg-[var(--bg-secondary)]' : 'hover:bg-[var(--bg-hover)]'
+                  )}
+                >
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-xs font-mono tabular-nums text-[var(--accent)]">
+                        {item.year}
+                      </span>
+                      {item.badge && (
+                        <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--bg-grouped)] border border-[var(--separator)] text-[var(--label-tertiary)]">
+                          {item.badge.label}
                         </span>
-                      </motion.div>
+                      )}
                     </div>
-
-                    {/* Milestone Visual Card with Progressive Disclosure */}
-                    <div className={cn('w-full md:w-1/2', isEven ? 'md:pl-12' : 'md:pr-12')}>
-                      <motion.div
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        whileHover={{ y: -2 }}
-                        viewport={{ once: true, margin: '-80px' }}
-                        transition={{ ...SPRING, delay: 0.05 }}
-                      >
-                        <LiquidGlass
-                          elevation={3}
-                          tint={tint}
-                          radius={24}
-                          className="p-5 md:p-6 relative group"
-                        >
-                          {/* Top visual row */}
-                          <div className="flex items-center justify-between gap-3 mb-3 font-mono">
-                            <div className="flex flex-wrap items-center gap-2">
-                              {milestone.badge && (
-                                <span
-                                  className="px-2.5 py-1 text-xs font-semibold rounded-[10px] border"
-                                  style={{
-                                    backgroundColor: tint === 'amber' ? 'var(--accent-amber-subtle)' : 'var(--accent-primary-subtle)',
-                                    borderColor: tint === 'amber' ? 'var(--accent-amber-border)' : 'var(--accent-primary-border)',
-                                    color: tint === 'amber' ? 'var(--accent-amber)' : 'var(--accent-primary)',
-                                  }}
-                                >
-                                  {milestone.badge.label}
-                                </span>
-                              )}
-                              <span className="md:hidden text-xs text-[var(--text-muted)] flex items-center gap-1 tabular-nums">
-                                <Calendar size={12} aria-hidden="true" />
-                                <span>{milestone.year}</span>
-                              </span>
-                            </div>
-                            <MilestoneVisual year={milestone.year} />
-                          </div>
-
-                          {/* Title & concise takeaway */}
-                          <h3 className="text-lg md:text-xl font-display font-bold text-[var(--label-primary)] mb-1 leading-snug">
-                            {milestone.title}
-                          </h3>
-                          <p className="text-xs font-mono font-medium text-[var(--accent)] mb-2.5">
-                            {milestone.subtitle}
-                          </p>
-                          <p className="text-sm text-[var(--label-secondary)] leading-relaxed mb-4">
-                            {milestone.takeaway}
-                          </p>
-
-                          {/* Progressive Disclosure Trigger */}
-                          <button
-                            type="button"
-                            aria-expanded={isExpanded}
-                            aria-controls={`milestone-details-${milestone.id}`}
-                            onClick={() => setExpandedId(isExpanded ? null : milestone.id)}
-                            className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[var(--accent)] hover:underline min-h-[44px] px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded"
-                          >
-                            <span>{isExpanded ? 'Hide Evidence & Highlights' : `Inspect Highlights (${milestone.highlights.length})`}</span>
-                            <ChevronDown
-                              size={13}
-                              className={cn('transition-transform duration-200', isExpanded && 'rotate-180')}
-                              aria-hidden="true"
-                            />
-                          </button>
-
-                          <AnimatePresence initial={false}>
-                            {isExpanded && (
-                              <motion.div
-                                id={`milestone-details-${milestone.id}`}
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: 'auto', opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                                className="overflow-hidden"
-                              >
-                                <div className="mt-3 pt-3 border-t border-[var(--separator)] space-y-3">
-                                  <p className="text-xs text-[var(--label-secondary)] leading-relaxed">
-                                    {milestone.description}
-                                  </p>
-                                  <div className="flex flex-wrap gap-2">
-                                    {milestone.highlights.map((highlight: string, i: number) => (
-                                      <div
-                                        key={i}
-                                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator)] text-xs text-[var(--label-secondary)] leading-snug"
-                                      >
-                                        <ChevronRight size={12} className="text-[var(--accent)] flex-shrink-0" aria-hidden="true" />
-                                        <span>{highlight}</span>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </LiquidGlass>
-                      </motion.div>
+                    <div className="text-base font-display font-bold text-[var(--label-primary)] truncate">
+                      {item.title}
                     </div>
                   </div>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+                  <ArrowRight
+                    size={16}
+                    className={cn(
+                      'shrink-0 transition-transform duration-300',
+                      isSelected
+                        ? 'text-[var(--accent)] translate-x-0.5'
+                        : 'text-[var(--label-quaternary)] group-hover:text-[var(--label-secondary)]'
+                    )}
+                    aria-hidden="true"
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Active Chapter Detail Card */}
+          <div className="lg:col-span-7">
+            <DoubleBezel outerRadius="xl" innerClassName="p-6 sm:p-8 min-h-[340px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeMilestone.id}
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.28, ease: EASE_STUDIO }}
+                  className="space-y-6"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--separator)]">
+                    <div>
+                      <span className="text-xs font-mono tabular-nums text-[var(--accent)]">
+                        {activeMilestone.year}
+                      </span>
+                      <h3 className="text-2xl sm:text-3xl font-display font-bold text-[var(--label-primary)] mt-1">
+                        {activeMilestone.title}
+                      </h3>
+                      <p className="text-sm text-[var(--label-secondary)] mt-0.5">
+                        {activeMilestone.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="text-sm sm:text-base text-[var(--label-secondary)] leading-relaxed">
+                    {activeMilestone.description}
+                  </p>
+
+                  <div className="space-y-2.5 pt-2">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[var(--label-tertiary)]">
+                      Key Milestones
+                    </div>
+                    <ul className="space-y-2">
+                      {activeMilestone.highlights.map((highlight) => (
+                        <li
+                          key={highlight}
+                          className="flex items-start gap-2.5 text-sm text-[var(--label-primary)]"
+                        >
+                          <CheckCircle
+                            size={16}
+                            weight="fill"
+                            className="text-[var(--success)] shrink-0 mt-1"
+                            aria-hidden="true"
+                          />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </DoubleBezel>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

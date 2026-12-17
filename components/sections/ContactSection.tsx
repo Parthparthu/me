@@ -1,23 +1,35 @@
-/**
- * ContactSection: Liquid Glass contact form with serverless delivery.
- * Validates on submit, prevents spam, and provides direct social links.
- */
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Mail, CheckCircle2, AlertCircle, Loader2, ChevronRight, MapPin, Briefcase, Clock } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  PaperPlaneTilt,
+  EnvelopeSimple,
+  CheckCircle,
+  WarningCircle,
+  CircleNotch,
+  CaretRight,
+  MapPin,
+  Clock,
+} from '@phosphor-icons/react';
 import { Github, Linkedin, Instagram } from '@/components/icons/SocialIcons';
 import { socials } from '@/data/socials';
-import { LiquidGlass } from '@/components/glass/LiquidGlass';
-import { GlassInput, GlassTextarea, GlassButton } from '@/components/glass/GlassVariants';
-import { ContactSettling } from '@/components/parallax';
-
-const SPRING = { type: 'spring', stiffness: 280, damping: 28 } as const;
+import { DoubleBezel } from '@/components/ui/DoubleBezel';
+import { ActionPill } from '@/components/ui/ActionPill';
 
 export function ContactSection() {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '', honeypot: '' });
-  const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string; message?: string }>({});
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+    honeypot: '',
+  });
+  const [fieldErrors, setFieldErrors] = useState<{
+    name?: string;
+    email?: string;
+    message?: string;
+  }>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -35,24 +47,15 @@ export function ContactSection() {
     const trimmedEmail = formData.email.trim();
     const trimmedMessage = formData.message.trim();
 
-    if (!trimmedName) {
-      errors.name = 'Please enter your name.';
-    } else if (trimmedName.length < 2) {
-      errors.name = 'Name must be at least 2 characters.';
-    }
+    if (!trimmedName) errors.name = 'Please enter your name.';
+    else if (trimmedName.length < 2) errors.name = 'Name must be at least 2 characters.';
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!trimmedEmail) {
-      errors.email = 'Please enter your email address.';
-    } else if (!emailRegex.test(trimmedEmail)) {
-      errors.email = 'Please enter a valid email address.';
-    }
+    if (!trimmedEmail) errors.email = 'Please enter your email address.';
+    else if (!emailRegex.test(trimmedEmail)) errors.email = 'Please enter a valid email address.';
 
-    if (!trimmedMessage) {
-      errors.message = 'Please enter your message.';
-    } else if (trimmedMessage.length < 10) {
-      errors.message = 'Message must be at least 10 characters long.';
-    }
+    if (!trimmedMessage) errors.message = 'Please enter your message.';
+    else if (trimmedMessage.length < 10) errors.message = 'Message must be at least 10 characters.';
 
     return errors;
   };
@@ -60,7 +63,6 @@ export function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Spam honeypot check
     if (formData.honeypot) {
       setStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '', honeypot: '' });
@@ -71,16 +73,10 @@ export function ContactSection() {
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       setStatus('error');
-      setErrorMessage('Please correct the highlighted fields before submitting.');
-
-      // Focus first field with an error
-      if (errors.name) {
-        document.getElementById('contact-name')?.focus();
-      } else if (errors.email) {
-        document.getElementById('contact-email')?.focus();
-      } else if (errors.message) {
-        document.getElementById('contact-message')?.focus();
-      }
+      setErrorMessage('Please correct the highlighted fields.');
+      if (errors.name) document.getElementById('contact-name')?.focus();
+      else if (errors.email) document.getElementById('contact-email')?.focus();
+      else if (errors.message) document.getElementById('contact-message')?.focus();
       return;
     }
 
@@ -95,10 +91,7 @@ export function ContactSection() {
       if (formspreeId) {
         const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
           method: 'POST',
-          headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-          },
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
           body: JSON.stringify({
             name: formData.name.trim(),
             email: formData.email.trim(),
@@ -106,18 +99,11 @@ export function ContactSection() {
             message: formData.message.trim(),
           }),
         });
-
-        if (!res.ok) {
-          const errData = await res.json().catch(() => null);
-          throw new Error(errData?.error || 'Failed to submit via Formspree.');
-        }
+        if (!res.ok) throw new Error('Unable to deliver via Formspree.');
       } else if (web3FormsKey) {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-          },
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
           body: JSON.stringify({
             access_key: web3FormsKey,
             name: formData.name.trim(),
@@ -126,14 +112,8 @@ export function ContactSection() {
             message: formData.message.trim(),
           }),
         });
-
-        if (!res.ok) {
-          const errData = await res.json().catch(() => null);
-          throw new Error(errData?.message || 'Failed to submit via Web3Forms.');
-        }
+        if (!res.ok) throw new Error('Unable to deliver via Web3Forms.');
       } else {
-        // Fallback for static hosting without third-party form provider key:
-        // Launch user mail client with pre-filled message
         const mailSubject = encodeURIComponent(
           formData.subject.trim() || `Portfolio Inquiry from ${formData.name.trim()}`
         );
@@ -145,293 +125,271 @@ export function ContactSection() {
 
       setStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '', honeypot: '' });
-
-      setTimeout(() => {
-        setStatus('idle');
-      }, 7000);
+      setTimeout(() => setStatus('idle'), 7000);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Unable to send message right now.';
-      // Fallback on error: trigger mailto
-      const mailSubject = encodeURIComponent(
-        formData.subject.trim() || `Portfolio Inquiry from ${formData.name.trim()}`
-      );
-      const mailBody = encodeURIComponent(
-        `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\nMessage:\n${formData.message.trim()}`
-      );
-      window.location.href = `mailto:pradyumna05@outlook.in?subject=${mailSubject}&body=${mailBody}`;
-
       setStatus('error');
-      setErrorMessage(`${msg} Opening default email client as fallback.`);
+      setErrorMessage(`${msg} Please reach out directly at pradyumna05@outlook.in.`);
     }
   };
+
+  const inputClass =
+    'w-full rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator-strong)] px-3.5 py-2.5 text-sm text-[var(--label-primary)] placeholder:text-[var(--label-tertiary)] min-h-[44px] focus:outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-subtle)] transition-colors';
 
   return (
     <section
       id="contact"
-      className="py-24 px-4 md:px-8 max-w-6xl mx-auto w-full scroll-mt-24"
       aria-label="Contact Pradyumna"
+      className="py-24 sm:py-32 px-4 sm:px-8 border-t border-[var(--separator)]"
     >
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={SPRING}
-        className="mb-14"
-      >
-        <span className="section-label">
-          <span aria-hidden="true">#</span>
-          Contact
-        </span>
-        <h2 className="section-title text-[var(--text-primary)] mt-1">
-          Get in Touch
-        </h2>
-        <p className="section-subtitle mt-2">
-          Open to software engineering internships, technical collaborations, and project discussions.
-        </p>
-      </motion.div>
+      <div className="max-w-[1400px] mx-auto w-full">
+        {/* Header with Eyebrow #3 of 3 */}
+        <div className="max-w-2xl space-y-3 mb-12">
+          <span className="inline-block text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--accent)]">
+            Contact
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-[-0.03em] text-[var(--label-primary)]">
+            Get in Touch
+          </h2>
+          <p className="text-base text-[var(--label-secondary)] leading-relaxed">
+            Open to software engineering internships, web projects, and technical collaborations across Delhi NCR and remote teams.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Contact Form with Settling Physics */}
-        <ContactSettling side="left" className="lg:col-span-7">
-          <LiquidGlass
-            elevation={3}
-            tint="neutral"
-            radius={26}
-            className="p-6 md:p-8"
-          >
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
-              {/* Anti-spam Honeypot field */}
-              <div className="hidden" aria-hidden="true" style={{ display: 'none' }}>
-                <label htmlFor="contact-honeypot">Leave this field blank</label>
-                <input
-                  type="text"
-                  id="contact-honeypot"
-                  name="honeypot"
-                  value={formData.honeypot}
-                  onChange={handleChange}
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Contact Form */}
+          <div className="lg:col-span-7">
+            <DoubleBezel outerRadius="xl" innerClassName="p-6 sm:p-8">
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-honeypot">Leave blank</label>
+                  <input
+                    id="contact-honeypot"
+                    name="honeypot"
+                    type="text"
+                    value={formData.honeypot}
+                    onChange={handleChange}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <GlassInput
-                  id="contact-name"
-                  name="name"
-                  label="Your Name"
-                  placeholder="e.g. Alex Chen…"
-                  value={formData.name}
-                  onChange={handleChange}
-                  error={fieldErrors.name}
-                  required
-                  autoComplete="name"
-                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-mono uppercase tracking-wider text-[var(--label-secondary)]"
+                    >
+                      Your Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      placeholder="e.g. Rohan Sharma…"
+                      value={formData.name}
+                      onChange={handleChange}
+                      autoComplete="name"
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      className={inputClass}
+                    />
+                    {fieldErrors.name && (
+                      <p className="text-xs text-[var(--destructive)]" role="alert">
+                        {fieldErrors.name}
+                      </p>
+                    )}
+                  </div>
 
-                <GlassInput
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  label="Email Address"
-                  placeholder="e.g. alex@example.com…"
-                  value={formData.email}
-                  onChange={handleChange}
-                  error={fieldErrors.email}
-                  required
-                  autoComplete="email"
-                  inputMode="email"
-                  spellCheck={false}
-                />
-              </div>
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-mono uppercase tracking-wider text-[var(--label-secondary)]"
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      inputMode="email"
+                      spellCheck={false}
+                      placeholder="e.g. rohan@company.com…"
+                      value={formData.email}
+                      onChange={handleChange}
+                      autoComplete="email"
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      className={inputClass}
+                    />
+                    {fieldErrors.email && (
+                      <p className="text-xs text-[var(--destructive)]" role="alert">
+                        {fieldErrors.email}
+                      </p>
+                    )}
+                  </div>
+                </div>
 
-              <GlassInput
-                id="contact-subject"
-                name="subject"
-                label="Subject"
-                placeholder="e.g. Internship Inquiry / System Architecture…"
-                value={formData.subject}
-                onChange={handleChange}
-                autoComplete="off"
-              />
-
-              <GlassTextarea
-                id="contact-message"
-                name="message"
-                label="Message"
-                placeholder="Tell me about your project, team, or opportunity…"
-                rows={5}
-                value={formData.message}
-                onChange={handleChange}
-                error={fieldErrors.message}
-                required
-                onKeyDown={(e) => {
-                  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
-                    handleSubmit(e);
-                  }
-                }}
-              />
-
-              {/* Status alerts */}
-              <AnimatePresence>
-                {status === 'error' && errorMessage && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    className="p-3.5 rounded-lg bg-red-500/15 border border-red-500/30 text-red-700 dark:text-red-300 text-sm flex items-center gap-2"
-                    role="alert"
-                    aria-live="polite"
+                <div className="space-y-2">
+                  <label
+                    htmlFor="contact-subject"
+                    className="block text-xs font-mono uppercase tracking-wider text-[var(--label-secondary)]"
                   >
-                    <AlertCircle size={16} className="flex-shrink-0" aria-hidden="true" />
-                    <span>{errorMessage}</span>
-                  </motion.div>
-                )}
+                    Subject (Optional)
+                  </label>
+                  <input
+                    id="contact-subject"
+                    name="subject"
+                    type="text"
+                    placeholder="e.g. SWE Internship / Project Discussion…"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    autoComplete="off"
+                    className={inputClass}
+                  />
+                </div>
 
-                {status === 'success' && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    className="p-3.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm flex items-center gap-2"
-                    role="status"
-                    aria-live="polite"
+                <div className="space-y-2">
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-mono uppercase tracking-wider text-[var(--label-secondary)]"
                   >
-                    <CheckCircle2 size={16} className="flex-shrink-0" aria-hidden="true" />
-                    <span>Message received! Thank you for reaching out: I will respond promptly.</span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* Submit CTA */}
-              <div className="pt-2">
-                <GlassButton
-                  type="submit"
-                  variant="primary"
-                  disabled={status === 'submitting'}
-                  className="w-full sm:w-auto"
-                >
-                  {status === 'submitting' ? (
-                    <>
-                      <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-                      <span>Send Message</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send size={16} aria-hidden="true" />
-                      <span>Send Message</span>
-                    </>
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={5}
+                    placeholder="Share context about your team, role, or project…"
+                    value={formData.message}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(fieldErrors.message)}
+                    onKeyDown={(e) => {
+                      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+                        handleSubmit(e);
+                      }
+                    }}
+                    className={inputClass}
+                  />
+                  {fieldErrors.message && (
+                    <p className="text-xs text-[var(--destructive)]" role="alert">
+                      {fieldErrors.message}
+                    </p>
                   )}
-                </GlassButton>
-              </div>
-            </form>
-          </LiquidGlass>
-        </ContactSettling>
+                </div>
 
-        {/* Socials & Info Column with Settling Physics */}
-        <ContactSettling side="right" className="lg:col-span-5 flex flex-col gap-4">
-          {/* Pictorial Availability, Location & Opportunity Visual Card */}
-          <LiquidGlass
-            elevation={2}
-            tint="cyan"
-            radius={24}
-            className="p-5 space-y-4"
-          >
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--success)] mb-1">
-                  <span className="w-2 h-2 rounded-full bg-[var(--success)]" aria-hidden="true" />
-                  <span>Open for SWE &amp; Web Internships</span>
-                </div>
-                <div className="text-sm font-bold text-[var(--label-primary)]">
-                  Greater Noida &middot; Noida &middot; Delhi NCR &middot; Remote
-                </div>
-              </div>
-              <svg viewBox="0 0 64 48" className="w-16 h-12 shrink-0" aria-hidden="true">
-                <circle cx="32" cy="24" r="18" fill="var(--accent-subtle)" stroke="var(--accent-border)" strokeWidth="1.2" />
-                <circle cx="32" cy="24" r="10" fill="none" stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="3 3" />
-                <circle cx="32" cy="24" r="4" fill="var(--accent)" />
-              </svg>
-            </div>
+                <AnimatePresence>
+                  {status === 'error' && errorMessage && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      role="alert"
+                      aria-live="polite"
+                      className="p-3.5 rounded-[12px] bg-red-500/12 border border-red-500/30 text-sm text-[var(--label-primary)] flex items-center gap-2.5"
+                    >
+                      <WarningCircle size={18} className="text-[var(--destructive)] shrink-0" aria-hidden="true" />
+                      <span>{errorMessage}</span>
+                    </motion.div>
+                  )}
 
-            <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[var(--separator)] text-[11px]">
-              <div className="p-2 rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator)]">
-                <div className="flex items-center gap-1 font-mono text-[var(--accent)] mb-0.5">
-                  <Briefcase size={11} aria-hidden="true" />
-                  <span>Focus</span>
-                </div>
-                <div className="text-[var(--label-primary)] font-medium truncate">Full-Stack / Python</div>
-              </div>
-              <div className="p-2 rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator)]">
-                <div className="flex items-center gap-1 font-mono text-[var(--accent)] mb-0.5">
-                  <MapPin size={11} aria-hidden="true" />
-                  <span>Region</span>
-                </div>
-                <div className="text-[var(--label-primary)] font-medium truncate">NCR / Remote</div>
-              </div>
-              <div className="p-2 rounded-[10px] bg-[var(--bg-grouped)] border border-[var(--separator)]">
-                <div className="flex items-center gap-1 font-mono text-[var(--accent)] mb-0.5">
-                  <Clock size={11} aria-hidden="true" />
-                  <span>Timezone</span>
-                </div>
-                <div className="text-[var(--label-primary)] font-medium truncate">IST +05:30</div>
-              </div>
-            </div>
-          </LiquidGlass>
+                  {status === 'success' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      role="status"
+                      aria-live="polite"
+                      className="p-3.5 rounded-[12px] bg-[var(--success-subtle)] border border-[var(--success-border)] text-sm text-[var(--label-primary)] flex items-center gap-2.5"
+                    >
+                      <CheckCircle size={18} weight="fill" className="text-[var(--success)] shrink-0" aria-hidden="true" />
+                      <span>Message ready. Thank you for reaching out.</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
-          {/* Quick Connect card */}
-          <LiquidGlass
-            elevation={2}
-            tint="neutral"
-            radius={26}
-            className="p-6"
-          >
-            <h3 className="text-lg font-display font-bold text-[var(--text-primary)] mb-1">
-              Direct Channels
-            </h3>
-            <p className="text-xs text-[var(--text-tertiary)] leading-relaxed mb-4">
-              Asynchronous engineering inquiries, repository discussions, and internship outreach.
-            </p>
+                <div className="pt-1">
+                  <ActionPill
+                    type="submit"
+                    disabled={status === 'submitting'}
+                    icon={
+                      status === 'submitting' ? (
+                        <CircleNotch size={15} className="animate-spin" />
+                      ) : (
+                        <PaperPlaneTilt size={15} weight="bold" />
+                      )
+                    }
+                  >
+                    Send Message
+                  </ActionPill>
+                </div>
+              </form>
+            </DoubleBezel>
+          </div>
 
-            <div className="rounded-[var(--radius-sm)] border border-[var(--separator)] bg-[var(--bg-grouped)] overflow-hidden divide-y divide-[var(--separator)]">
+          {/* Right: Availability & Direct Channels */}
+          <div className="lg:col-span-5 space-y-5">
+            <DoubleBezel outerRadius="xl" innerClassName="p-6 space-y-4">
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--success)]">
+                <span className="w-2 h-2 rounded-full bg-[var(--success)]" aria-hidden="true" />
+                <span>Available for Internships</span>
+              </div>
+              <p className="text-base font-display font-bold text-[var(--label-primary)]">
+                Greater Noida, Noida, Delhi NCR &amp; Remote
+              </p>
+              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[var(--separator)] text-xs font-mono text-[var(--label-secondary)]">
+                <div className="flex items-center gap-2">
+                  <MapPin size={14} className="text-[var(--accent)]" aria-hidden="true" />
+                  <span>India (NCR)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Clock size={14} className="text-[var(--accent)]" aria-hidden="true" />
+                  <span className="tabular-nums">IST +05:30</span>
+                </div>
+              </div>
+            </DoubleBezel>
+
+            <DoubleBezel outerRadius="xl" innerClassName="divide-y divide-[var(--separator)] overflow-hidden">
               {socials.map((social) => {
-                const icon =
+                const Icon =
                   social.platform === 'GitHub'
                     ? Github
                     : social.platform === 'LinkedIn'
                     ? Linkedin
                     : social.platform === 'Instagram'
                     ? Instagram
-                    : Mail;
-                const Icon = icon;
+                    : EnvelopeSimple;
 
                 return (
                   <a
-                    key={social.platform}
+                    key={social.id}
                     href={social.url}
                     target={social.platform === 'Email' ? undefined : '_blank'}
                     rel={social.platform === 'Email' ? undefined : 'noopener noreferrer'}
-                    className="group flex items-center justify-between p-3.5 hover:bg-[var(--bg-hover)] transition-colors min-h-[48px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)]"
+                    className="group flex items-center justify-between gap-4 p-4 sm:p-5 hover:bg-[var(--bg-hover)] transition-colors min-h-[56px]"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-[var(--radius-xs)] bg-[var(--bg-secondary)] text-[var(--accent)] group-hover:text-[var(--accent-hover)] transition-colors">
-                        <Icon size={18} aria-hidden="true" />
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="w-10 h-10 rounded-full bg-[var(--bg-grouped)] border border-[var(--separator)] flex items-center justify-center text-[var(--accent)] shrink-0">
+                        <Icon size={17} aria-hidden="true" />
                       </div>
-                      <div>
-                        <div className="text-sm font-semibold text-[var(--label-primary)] group-hover:text-[var(--accent)] transition-colors">
+                      <div className="min-w-0">
+                        <div className="text-sm font-display font-bold text-[var(--label-primary)] group-hover:text-[var(--accent)] transition-colors">
                           {social.platform}
                         </div>
-                        <div className="text-xs text-[var(--label-tertiary)] font-mono truncate max-w-[200px]">
+                        <div className="text-xs font-mono text-[var(--label-tertiary)] truncate">
                           {social.label}
                         </div>
                       </div>
                     </div>
-                    <ChevronRight size={16} className="text-[var(--label-quaternary)] group-hover:text-[var(--label-secondary)] group-hover:translate-x-0.5 transition-[color,transform]" aria-hidden="true" />
+                    <CaretRight
+                      size={16}
+                      className="text-[var(--label-quaternary)] group-hover:text-[var(--label-primary)] group-hover:translate-x-0.5 transition-transform shrink-0"
+                      aria-hidden="true"
+                    />
                   </a>
                 );
               })}
-            </div>
-          </LiquidGlass>
-        </ContactSettling>
+            </DoubleBezel>
+          </div>
+        </div>
       </div>
     </section>
   );

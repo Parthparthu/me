@@ -1,170 +1,158 @@
-/**
- * /resume: Curriculum Vitae with Liquid Glass styling.
- * Displays education, WMC bronze medal, technical skills, and core engineering projects.
- */
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, Download, Mail, ExternalLink, Trophy, GraduationCap, MapPin } from 'lucide-react';
+import {
+  ArrowLeft,
+  DownloadSimple,
+  EnvelopeSimple,
+  ArrowUpRight,
+  Trophy,
+  GraduationCap,
+  MapPin,
+} from '@phosphor-icons/react/dist/ssr';
 import { Github, Linkedin } from '@/components/icons/SocialIcons';
 import { profile } from '@/data/profile';
 import { skillCategories } from '@/data/skills';
 import { projects } from '@/data/projects';
 import { verifiedCertificates } from '@/data/achievements';
-import { LiquidGlass } from '@/components/glass/LiquidGlass';
+import { DoubleBezel } from '@/components/ui/DoubleBezel';
+import { ActionPill } from '@/components/ui/ActionPill';
 import { getAssetPath } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Resume',
   description:
-    'Curriculum Vitae and technical resume of Pradyumna, CSE (AI/ML) student at GL Bajaj ITM, software and web developer.',
+    'Curriculum Vitae and technical resume of Pradyumna, CSE (AI/ML) student at GL Bajaj ITM.',
 };
 
 export default function ResumePage() {
   const featuredProjects = projects.filter((p) => p.featured);
 
   return (
-    <div className="min-h-screen pt-28 pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-[var(--text-primary)]">
-      {/* Navigation & Actions */}
-      <div className="flex items-center justify-between gap-4 mb-8">
+    <div className="min-h-screen pt-28 pb-24 px-4 sm:px-8 max-w-5xl mx-auto w-full space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors min-h-[44px] p-1 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--border-focus)]"
+          className="inline-flex items-center gap-2 text-sm text-[var(--label-secondary)] hover:text-[var(--label-primary)] transition-colors min-h-[44px]"
         >
           <ArrowLeft size={16} aria-hidden="true" />
           <span>Back to Portfolio</span>
         </Link>
 
-        <a
+        <ActionPill
           href={getAssetPath('/resume.pdf')}
-          download="Pradyumna_Resume.pdf"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--accent-primary)] text-[var(--text-on-accent)] text-xs font-semibold shadow-md hover:bg-[var(--accent-hover)] transition-colors min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--border-focus)]"
+          external
+          icon={<DownloadSimple size={15} weight="bold" />}
         >
-          <Download size={14} aria-hidden="true" />
-          <span>Download PDF</span>
-        </a>
+          Download PDF
+        </ActionPill>
       </div>
 
-      {/* Main Resume Sheet */}
-      <LiquidGlass elevation={3} tint="neutral" radius={14} className="p-8 md:p-12 space-y-12">
-        {/* Header Block */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-[var(--border-subtle)]">
-          <div>
-            <h1 className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-primary)] mb-2 tracking-tight">
+      <DoubleBezel outerRadius="xl" innerClassName="p-6 sm:p-10 space-y-10">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-[var(--separator)]">
+          <div className="space-y-2">
+            <h1 className="text-3xl sm:text-4xl font-display font-bold text-[var(--label-primary)] tracking-tight">
               {profile.name}
             </h1>
-            <p className="text-base text-[var(--accent-primary)] font-medium mb-3">
+            <p className="text-sm sm:text-base text-[var(--accent)] font-medium">
               {profile.title}
             </p>
-            <p className="text-xs text-[var(--text-secondary)] flex items-center gap-1.5">
-              <MapPin size={13} className="text-[var(--text-muted)]" aria-hidden="true" />
+            <p className="text-xs font-mono text-[var(--label-secondary)] flex items-center gap-1.5">
+              <MapPin size={14} className="text-[var(--label-tertiary)]" aria-hidden="true" />
               <span>{profile.education.location}</span>
             </p>
           </div>
 
-          <div className="flex flex-col gap-2 text-xs font-mono text-[var(--text-secondary)]">
-            <a
-              href="mailto:pradyumna05@outlook.in"
-              className="hover:text-[var(--text-primary)] flex items-center gap-2 transition-colors min-h-[36px]"
-            >
-              <Mail size={14} className="text-[var(--accent-primary)]" aria-hidden="true" />
+          <div className="flex flex-col gap-1.5 text-xs font-mono text-[var(--label-secondary)]">
+            <a href="mailto:pradyumna05@outlook.in" className="inline-flex items-center gap-2 hover:text-[var(--label-primary)] py-1">
+              <EnvelopeSimple size={15} className="text-[var(--accent)]" aria-hidden="true" />
               <span>pradyumna05@outlook.in</span>
             </a>
-            <a
-              href="https://github.com/Parthparthu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--text-primary)] flex items-center gap-2 transition-colors min-h-[36px]"
-            >
-              <Github size={14} aria-hidden="true" />
+            <a href="https://github.com/Parthparthu" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[var(--label-primary)] py-1">
+              <Github size={15} aria-hidden="true" />
               <span>github.com/Parthparthu</span>
             </a>
-            <a
-              href="https://www.linkedin.com/in/pradyumna05"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--text-primary)] flex items-center gap-2 transition-colors min-h-[36px]"
-            >
-              <Linkedin size={14} className="text-[var(--accent-primary)]" aria-hidden="true" />
+            <a href="https://www.linkedin.com/in/pradyumna05" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[var(--label-primary)] py-1">
+              <Linkedin size={15} className="text-[var(--accent)]" aria-hidden="true" />
               <span>linkedin.com/in/pradyumna05</span>
             </a>
           </div>
         </div>
 
-        {/* Education & Key Distinction */}
+        {/* Education & Distinction */}
         <section className="space-y-4">
-          <h2 className="font-display font-bold text-[var(--text-primary)] uppercase tracking-wider text-xs font-mono">
-            Education and Honours
+          <h2 className="text-xs font-mono uppercase tracking-[0.18em] text-[var(--label-tertiary)]">
+            Education &amp; Honors
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="p-5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
-              <div className="flex items-center gap-2 font-bold text-[var(--text-primary)] mb-1">
-                <GraduationCap size={16} className="text-[var(--accent-primary)]" aria-hidden="true" />
+            <div className="p-5 rounded-2xl bg-[var(--bg-grouped)] border border-[var(--separator)] space-y-1.5">
+              <div className="flex items-center gap-2 font-display font-bold text-[var(--label-primary)]">
+                <GraduationCap size={17} className="text-[var(--accent)]" aria-hidden="true" />
                 <span>{profile.education.degree} ({profile.education.year})</span>
               </div>
-              <p className="text-xs text-[var(--accent-primary)] mb-1">{profile.education.field}</p>
-              <p className="text-xs text-[var(--text-tertiary)]">{profile.education.institution}</p>
-              <p className="text-[11px] font-mono text-[var(--text-muted)] mt-2">{profile.education.period}</p>
+              <p className="text-xs text-[var(--accent)]">{profile.education.field}</p>
+              <p className="text-xs text-[var(--label-secondary)]">{profile.education.institution}</p>
+              <p className="text-[11px] font-mono text-[var(--label-tertiary)] pt-1 tabular-nums">{profile.education.period}</p>
             </div>
 
-            <div className="p-5 rounded-lg bg-amber-500/10 border border-amber-500/20">
-              <div className="flex items-center gap-2 font-bold text-amber-700 dark:text-amber-300 mb-1">
-                <Trophy size={16} className="text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <div className="p-5 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] space-y-1.5">
+              <div className="flex items-center gap-2 font-display font-bold text-[var(--label-primary)]">
+                <Trophy size={17} weight="fill" className="text-[var(--accent)]" aria-hidden="true" />
                 <span>World Memory Championship 2023</span>
               </div>
-              <p className="text-xs text-amber-800 dark:text-amber-200/90 mb-1">Bronze Medalist (Top Amateur)</p>
-              <p className="text-xs text-[var(--text-secondary)]">
+              <p className="text-xs font-medium text-[var(--accent)]">Bronze Medalist (Top Amateur)</p>
+              <p className="text-xs text-[var(--label-secondary)] leading-relaxed">
                 IAM World Memory Championship 2023 (Navi Mumbai). Verified by official medal and arbiters certificate.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Documented Credentials and Certificates */}
+        {/* Certificates */}
         <section className="space-y-4">
-          <h2 className="font-display font-bold text-[var(--text-primary)] uppercase tracking-wider text-xs font-mono">
-            Documented Credentials and Certificates
+          <h2 className="text-xs font-mono uppercase tracking-[0.18em] text-[var(--label-tertiary)]">
+            Verified Certificates
           </h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {verifiedCertificates.map((cert) => (
               <div
                 key={cert.id}
-                className="p-3.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between gap-3 hover:border-[var(--border-strong)] transition-colors"
+                className="p-4 rounded-2xl bg-[var(--bg-grouped)] border border-[var(--separator)] flex items-center justify-between gap-3"
               >
-                <div>
-                  <h3 className="text-xs font-bold text-[var(--text-primary)] leading-snug">{cert.title}</h3>
-                  <p className="text-[11px] text-[var(--text-muted)] font-mono">
+                <div className="min-w-0">
+                  <h3 className="text-xs font-bold text-[var(--label-primary)] leading-snug">{cert.title}</h3>
+                  <p className="text-[11px] font-mono text-[var(--label-tertiary)] mt-0.5 tabular-nums">
                     {cert.issuer} &middot; {cert.year}
                   </p>
                 </div>
                 <a
-                  href={getAssetPath(cert.documentUrl)}
+                  href={cert.documentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-[var(--accent-primary)] hover:underline flex items-center gap-1 flex-shrink-0 min-h-[36px] p-1 font-mono"
-                  aria-label={`View evidence for ${cert.title}`}
+                  className="text-xs font-mono text-[var(--accent)] hover:underline inline-flex items-center gap-1 shrink-0 min-h-[40px] px-1"
                 >
-                  <span>Evidence</span>
-                  <ExternalLink size={11} aria-hidden="true" />
+                  <span>Record</span>
+                  <ArrowUpRight size={12} aria-hidden="true" />
                 </a>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Technical Competencies */}
+        {/* Competencies */}
         <section className="space-y-4">
-          <h2 className="font-display font-bold text-[var(--text-primary)] uppercase tracking-wider text-xs font-mono">
-            Technical Competencies
+          <h2 className="text-xs font-mono uppercase tracking-[0.18em] text-[var(--label-tertiary)]">
+            Technical Stack
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {skillCategories.map((category) => (
-              <div key={category.id} className="p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
-                <h3 className="text-xs font-bold text-[var(--text-primary)] mb-2">{category.title}</h3>
+              <div key={category.id} className="p-4 rounded-2xl bg-[var(--bg-grouped)] border border-[var(--separator)] space-y-2.5">
+                <h3 className="text-xs font-display font-bold text-[var(--label-primary)]">{category.title}</h3>
                 <div className="flex flex-wrap gap-1.5">
                   {category.skills.map((skill) => (
                     <span
                       key={skill.name}
-                      className="text-[11px] px-2 py-0.5 rounded-sm bg-[var(--bg-surface-active)] text-[var(--text-secondary)] border border-[var(--border-subtle)]"
+                      className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--separator)] text-[var(--label-secondary)]"
                     >
                       {skill.name}
                     </span>
@@ -175,66 +163,42 @@ export default function ResumePage() {
           </div>
         </section>
 
-        {/* Featured Production Systems */}
+        {/* Featured Systems */}
         <section className="space-y-4">
-          <h2 className="font-display font-bold text-[var(--text-primary)] uppercase tracking-wider text-xs font-mono">
+          <h2 className="text-xs font-mono uppercase tracking-[0.18em] text-[var(--label-tertiary)]">
             Flagship Engineering Systems
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-3">
             {featuredProjects.map((project) => (
-              <div key={project.id} className="p-5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2">
+              <div key={project.id} className="p-5 rounded-2xl bg-[var(--bg-grouped)] border border-[var(--separator)] space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-mono">
-                    <h3 className="font-bold text-sm text-[var(--text-primary)] font-sans">{project.name}</h3>
-                    <span className="text-[10px] px-2 py-0.5 rounded-sm bg-[var(--bg-surface-active)] text-[var(--accent-primary)] font-mono">
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-display font-bold text-base text-[var(--label-primary)]">{project.name}</h3>
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--bg-secondary)] border border-[var(--separator)] text-[var(--accent)]">
                       {project.category}
                     </span>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 text-xs font-mono">
                     {project.repositoryUrl && (
-                      <a
-                        href={project.repositoryUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] flex items-center gap-1"
-                      >
+                      <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--label-secondary)] hover:text-[var(--label-primary)] inline-flex items-center gap-1">
                         <span>GitHub</span>
-                        <ExternalLink size={10} aria-hidden="true" />
+                        <ArrowUpRight size={11} aria-hidden="true" />
                       </a>
                     )}
                     {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-[var(--accent-primary)] hover:underline flex items-center gap-1"
-                      >
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline inline-flex items-center gap-1">
                         <span>Live</span>
-                        <ExternalLink size={10} aria-hidden="true" />
+                        <ArrowUpRight size={11} aria-hidden="true" />
                       </a>
                     )}
                   </div>
                 </div>
-
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  {project.shortDescription}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-1 font-mono">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-[10px] px-1.5 py-0.5 rounded-xs bg-[var(--bg-surface)] text-[var(--text-muted)] border border-[var(--border-subtle)]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-xs text-[var(--label-secondary)] leading-relaxed">{project.shortDescription}</p>
               </div>
             ))}
           </div>
         </section>
-      </LiquidGlass>
+      </DoubleBezel>
     </div>
   );
 }

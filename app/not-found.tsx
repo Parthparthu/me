@@ -1,16 +1,9 @@
-/**
- * 404: Page Not Found.
- */
 'use client';
 
 import { useEffect } from 'react';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Home, Folder } from 'lucide-react';
-import { LiquidGlass } from '@/components/glass/LiquidGlass';
-import { GlassButton } from '@/components/glass/GlassVariants';
-
-const SPRING = { type: 'spring', stiffness: 280, damping: 28 } as const;
+import { House, Folders } from '@phosphor-icons/react';
+import { DoubleBezel } from '@/components/ui/DoubleBezel';
+import { ActionPill } from '@/components/ui/ActionPill';
 
 export default function NotFound() {
   useEffect(() => {
@@ -21,51 +14,30 @@ export default function NotFound() {
       }
     }
   }, []);
-  return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden px-4">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 16 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={SPRING}
-        className="w-full max-w-lg"
-      >
-        <LiquidGlass
-          elevation={4}
-          tint="neutral"
-          radius={14}
-          className="p-8 md:p-10 text-center flex flex-col items-center"
-        >
-          <div
-            className="text-6xl md:text-7xl font-display font-bold text-[var(--text-primary)] tracking-tighter mb-4 font-mono"
-          >
-            404
-          </div>
 
-          <h1 className="text-xl md:text-2xl font-display font-bold text-[var(--text-primary)] mb-2">
+  return (
+    <div className="min-h-[80dvh] flex items-center justify-center px-4 pt-24">
+      <div className="w-full max-w-lg">
+        <DoubleBezel outerRadius="xl" innerClassName="p-8 sm:p-10 text-center flex flex-col items-center gap-5">
+          <span className="text-6xl font-display font-bold font-mono tracking-tighter text-[var(--accent)] tabular-nums">
+            404
+          </span>
+          <h1 className="text-2xl font-display font-bold text-[var(--label-primary)]">
             Page Not Found
           </h1>
-
-          <p className="text-sm md:text-base text-[var(--text-secondary)] leading-relaxed mb-8 max-w-sm">
-            The requested page does not exist or has been moved. Check the URL or navigate back to the main site.
+          <p className="text-sm text-[var(--label-secondary)] leading-relaxed max-w-sm">
+            The requested route does not exist or has moved. Return home or browse the project archive.
           </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto justify-center">
-            <Link href="/" className="w-full sm:w-auto">
-              <GlassButton variant="primary" className="w-full">
-                <Home size={16} aria-hidden="true" />
-                <span>Return Home</span>
-              </GlassButton>
-            </Link>
-
-            <Link href="/projects" className="w-full sm:w-auto">
-              <GlassButton variant="secondary" className="w-full">
-                <Folder size={16} aria-hidden="true" />
-                <span>Explore Projects</span>
-              </GlassButton>
-            </Link>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <ActionPill href="/" icon={<House size={15} weight="bold" />}>
+              Return Home
+            </ActionPill>
+            <ActionPill href="/projects" variant="secondary" icon={<Folders size={15} />}>
+              All Projects
+            </ActionPill>
           </div>
-        </LiquidGlass>
-      </motion.div>
+        </DoubleBezel>
+      </div>
     </div>
   );
 }

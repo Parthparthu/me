@@ -15,26 +15,9 @@ const SECTION_ELEMENTS: { id: string; room: RoomId }[] = [
   { id: 'skills', room: 'about' },
   { id: 'journey', room: 'journey' },
   { id: 'achievements', room: 'journey' },
-  { id: 'now', room: 'journey' },
   { id: 'github', room: 'journey' },
   { id: 'contact', room: 'contact' },
 ];
-
-let cachedSectionOffsets: { top: number; room: RoomId }[] = [];
-
-function recalculateSectionOffsets() {
-  if (typeof window === 'undefined') return;
-  const list: { top: number; room: RoomId }[] = [];
-  for (let i = 0; i < SECTION_ELEMENTS.length; i++) {
-    const { id, room } = SECTION_ELEMENTS[i];
-    const el = document.getElementById(id) || (id === 'selected-work' ? document.getElementById('work') : null);
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      list.push({ top, room });
-    }
-  }
-  cachedSectionOffsets = list;
-}
 
 function updateActiveRoom() {
   if (typeof window === 'undefined') return;
@@ -42,34 +25,29 @@ function updateActiveRoom() {
   if (Date.now() < store.navLockUntil) return;
 
   const y = window.scrollY;
+  const scrollHeight = document.documentElement.scrollHeight;
+  const clientHeight = window.innerHeight;
 
-  // 1. Top of page: always hero
   if (y < 80) {
     if (store.activeRoom !== 'hero') store.setActiveRoom('hero');
     return;
   }
 
-  // 2. Bottom of page: always contact
-  const scrollHeight = document.documentElement.scrollHeight;
-  const clientHeight = window.innerHeight;
-  if (y + clientHeight >= scrollHeight - 60) {
+  if (y + clientHeight >= scrollHeight - 80) {
     if (store.activeRoom !== 'contact') store.setActiveRoom('contact');
     return;
   }
 
-  // If offsets have not been cached yet, calculate them
-  if (cachedSectionOffsets.length === 0) {
-    recalculateSectionOffsets();
-  }
+  const checkpoint = Math.min(Math.max(clientHeight * 0.35, 160), 320);
 
-  // 3. Scan sections from bottom to top using viewport checkpoint
-  const checkpoint = Math.min(Math.max(clientHeight * 0.3, 140), 260);
-
-  for (let i = cachedSectionOffsets.length - 1; i >= 0; i--) {
-    const item = cachedSectionOffsets[i];
-    if (y >= item.top - checkpoint) {
-      if (store.activeRoom !== item.room) {
-        store.setActiveRoom(item.room);
+  for (let i = SECTION_ELEMENTS.length - 1; i >= 0; i--) {
+    const { id, room } = SECTION_ELEMENTS[i];
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const rectTop = el.getBoundingClientRect().top;
+    if (rectTop <= checkpoint) {
+      if (store.activeRoom !== room) {
+        store.setActiveRoom(room);
       }
       return;
     }
@@ -92,7 +70,6 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       }
     };
     const handleResize = () => {
-      recalculateSectionOffsets();
       updateActiveRoom();
     };
 
@@ -102,7 +79,6 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
     // Initial check on mount
     const initialTimer = setTimeout(() => {
-      recalculateSectionOffsets();
       updateActiveRoom();
     }, 150);
 
@@ -146,7 +122,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       (window as any).__lenis = lenis;
     }
 
-    // Update scroll store on every Lenis tick
+    // Update scroll store on every Lenis tick and fallback native scroll
     lenis.on('scroll', ({ progress, scroll, velocity }: {
       progress: number;
       scroll: number;
@@ -155,6 +131,11 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       setScroll(progress, scroll, velocity);
       updateActiveRoom();
     });
+
+    const handleWindowScroll = () => {
+      updateActiveRoom();
+    };
+    window.addEventListener('scroll', handleWindowScroll, { passive: true });
 
     let rafId: number | null = null;
     const tick = (now: number) => {
@@ -238,7 +219,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       clearTimeout(initialTimer);
       window.removeEventListener('wheel', handleUserInteraction);
       window.removeEventListener('touchstart', handleUserInteraction);
-      window.removeEventListener('resize', updateActiveRoom);
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleWindowScroll);
       window.removeEventListener('popstate', handlePopState);
       if (typeof window !== 'undefined') {
         delete (window as any).__lenis;

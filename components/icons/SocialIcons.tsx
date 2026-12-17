@@ -1,12 +1,12 @@
 import * as React from 'react';
-import type { LucideProps } from 'lucide-react';
 
-/**
- * Self-hosted brand icons matching LucideIcon's exact component signature
- * (Lucide v1+ removed third-party brand icons).
- */
-export const Github = React.forwardRef<SVGSVGElement, LucideProps>(
-  ({ size = 24, strokeWidth = 2, className, ...props }, ref) => (
+export interface SocialIconProps extends React.SVGProps<SVGSVGElement> {
+  size?: number;
+  strokeWidth?: number;
+}
+
+export const Github = React.forwardRef<SVGSVGElement, SocialIconProps>(
+  ({ size = 20, strokeWidth = 1.75, className, ...props }, ref) => (
     <svg
       ref={ref}
       xmlns="http://www.w3.org/2000/svg"
@@ -28,8 +28,8 @@ export const Github = React.forwardRef<SVGSVGElement, LucideProps>(
 );
 Github.displayName = 'Github';
 
-export const Linkedin = React.forwardRef<SVGSVGElement, LucideProps>(
-  ({ size = 24, strokeWidth = 2, className, ...props }, ref) => (
+export const Linkedin = React.forwardRef<SVGSVGElement, SocialIconProps>(
+  ({ size = 20, strokeWidth = 1.75, className, ...props }, ref) => (
     <svg
       ref={ref}
       xmlns="http://www.w3.org/2000/svg"
@@ -52,8 +52,8 @@ export const Linkedin = React.forwardRef<SVGSVGElement, LucideProps>(
 );
 Linkedin.displayName = 'Linkedin';
 
-export const Instagram = React.forwardRef<SVGSVGElement, LucideProps>(
-  ({ size = 24, strokeWidth = 2, className, ...props }, ref) => (
+export const Instagram = React.forwardRef<SVGSVGElement, SocialIconProps>(
+  ({ size = 20, strokeWidth = 1.75, className, ...props }, ref) => (
     <svg
       ref={ref}
       xmlns="http://www.w3.org/2000/svg"
