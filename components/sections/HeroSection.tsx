@@ -8,6 +8,7 @@ import SplitText from '@/components/SplitText';
 import ShinyText from '@/components/ShinyText';
 import GlareHover from '@/components/GlareHover';
 import Magnet from '@/components/Magnet';
+import { SculptureHero } from '@/components/ui/liquid-sculpture-hero';
 import { DoubleBezel } from '@/components/ui/DoubleBezel';
 import { ActionPill } from '@/components/ui/ActionPill';
 import { useTheme } from '@/components/ui/ThemeProvider';
@@ -18,6 +19,7 @@ import { getAssetPath, getRouteUrl } from '@/lib/utils';
 const EASE_STUDIO = [0.32, 0.72, 0, 1] as const;
 
 export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const { theme } = useTheme();
@@ -56,11 +58,62 @@ export function HeroSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       aria-label="Introduction"
-      className="relative min-h-[100dvh] flex items-center pt-24 pb-12 sm:pb-16 px-4 sm:px-8"
+      className="relative min-h-[100dvh] flex items-center overflow-hidden pt-24 pb-12 sm:pb-16 px-4 sm:px-8"
     >
-      <div className="max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      {/* Interactive WebGL2 Liquid Sculpture Background */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
+        aria-hidden="true"
+      >
+        <div
+          className="absolute inset-0 opacity-45 dark:opacity-55"
+          style={{
+            WebkitMaskImage:
+              'radial-gradient(ellipse 88% 86% at 52% 50%, black 58%, transparent 100%)',
+            maskImage:
+              'radial-gradient(ellipse 88% 86% at 52% 50%, black 58%, transparent 100%)',
+          }}
+        >
+          <SculptureHero
+            visualOnly
+            eventTargetRef={sectionRef}
+            theme={theme}
+            background={theme === 'dark' ? '#08090B' : '#F5F3EF'}
+            darkBackground="#08090B"
+            textColor={theme === 'dark' ? '#F5F3EF' : '#08090B'}
+            accentColor={theme === 'dark' ? '#FFC900' : '#8A6500'}
+            sculptureScale={0.95}
+            mobileSculptureScale={0.85}
+            particleDensity={0.75}
+            ambient={true}
+            ambientIntensity={0.35}
+            speed={0.75}
+            liquid={1.05}
+            turbulence={0.85}
+            radius={210}
+            className="w-full h-full"
+          />
+        </div>
+        {/* Directional & bottom edge scrims so display typography stays high-contrast */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, color-mix(in srgb, var(--bg-primary) 82%, transparent) 0%, color-mix(in srgb, var(--bg-primary) 38%, transparent) 52%, transparent 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-24"
+          style={{
+            background: 'linear-gradient(to top, var(--bg-primary) 0%, transparent 100%)',
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Left: Asymmetric Editorial Typography Stack (4 elements max) */}
         <div className="lg:col-span-7 flex flex-col items-start gap-6">
           {/* 1. Eyebrow #1 of 3 with React Bits ShinyText */}
@@ -170,7 +223,7 @@ export function HeroSection() {
                   transformPerspective: 1100,
                 }
           }
-          className="lg:col-span-5 w-full max-w-[520px] lg:max-w-none mx-auto will-change-transform"
+          className="lg:col-span-5 w-full max-w-[390px] sm:max-w-[420px] mx-auto will-change-transform"
         >
           <DoubleBezel outerRadius="xl" innerClassName="overflow-hidden p-3 sm:p-4 flex flex-col gap-3">
             <GlareHover
@@ -181,16 +234,22 @@ export function HeroSection() {
               glareOpacity={0.22}
               glareSize={35}
               mode="hover"
-              className="border border-[var(--separator)] bg-[#08090B]"
+              className="border border-[var(--separator)] bg-[var(--bg-grouped)]"
             >
-              <div className="relative aspect-[4/4] sm:aspect-[5/4] lg:aspect-square w-full overflow-hidden bg-[#08090B]">
+              <div
+                className="relative aspect-[3/4] w-full overflow-hidden bg-[var(--bg-grouped)]"
+                style={{
+                  backgroundImage:
+                    'radial-gradient(circle at 50% 56%, rgba(255, 201, 0, 0.14) 0%, rgba(180, 118, 60, 0.08) 38%, transparent 72%)',
+                }}
+              >
                 <Image
-                  src={getAssetPath('/images/hero-monolith.jpg')}
-                  alt="Midnight Black machined obsidian and Golden Yellow concentric architectural centerpiece"
+                  src={getAssetPath('/images/wmc-2023-bronze-medal.png')}
+                  alt="IAM World Memory Championship 2023 Bronze Medal with royal blue championship ribbon"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
+                  sizes="(max-width: 1024px) 92vw, 420px"
+                  className="object-contain p-4 sm:p-5 drop-shadow-[0_18px_28px_rgba(0,0,0,0.42)]"
                 />
               </div>
             </GlareHover>
@@ -200,7 +259,7 @@ export function HeroSection() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-vivid)]" aria-hidden="true" />
                 <span>WMC 2023 Bronze Medalist</span>
               </div>
-              <span className="text-[var(--label-tertiary)] tabular-nums">GL Bajaj &middot; 2030</span>
+              <span className="text-[var(--label-tertiary)] tabular-nums">IAM &middot; 2023</span>
             </div>
           </DoubleBezel>
         </motion.div>

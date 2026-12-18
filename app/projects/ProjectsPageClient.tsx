@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { MagnifyingGlass, X, ArrowUpRight, ArrowRight, ArrowsOutSimple } from '@phosphor-icons/react';
 import { Github } from '@/components/icons/SocialIcons';
@@ -9,7 +10,7 @@ import { projects } from '@/data/projects';
 import { DoubleBezel } from '@/components/ui/DoubleBezel';
 import { ActionPill } from '@/components/ui/ActionPill';
 import { ProjectArchitectureDiagram } from '@/components/visuals/ProjectArchitectureDiagram';
-import { cn } from '@/lib/utils';
+import { cn, getAssetPath } from '@/lib/utils';
 import type { Project } from '@/types/project';
 
 const CATEGORIES = [
@@ -189,6 +190,21 @@ export default function ProjectsPageClient() {
               innerClassName="p-6 flex flex-col justify-between gap-5 group"
             >
               <div className="space-y-4">
+                {project.image && (
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="block relative aspect-[16/10] w-full rounded-[14px] overflow-hidden border border-[var(--separator)] bg-[#08090B]"
+                  >
+                    <Image
+                      src={getAssetPath(project.image)}
+                      alt={project.imageAlt || `${project.name} preview`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03]"
+                    />
+                  </Link>
+                )}
+
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[var(--bg-grouped)] border border-[var(--separator)] text-[var(--label-secondary)]">
                     {project.category}

@@ -1,10 +1,12 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from 'motion/react';
 import { GraduationCap } from '@phosphor-icons/react';
 import { profile } from '@/data/profile';
 import { DoubleBezel } from '@/components/ui/DoubleBezel';
+import { getAssetPath } from '@/lib/utils';
 
 const MANIFESTO =
   'Programming since 2019 and competing as a World Memory Championship Bronze Medalist, I apply spatial indexing and structured recall to build offline-first PWAs, financial data tools, and interactive 3D web systems.';
@@ -74,18 +76,30 @@ export function AboutSection() {
             </p>
           </div>
 
-          <div className="lg:col-span-5">
-            <DoubleBezel outerRadius="xl" innerClassName="p-6 sm:p-8 space-y-4">
-              <div className="flex items-center gap-2.5 text-sm font-display font-bold text-[var(--label-primary)]">
-                <GraduationCap size={20} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
-                <span>{profile.education.institution}</span>
+          <div className="lg:col-span-5 max-w-[440px] w-full mx-auto lg:mx-0 lg:ml-auto">
+            <DoubleBezel outerRadius="xl" innerClassName="overflow-hidden p-3 sm:p-4 flex flex-col gap-4">
+              <div className="relative aspect-[5/5] w-full rounded-[16px] overflow-hidden border border-[var(--separator)] bg-[#1F2024]">
+                <Image
+                  src={getAssetPath('/images/pradyumna-portrait.jpg')}
+                  alt="Illustrated portrait of Pradyumna Singh"
+                  fill
+                  sizes="(max-width: 1024px) 92vw, 440px"
+                  className="object-cover object-top"
+                />
               </div>
-              <p className="text-sm text-[var(--label-secondary)] leading-relaxed">
-                {profile.education.degree} in {profile.education.field}. {profile.currentStatus}
-              </p>
-              <div className="pt-3 border-t border-[var(--separator)] flex items-center justify-between text-xs font-mono text-[var(--label-tertiary)]">
-                <span>{profile.education.location}</span>
-                <span className="tabular-nums text-[var(--accent)]">{profile.education.period}</span>
+
+              <div className="px-2 pb-2 space-y-3">
+                <div className="flex items-center gap-2.5 text-sm font-display font-bold text-[var(--label-primary)]">
+                  <GraduationCap size={20} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
+                  <span>{profile.education.institution}</span>
+                </div>
+                <p className="text-sm text-[var(--label-secondary)] leading-relaxed">
+                  {profile.education.degree} in {profile.education.field}. {profile.currentStatus}
+                </p>
+                <div className="pt-3 border-t border-[var(--separator)] flex items-center justify-between text-xs font-mono text-[var(--label-tertiary)]">
+                  <span>{profile.education.location}</span>
+                  <span className="tabular-nums text-[var(--accent)]">{profile.education.period}</span>
+                </div>
               </div>
             </DoubleBezel>
           </div>

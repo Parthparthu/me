@@ -14,18 +14,18 @@ interface ReelTile {
 
 const ROW_1: ReelTile[] = [
   { src: '/projects/numora.png', alt: 'Numora PWA interface', title: 'Numora', slug: 'numora' },
-  { src: '/projects/oweo.svg', alt: 'Oweo offline-first sync schematic', title: 'Oweo', slug: 'oweo' },
-  { src: '/images/systems-editorial.jpg', alt: 'InsiderTracker optical geometry render', title: 'InsiderTracker', slug: 'insidertracker' },
+  { src: '/projects/oweo.png', alt: 'Oweo offline-first expense tracker', title: 'Oweo', slug: 'oweo' },
+  { src: '/projects/insidertracker.svg', alt: 'InsiderTracker SEC EDGAR pipeline', title: 'InsiderTracker', slug: 'insidertracker' },
   { src: '/projects/bilingsystem.svg', alt: 'BilingSystem SQLite billing schematic', title: 'BilingSystem', slug: 'bilingsystem' },
   { src: '/projects/stockscreener.svg', alt: 'StockScreener WebSocket scanner', title: 'StockScreener', slug: 'stockscreener' },
 ];
 
 const ROW_2: ReelTile[] = [
   { src: '/projects/codeclash-ai.svg', alt: 'CodeClash AI arena schematic', title: 'CodeClash AI', slug: 'codeclash-ai' },
-  { src: '/projects/insidertracker.svg', alt: 'SEC EDGAR XML parser pipeline', title: 'InsiderTracker', slug: 'insidertracker' },
-  { src: '/images/studio-detail.jpg', alt: 'Precision studio hardware dial', title: 'Portfolio', slug: 'numora' },
-  { src: '/projects/oweo.svg', alt: 'Oweo IndexedDB telemetry', title: 'Oweo', slug: 'oweo' },
-  { src: '/images/hero-monolith.jpg', alt: 'Midnight obsidian sculpture', title: 'Interactive 3D', slug: 'breakoutscanner' },
+  { src: '/projects/breakoutscanner.svg', alt: 'BreakoutScanner 3D Three.js canvas', title: 'BreakoutScanner', slug: 'breakoutscanner' },
+  { src: '/projects/aura-ecommerce.svg', alt: 'AURA Next.js 15 storefront schematic', title: 'AURA E-Commerce', slug: 'aura-ecommerce' },
+  { src: '/projects/dentist.svg', alt: 'Apex Dental Clinic portal schematic', title: 'Dentist Portal', slug: 'dentist' },
+  { src: '/projects/countdown.png', alt: 'Birthday Countdown live timer', title: 'Countdown', slug: 'countdown' },
 ];
 
 /**

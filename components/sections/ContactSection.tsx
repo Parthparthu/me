@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   PaperPlaneTilt,
@@ -16,6 +17,7 @@ import { Github, Linkedin, Instagram } from '@/components/icons/SocialIcons';
 import { socials } from '@/data/socials';
 import { DoubleBezel } from '@/components/ui/DoubleBezel';
 import { ActionPill } from '@/components/ui/ActionPill';
+import { getAssetPath } from '@/lib/utils';
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
@@ -328,13 +330,26 @@ export function ContactSection() {
           {/* Right: Availability & Direct Channels */}
           <div className="lg:col-span-5 space-y-5">
             <DoubleBezel outerRadius="xl" innerClassName="p-6 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--success)]">
-                <span className="w-2 h-2 rounded-full bg-[var(--success)]" aria-hidden="true" />
-                <span>Available for Internships</span>
+              <div className="flex items-center gap-4">
+                <div className="relative w-14 h-14 rounded-full overflow-hidden border border-[var(--accent-border)] bg-[var(--bg-grouped)] shrink-0">
+                  <Image
+                    src={getAssetPath('/images/pradyumna-avatar.png')}
+                    alt="Pradyumna Singh avatar"
+                    fill
+                    sizes="56px"
+                    className="object-cover object-top scale-105"
+                  />
+                </div>
+                <div className="space-y-1 min-w-0">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--success)]">
+                    <span className="w-2 h-2 rounded-full bg-[var(--success)]" aria-hidden="true" />
+                    <span>Available for Internships</span>
+                  </div>
+                  <p className="text-base font-display font-bold text-[var(--label-primary)] leading-snug">
+                    Greater Noida, Noida, Delhi NCR &amp; Remote
+                  </p>
+                </div>
               </div>
-              <p className="text-base font-display font-bold text-[var(--label-primary)]">
-                Greater Noida, Noida, Delhi NCR &amp; Remote
-              </p>
               <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[var(--separator)] text-xs font-mono text-[var(--label-secondary)]">
                 <div className="flex items-center gap-2">
                   <MapPin size={14} className="text-[var(--accent)]" aria-hidden="true" />

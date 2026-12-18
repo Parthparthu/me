@@ -1,52 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" height="auto" role="img" aria-label="Pradyumna Portfolio Hero Banner - Dark Mode">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="100%" height="auto" role="img" aria-label="Pradyumna Portfolio Hero Banner - Dark Mode">
   <defs>
     <linearGradient id="bg-midnight" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050608" />
-      <stop offset="50%" stop-color="#08090B" />
-      <stop offset="100%" stop-color="#0D0F14" />
+      <stop offset="48%" stop-color="#08090B" />
+      <stop offset="100%" stop-color="#0E1117" />
     </linearGradient>
 
-    <radialGradient id="gold-glow" cx="78%" cy="46%" r="50%">
-      <stop offset="0%" stop-color="#FFC900" stop-opacity="0.34" />
-      <stop offset="45%" stop-color="#F97316" stop-opacity="0.12" />
+    <radialGradient id="gold-glow" cx="78%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#FFC900" stop-opacity="0.38" />
+      <stop offset="42%" stop-color="#F97316" stop-opacity="0.16" />
       <stop offset="100%" stop-color="#08090B" stop-opacity="0" />
     </radialGradient>
 
-    <radialGradient id="cyan-glow" cx="18%" cy="84%" r="52%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22" />
-      <stop offset="55%" stop-color="#10B981" stop-opacity="0.08" />
+    <radialGradient id="cyan-glow" cx="16%" cy="84%" r="54%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.26" />
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#08090B" stop-opacity="0" />
     </radialGradient>
 
-    <linearGradient id="ring-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="liquid-ribbon-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.85" />
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.65" />
+      <stop offset="80%" stop-color="#FFC900" stop-opacity="0.90" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0.75" />
+    </linearGradient>
+
+    <linearGradient id="liquid-ribbon-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.80" />
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#FFC900" stop-opacity="0.85" />
+    </linearGradient>
+
+    <linearGradient id="ring-bronze" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFE57F" />
-      <stop offset="45%" stop-color="#FFC900" />
-      <stop offset="80%" stop-color="#F97316" />
+      <stop offset="40%" stop-color="#FFC900" />
+      <stop offset="75%" stop-color="#D97706" />
       <stop offset="100%" stop-color="#22D3EE" />
     </linearGradient>
 
-    <linearGradient id="ring-prism" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#22D3EE" />
-      <stop offset="45%" stop-color="#10B981" />
-      <stop offset="80%" stop-color="#FFC900" />
-      <stop offset="100%" stop-color="#F97316" />
-    </linearGradient>
-
     <linearGradient id="border-vibrant" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFC900" stop-opacity="0.80" />
-      <stop offset="35%" stop-color="#F97316" stop-opacity="0.50" />
-      <stop offset="70%" stop-color="#22D3EE" stop-opacity="0.70" />
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.55" />
+      <stop offset="0%" stop-color="#FFC900" stop-opacity="0.85" />
+      <stop offset="33%" stop-color="#F97316" stop-opacity="0.58" />
+      <stop offset="66%" stop-color="#22D3EE" stop-opacity="0.80" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.65" />
     </linearGradient>
 
     <linearGradient id="title-metallic" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#F5F3EF" />
-      <stop offset="60%" stop-color="#F5F3EF" />
+      <stop offset="58%" stop-color="#F5F3EF" />
       <stop offset="100%" stop-color="#FFC900" />
     </linearGradient>
 
     <filter id="blur-aura" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feGaussianBlur stdDeviation="14" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
   </defs>
@@ -57,69 +63,79 @@
     .display { font-family: "Kanit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-weight: 900; }
   </style>
 
-  <!-- Midnight Black Canvas -->
-  <rect width="1200" height="440" rx="22" fill="url(#bg-midnight)" />
-  <rect width="1200" height="440" rx="22" fill="url(#gold-glow)" />
-  <rect width="1200" height="440" rx="22" fill="url(#cyan-glow)" />
+  <!-- Midnight Black Base & Multi-Radial Atmospheric Glow -->
+  <rect width="1200" height="460" rx="22" fill="url(#bg-midnight)" />
+  <rect width="1200" height="460" rx="22" fill="url(#gold-glow)" />
+  <rect width="1200" height="460" rx="22" fill="url(#cyan-glow)" />
 
-  <!-- Architectural Grid -->
+  <!-- Precision Grid -->
   <g stroke="#F5F3EF" stroke-opacity="0.045" stroke-width="1">
-    <line x1="120" y1="0" x2="120" y2="440" />
-    <line x1="300" y1="0" x2="300" y2="440" />
-    <line x1="480" y1="0" x2="480" y2="440" />
-    <line x1="660" y1="0" x2="660" y2="440" />
-    <line x1="840" y1="0" x2="840" y2="440" />
-    <line x1="1020" y1="0" x2="1020" y2="440" />
-    <line x1="0" y1="88" x2="1200" y2="88" />
-    <line x1="0" y1="176" x2="1200" y2="176" />
-    <line x1="0" y1="264" x2="1200" y2="264" />
-    <line x1="0" y1="352" x2="1200" y2="352" />
+    <line x1="120" y1="0" x2="120" y2="460" />
+    <line x1="300" y1="0" x2="300" y2="460" />
+    <line x1="480" y1="0" x2="480" y2="460" />
+    <line x1="660" y1="0" x2="660" y2="460" />
+    <line x1="840" y1="0" x2="840" y2="460" />
+    <line x1="1020" y1="0" x2="1020" y2="460" />
+    <line x1="0" y1="92" x2="1200" y2="92" />
+    <line x1="0" y1="184" x2="1200" y2="184" />
+    <line x1="0" y1="276" x2="1200" y2="276" />
+    <line x1="0" y1="368" x2="1200" y2="368" />
   </g>
 
-  <!-- Right Artwork: Concentric Obsidian Monolith + Liquid Sculpture Orbitals -->
-  <g transform="translate(905, 220)">
-    <circle cx="0" cy="0" r="148" fill="url(#gold-glow)" filter="url(#blur-aura)" opacity="0.9" />
+  <!-- Sweeping Liquid Sculpture Filament Curves -->
+  <g fill="none" stroke-linecap="round" opacity="0.65">
+    <path d="M 480,395 C 620,360 720,115 900,145 C 1060,170 1120,320 1190,260" stroke="url(#liquid-ribbon-a)" stroke-width="2.4" />
+    <path d="M 500,415 C 655,340 735,145 905,175 C 1050,200 1110,295 1190,225" stroke="url(#liquid-ribbon-b)" stroke-width="1.8" stroke-dasharray="10 6" />
+    <path d="M 540,75 C 700,110 745,355 915,325 C 1065,295 1100,175 1190,195" stroke="url(#liquid-ribbon-a)" stroke-width="1.6" stroke-opacity="0.7" />
+  </g>
 
-    <!-- Orbital Telemetry Rings -->
-    <ellipse cx="0" cy="0" rx="205" ry="96" fill="none" stroke="#22D3EE" stroke-opacity="0.30" stroke-width="1.4" stroke-dasharray="7 7" transform="rotate(-20)">
-      <animateTransform attributeName="transform" type="rotate" from="-20 0 0" to="340 0 0" dur="36s" repeatCount="indefinite" />
+  <!-- Right Artwork: Liquid Particle Orbital & Bronze-Gold Centerpiece -->
+  <g transform="translate(915, 230)">
+    <circle cx="0" cy="0" r="154" fill="url(#gold-glow)" filter="url(#blur-aura)" opacity="0.95" />
+
+    <!-- Animated Orbital Flow Rings -->
+    <ellipse cx="0" cy="0" rx="212" ry="96" fill="none" stroke="#22D3EE" stroke-opacity="0.38" stroke-width="1.6" stroke-dasharray="8 6" transform="rotate(-22)">
+      <animateTransform attributeName="transform" type="rotate" from="-22 0 0" to="338 0 0" dur="34s" repeatCount="indefinite" />
     </ellipse>
-    <ellipse cx="0" cy="0" rx="176" ry="82" fill="none" stroke="#10B981" stroke-opacity="0.28" stroke-width="1.3" transform="rotate(26)">
-      <animateTransform attributeName="transform" type="rotate" from="26 0 0" to="-334 0 0" dur="28s" repeatCount="indefinite" />
+    <ellipse cx="0" cy="0" rx="184" ry="84" fill="none" stroke="#10B981" stroke-opacity="0.32" stroke-width="1.4" transform="rotate(26)">
+      <animateTransform attributeName="transform" type="rotate" from="26 0 0" to="-334 0 0" dur="26s" repeatCount="indefinite" />
+    </ellipse>
+    <ellipse cx="0" cy="0" rx="158" ry="72" fill="none" stroke="#F97316" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 6" transform="rotate(4)">
+      <animateTransform attributeName="transform" type="rotate" from="4 0 0" to="364 0 0" dur="20s" repeatCount="indefinite" />
     </ellipse>
 
-    <!-- Machined Concentric Obsidian & Golden Monolith Rings -->
-    <circle cx="0" cy="0" r="134" fill="#0E1014" stroke="#22252C" stroke-width="2" />
-    <circle cx="0" cy="0" r="112" fill="#08090B" stroke="url(#ring-gold)" stroke-width="3.2" />
-    <circle cx="0" cy="0" r="88" fill="#0E1014" stroke="url(#ring-prism)" stroke-width="2.2" />
-    <circle cx="0" cy="0" r="64" fill="#08090B" stroke="#FFC900" stroke-width="2.6" stroke-opacity="0.92" />
-    <circle cx="0" cy="0" r="40" fill="#121419" stroke="#F5F3EF" stroke-opacity="0.22" stroke-width="1.5" />
-    <circle cx="0" cy="0" r="16" fill="#FFC900">
-      <animate attributeName="opacity" values="0.75;1;0.75" dur="3.5s" repeatCount="indefinite" />
-    </circle>
+    <!-- Concentric Bronze-Gold & Obsidian Sculpture Core -->
+    <circle cx="0" cy="0" r="126" fill="#0E1014" stroke="#272A33" stroke-width="2" />
+    <circle cx="0" cy="0" r="106" fill="#08090B" stroke="url(#ring-bronze)" stroke-width="3.6" />
+    <circle cx="0" cy="0" r="82" fill="#0E1014" stroke="url(#liquid-ribbon-b)" stroke-width="2.2" />
+    <circle cx="0" cy="0" r="56" fill="#08090B" stroke="#FFC900" stroke-width="2.4" />
+    <text x="0" y="-4" text-anchor="middle" fill="#FFE57F" font-size="11" font-weight="800" letter-spacing="0.14em" class="mono">WMC 2023</text>
+    <text x="0" y="14" text-anchor="middle" fill="#F97316" font-size="10.5" font-weight="700" letter-spacing="0.1em" class="mono">BRONZE</text>
 
-    <!-- Vibrant Particle Nodes -->
-    <circle cx="-176" cy="-42" r="4" fill="#22D3EE" />
-    <circle cx="-140" cy="-108" r="4.5" fill="#FFC900" />
-    <circle cx="136" cy="-94" r="4" fill="#F97316" />
-    <circle cx="182" cy="18" r="4" fill="#10B981" />
-    <circle cx="118" cy="120" r="4.5" fill="#FFC900" />
-    <circle cx="-118" cy="116" r="3.5" fill="#22D3EE" />
+    <!-- Shimmering Particle Field -->
+    <circle cx="-186" cy="-42" r="4.5" fill="#22D3EE" />
+    <circle cx="-148" cy="-114" r="5" fill="#FFC900" />
+    <circle cx="144" cy="-96" r="4.5" fill="#F97316" />
+    <circle cx="188" cy="22" r="4.5" fill="#10B981" />
+    <circle cx="122" cy="126" r="5" fill="#FFC900" />
+    <circle cx="-126" cy="120" r="4" fill="#38BDF8" />
+    <circle cx="24" cy="-152" r="3.5" fill="#22D3EE" />
+    <circle cx="-48" cy="148" r="3.5" fill="#10B981" />
   </g>
 
   <!-- Left Editorial Content -->
-  <g transform="translate(64, 66)">
+  <g transform="translate(62, 68)">
     <!-- Status Chip -->
-    <rect x="0" y="0" width="386" height="32" rx="16" fill="#121419" stroke="#10B981" stroke-opacity="0.5" stroke-width="1.2" />
+    <rect x="0" y="0" width="424" height="32" rx="16" fill="#121419" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.2" />
     <circle cx="18" cy="16" r="4.5" fill="#10B981">
-      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite" />
     </circle>
     <text x="34" y="20" fill="#10B981" font-size="11.5" font-weight="700" letter-spacing="0.08em" class="mono">
-      NEXT.JS 16 · REACT 19 · WEBGL2 · 21 SSG
+      NEXT.JS 16 · REACT 19 · WEBGL2 HERO · 21 SSG
     </text>
 
     <!-- Headline -->
-    <text x="0" y="106" fill="url(#title-metallic)" font-size="68" letter-spacing="-0.03em" class="display">
+    <text x="0" y="106" fill="url(#title-metallic)" font-size="70" letter-spacing="-0.03em" class="display">
       PRADYUMNA
     </text>
 
@@ -129,32 +145,32 @@
     </text>
 
     <!-- Positioning Copy -->
-    <text x="0" y="186" fill="#CBC8C1" font-size="15.5" class="sans">
-      Midnight Black (#08090B), Pure White (#F5F3EF) &amp; Golden Yellow (#FFC900)
+    <text x="0" y="188" fill="#CBC8C1" font-size="15.5" class="sans">
+      Live WebGL2 liquid-sculpture hero, WMC 2023 Bronze Medal showcase,
     </text>
-    <text x="0" y="210" fill="#CBC8C1" font-size="15.5" class="sans">
-      portfolio with MotionSites scroll reels, sticky case-study deck &amp; WebGL2 lab.
+    <text x="0" y="212" fill="#CBC8C1" font-size="15.5" class="sans">
+      scroll-linked project reel, sticky case-study deck &amp; /demos GPGPU lab.
     </text>
 
-    <!-- Vibrant Swatch & Feature Pills -->
-    <g transform="translate(0, 248)">
+    <!-- Vibrant Accent Pills -->
+    <g transform="translate(0, 252)">
       <rect x="0" y="0" width="144" height="34" rx="17" fill="#FFC900" />
       <text x="72" y="21" text-anchor="middle" fill="#08090B" font-size="12" font-weight="800" class="mono">
         #FFC900 GOLD
       </text>
 
-      <rect x="156" y="0" width="144" height="34" rx="17" fill="#121419" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2" />
-      <text x="228" y="21" text-anchor="middle" fill="#22D3EE" font-size="12" font-weight="700" class="mono">
-        REACT BITS
+      <rect x="156" y="0" width="152" height="34" rx="17" fill="#121419" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1.2" />
+      <text x="232" y="21" text-anchor="middle" fill="#22D3EE" font-size="12" font-weight="700" class="mono">
+        WEBGL2 LIQUID
       </text>
 
-      <rect x="312" y="0" width="154" height="34" rx="17" fill="#121419" stroke="#F97316" stroke-opacity="0.6" stroke-width="1.2" />
-      <text x="389" y="21" text-anchor="middle" fill="#FB923C" font-size="12" font-weight="700" class="mono">
+      <rect x="320" y="0" width="160" height="34" rx="17" fill="#121419" stroke="#F97316" stroke-opacity="0.65" stroke-width="1.2" />
+      <text x="400" y="21" text-anchor="middle" fill="#FB923C" font-size="12" font-weight="700" class="mono">
         WMC 2023 BRONZE
       </text>
     </g>
   </g>
 
   <!-- Spectrum Border Frame -->
-  <rect x="1" y="1" width="1198" height="438" rx="21" fill="none" stroke="url(#border-vibrant)" stroke-width="1.75" />
+  <rect x="1" y="1" width="1198" height="458" rx="21" fill="none" stroke="url(#border-vibrant)" stroke-width="1.85" />
 </svg>

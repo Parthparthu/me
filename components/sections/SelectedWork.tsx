@@ -32,19 +32,7 @@ function StickyFlagshipCard({ project, index, total, progress, onInspect }: Stic
   const start = index / total;
   const scale = useTransform(progress, [start, 1], [1, targetScale]);
 
-  const primaryMedia =
-    project.slug === 'numora'
-      ? '/projects/numora.png'
-      : project.slug === 'oweo'
-      ? '/projects/oweo.svg'
-      : '/images/systems-editorial.jpg';
-
-  const secondaryMedia =
-    project.slug === 'numora'
-      ? '/images/studio-detail.jpg'
-      : project.slug === 'oweo'
-      ? '/projects/oweo.svg'
-      : '/projects/insidertracker.svg';
+  const primaryMedia = project.image || '/projects/insidertracker.svg';
 
   return (
     <div className="lg:sticky lg:top-24 lg:min-h-[76dvh] flex items-start justify-center py-4">
@@ -122,23 +110,11 @@ function StickyFlagshipCard({ project, index, total, progress, onInspect }: Stic
               </div>
             </div>
 
-            {project.slug === 'oweo' ? (
-              <ProjectArchitectureDiagram
-                architecture={project.caseStudy.architecture}
-                compact
-                className="flex-1 flex flex-col justify-center"
-              />
-            ) : (
-              <div className="relative h-[160px] sm:h-[200px] rounded-[22px] overflow-hidden border border-[var(--separator)] bg-[#08090B]">
-                <Image
-                  src={getAssetPath(secondaryMedia)}
-                  alt={`${project.name} architecture schematic`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 35vw"
-                  className="object-cover"
-                />
-              </div>
-            )}
+            <ProjectArchitectureDiagram
+              architecture={project.caseStudy.architecture}
+              compact
+              className="flex-1 flex flex-col justify-center"
+            />
           </div>
 
           <div className="lg:col-span-7">
@@ -256,7 +232,22 @@ export function SelectedWork() {
               outerRadius="lg"
               innerClassName="p-6 flex flex-col justify-between gap-5 group"
             >
-              <div className="space-y-3">
+              <div className="space-y-4">
+                {project.image && (
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="block relative aspect-[16/10] w-full rounded-[14px] overflow-hidden border border-[var(--separator)] bg-[#08090B]"
+                  >
+                    <Image
+                      src={getAssetPath(project.image)}
+                      alt={project.imageAlt || `${project.name} preview`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03]"
+                    />
+                  </Link>
+                )}
+
                 <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
                   <span className="text-[var(--accent)]">{project.category}</span>
                   <button

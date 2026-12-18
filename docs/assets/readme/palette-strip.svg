@@ -1,57 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 136" width="100%" height="auto" role="img" aria-label="Color System Swatches">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 144" width="100%" height="auto" role="img" aria-label="Vibrant Portfolio Color System Swatches">
   <style>
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
   </style>
-  <rect width="1200" height="136" rx="16" fill="#0E1014" stroke="#242730" stroke-width="1.2" />
+  <rect width="1200" height="144" rx="16" fill="#0E1014" stroke="#242730" stroke-width="1.2" />
 
   <!-- Swatch 1: Midnight Black -->
-  <g transform="translate(20, 18)">
-    <rect width="182" height="100" rx="12" fill="#08090B" stroke="#F5F3EF" stroke-opacity="0.22" stroke-width="1.2" />
-    <text x="16" y="34" fill="#F5F3EF" font-size="14" font-weight="700" class="sans">Midnight Black</text>
-    <text x="16" y="56" fill="#FFC900" font-size="12" font-weight="700" class="mono">#08090B</text>
-    <text x="16" y="80" fill="#96938C" font-size="11" class="sans">Dark Canvas / Light Ink</text>
+  <g transform="translate(18, 20)">
+    <rect width="156" height="104" rx="12" fill="#08090B" stroke="#F5F3EF" stroke-opacity="0.24" stroke-width="1.2" />
+    <text x="14" y="34" fill="#F5F3EF" font-size="13.5" font-weight="700" class="sans">Midnight Black</text>
+    <text x="14" y="56" fill="#FFC900" font-size="12" font-weight="700" class="mono">#08090B</text>
+    <text x="14" y="82" fill="#96938C" font-size="10.5" class="sans">Dark Canvas / Light Ink</text>
   </g>
 
   <!-- Swatch 2: Pure White -->
-  <g transform="translate(216, 18)">
-    <rect width="182" height="100" rx="12" fill="#F5F3EF" stroke="#08090B" stroke-opacity="0.18" stroke-width="1.2" />
-    <text x="16" y="34" fill="#08090B" font-size="14" font-weight="700" class="sans">Pure White</text>
-    <text x="16" y="56" fill="#8A6500" font-size="12" font-weight="700" class="mono">#F5F3EF</text>
-    <text x="16" y="80" fill="#34363C" font-size="11" class="sans">Light Canvas / Dark Ink</text>
+  <g transform="translate(186, 20)">
+    <rect width="156" height="104" rx="12" fill="#F5F3EF" stroke="#08090B" stroke-opacity="0.18" stroke-width="1.2" />
+    <text x="14" y="34" fill="#08090B" font-size="13.5" font-weight="700" class="sans">Pure White</text>
+    <text x="14" y="56" fill="#8A6500" font-size="12" font-weight="700" class="mono">#F5F3EF</text>
+    <text x="14" y="82" fill="#34363C" font-size="10.5" class="sans">Light Canvas / Dark Ink</text>
   </g>
 
-  <!-- Swatch 3: Vibrant Golden Yellow -->
-  <g transform="translate(412, 18)">
-    <rect width="182" height="100" rx="12" fill="#FFC900" />
-    <text x="16" y="34" fill="#08090B" font-size="14" font-weight="800" class="sans">Golden Yellow</text>
-    <text x="16" y="56" fill="#08090B" font-size="12" font-weight="700" class="mono">#FFC900</text>
-    <text x="16" y="80" fill="#2A2200" font-size="11" class="sans">Primary CTA &amp; Highlights</text>
+  <!-- Swatch 3: Golden Yellow -->
+  <g transform="translate(354, 20)">
+    <rect width="156" height="104" rx="12" fill="#FFC900" />
+    <text x="14" y="34" fill="#08090B" font-size="13.5" font-weight="800" class="sans">Golden Yellow</text>
+    <text x="14" y="56" fill="#08090B" font-size="12" font-weight="700" class="mono">#FFC900</text>
+    <text x="14" y="82" fill="#2A2200" font-size="10.5" class="sans">Primary CTA &amp; Focus</text>
   </g>
 
-  <!-- Swatch 4: Deep Ochre Gold -->
-  <g transform="translate(608, 18)">
-    <rect width="182" height="100" rx="12" fill="#8A6500" />
-    <text x="16" y="34" fill="#F5F3EF" font-size="14" font-weight="700" class="sans">Deep Ochre</text>
-    <text x="16" y="56" fill="#FFE57F" font-size="12" font-weight="700" class="mono">#8A6500</text>
-    <text x="16" y="80" fill="#F5F3EF" fill-opacity="0.88" font-size="11" class="sans">WCAG AA Light Accent</text>
+  <!-- Swatch 4: Deep Ochre -->
+  <g transform="translate(522, 20)">
+    <rect width="156" height="104" rx="12" fill="#8A6500" />
+    <text x="14" y="34" fill="#F5F3EF" font-size="13.5" font-weight="700" class="sans">Deep Ochre</text>
+    <text x="14" y="56" fill="#FFE57F" font-size="12" font-weight="700" class="mono">#8A6500</text>
+    <text x="14" y="82" fill="#F5F3EF" fill-opacity="0.88" font-size="10.5" class="sans">AA Light-Mode Accent</text>
   </g>
 
   <!-- Swatch 5: Electric Cyan -->
-  <g transform="translate(804, 18)">
-    <rect width="182" height="100" rx="12" fill="#121419" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1.4" />
-    <circle cx="156" cy="28" r="10" fill="#22D3EE" />
-    <text x="16" y="34" fill="#F5F3EF" font-size="14" font-weight="700" class="sans">Electric Cyan</text>
-    <text x="16" y="56" fill="#22D3EE" font-size="12" font-weight="700" class="mono">#22D3EE</text>
-    <text x="16" y="80" fill="#96938C" font-size="11" class="sans">WebGL2 &amp; Telemetry</text>
+  <g transform="translate(690, 20)">
+    <rect width="156" height="104" rx="12" fill="#121419" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="1.4" />
+    <circle cx="134" cy="28" r="9" fill="#22D3EE" />
+    <text x="14" y="34" fill="#F5F3EF" font-size="13.5" font-weight="700" class="sans">Electric Cyan</text>
+    <text x="14" y="56" fill="#22D3EE" font-size="12" font-weight="700" class="mono">#22D3EE</text>
+    <text x="14" y="82" fill="#96938C" font-size="10.5" class="sans">WebGL2 &amp; Telemetry</text>
   </g>
 
   <!-- Swatch 6: Signal Emerald -->
-  <g transform="translate(1000, 18)">
-    <rect width="180" height="100" rx="12" fill="#121419" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.4" />
-    <circle cx="154" cy="28" r="10" fill="#10B981" />
-    <text x="16" y="34" fill="#F5F3EF" font-size="14" font-weight="700" class="sans">Signal Emerald</text>
-    <text x="16" y="56" fill="#10B981" font-size="12" font-weight="700" class="mono">#10B981</text>
-    <text x="16" y="80" fill="#96938C" font-size="11" class="sans">Live Status &amp; Verified</text>
+  <g transform="translate(858, 20)">
+    <rect width="156" height="104" rx="12" fill="#121419" stroke="#10B981" stroke-opacity="0.7" stroke-width="1.4" />
+    <circle cx="134" cy="28" r="9" fill="#10B981" />
+    <text x="14" y="34" fill="#F5F3EF" font-size="13.5" font-weight="700" class="sans">Signal Emerald</text>
+    <text x="14" y="56" fill="#10B981" font-size="12" font-weight="700" class="mono">#10B981</text>
+    <text x="14" y="82" fill="#96938C" font-size="10.5" class="sans">Live Status &amp; Verified</text>
+  </g>
+
+  <!-- Swatch 7: Warm Coral / Bronze -->
+  <g transform="translate(1026, 20)">
+    <rect width="156" height="104" rx="12" fill="#121419" stroke="#F97316" stroke-opacity="0.7" stroke-width="1.4" />
+    <circle cx="134" cy="28" r="9" fill="#F97316" />
+    <text x="14" y="34" fill="#F5F3EF" font-size="13.5" font-weight="700" class="sans">Bronze Coral</text>
+    <text x="14" y="56" fill="#F97316" font-size="12" font-weight="700" class="mono">#F97316</text>
+    <text x="14" y="82" fill="#96938C" font-size="10.5" class="sans">WMC Medal &amp; CI Stage</text>
   </g>
 </svg>

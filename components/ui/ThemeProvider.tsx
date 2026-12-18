@@ -16,6 +16,7 @@ import {
 } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { useSceneStore } from '@/store/useSceneStore';
+import { getAssetPath } from '@/lib/utils';
 
 type Theme = 'dark' | 'light';
 
@@ -75,7 +76,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     // Update SVG favicon to match theme
     const svgFavicon = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
     if (svgFavicon) {
-      svgFavicon.href = zustandTheme === 'dark' ? '/favicon.svg' : '/favicon-light.svg';
+      svgFavicon.href = getAssetPath(
+        zustandTheme === 'dark' ? '/favicon.svg' : '/favicon-light.svg'
+      );
     }
   }, [zustandTheme, mounted]);
 

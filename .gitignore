@@ -44,6 +44,8 @@ scripts/screenshots/
 *.png
 !docs/assets/*.png
 !docs/assets/**/*.png
+!public/*.png
+!public/**/*.png
 
 
 # Ralph autonomous loop state

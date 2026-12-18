@@ -4,8 +4,8 @@
   "description": "B.Tech CSE (AI/ML) student and software developer portfolio.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#060B18",
-  "theme_color": "#060B18",
+  "background_color": "#08090B",
+  "theme_color": "#08090B",
   "icons": [
     {
       "src": "./icon-192.png",
